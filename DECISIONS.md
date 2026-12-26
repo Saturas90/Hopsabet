@@ -2,6 +2,10 @@
 
 Kurz notiert: was entschieden wurde und warum.
 
+## Name
+
+- **Das Spiel heißt „Hopsabet“.** Im Auftrag stand zuerst „Anlauf“, Michael hat das am 26.12.2026 korrigiert.
+
 ## Werkzeuge
 
 - **TypeScript 6.0.3 statt 7.x.** typescript-eslint 8.77 unterstützt nur Versionen unter 6.1. Ohne typgeprüftes Linting wäre der Gewinn von 7.x kleiner als der Verlust.
