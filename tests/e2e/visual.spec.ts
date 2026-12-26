@@ -7,11 +7,16 @@ const SIZES = {
   'handy-hoch': { width: 412, height: 839 },
   'ipad-quer': { width: 1080, height: 810 },
   'ipad-hoch': { width: 810, height: 1080 },
+  'klein-quer': { width: 568, height: 320 },
+  'klein-hoch': { width: 320, height: 568 },
 } as const;
 type SizeName = keyof typeof SIZES;
 
-function sizesFor(browserName: string): SizeName[] {
-  return (Object.keys(SIZES) as SizeName[]).filter((name) => browserName !== 'webkit' || name.startsWith('ipad'));
+/** Sehr kleine Handys nur für Menüs und Tafeln: Das Spielfeld skaliert mit, dort ändert sich nichts. */
+function sizesFor(browserName: string, name: string): SizeName[] {
+  return (Object.keys(SIZES) as SizeName[]).filter(
+    (size) => (browserName !== 'webkit' || size.startsWith('ipad')) && !(size.startsWith('klein') && name.includes('level')),
+  );
 }
 
 /** Alle sichtbaren Knöpfe: groß genug, ganz im Bild, nirgends übereinander. */
@@ -51,7 +56,7 @@ async function checkInside(page: Page, selector: string): Promise<void> {
 }
 
 async function shots(page: Page, project: string, browserName: string, name: string, check?: () => Promise<void>): Promise<void> {
-  for (const size of sizesFor(browserName)) {
+  for (const size of sizesFor(browserName, name)) {
     await page.setViewportSize(SIZES[size]);
     await page.waitForTimeout(250);
     await page.screenshot({ path: `screenshots/${project}/${size}/${name}.png` });
@@ -64,7 +69,21 @@ test('Menüs in allen Größen', async ({ page, browserName }, info) => {
   await seedSave(page, { done: ['mama', 'oma', 'lama'], name: TEST_NAME });
   await openGame(page);
   const project = info.project.name;
-  await shots(page, project, browserName, '01-start', () => checkInside(page, '.logo svg, .start-hero svg'));
+  await shots(page, project, browserName, '01-start', async () => {
+    await checkInside(page, '.logo svg, .start-hero svg');
+    // Der Schriftzug liegt unter keinem Knopf.
+    const hidden = await page.evaluate(() => {
+      const logo = document.querySelector('.logo svg')?.getBoundingClientRect();
+      if (!logo) return ['Schriftzug fehlt'];
+      return [...document.querySelectorAll('.start button')]
+        .filter((node) => {
+          const box = node.getBoundingClientRect();
+          return box.left < logo.right && logo.left < box.right && box.top < logo.bottom && logo.top < box.bottom;
+        })
+        .map((node) => node.getAttribute('aria-label'));
+    });
+    expect(hidden).toEqual([]);
+  });
   await openMap(page);
   await shots(page, project, browserName, '02-uebersicht', () => checkInside(page, '.planet, .planet-word svg'));
 
@@ -87,7 +106,12 @@ test('Menüs in allen Größen', async ({ page, browserName }, info) => {
   expect(small).toEqual([]);
   await page.locator('.letters').scrollIntoViewIfNeeded();
   await page.evaluate(() => document.querySelector('.scroll')?.scrollBy(0, 420));
-  await shots(page, project, browserName, '31-eltern-laute');
+  await shots(page, project, browserName, '31-eltern-laute', async () => {
+    // Zu jeder Zeile ist der Buchstabe zu sehen.
+    const widths = await page.locator('.letter-row .glyph svg').evaluateAll((all) => all.map((svg) => svg.getBoundingClientRect().width));
+    expect(widths).toHaveLength(30);
+    expect(Math.min(...widths)).toBeGreaterThanOrEqual(24);
+  });
 });
 
 LEVELS.forEach((level, i) => {
@@ -99,7 +123,7 @@ LEVELS.forEach((level, i) => {
     const busy = level.segments.map(({ normal: n }) => n.gaps.length + n.stones.length + 2 * n.platforms.length + n.decoys.length);
     const index = busy.indexOf(Math.max(...busy));
     const target = level.segments[index]?.normal.target ?? { x: 600, y: 0 };
-    await autoplay(page, 6);
+    await autoplay(page, 12);
     const stopAt = Math.max(120, target.x - 300);
     await page.evaluate(([segment, x]) => window.hopsabetTest?.freezeAt(segment, x), [index, stopAt] as const);
     await page.locator(`[data-level="${i + 1}"]`).click();
@@ -115,7 +139,7 @@ test('Tafeln in allen Größen', async ({ page, browserName }, info) => {
   const project = info.project.name;
   await openGame(page);
   await openMap(page);
-  await autoplay(page, 6);
+  await autoplay(page, 12);
   await page.locator('[data-level="1"]').click();
   await page.keyboard.press('Escape');
   await shots(page, project, browserName, '40-pause', () => checkInside(page, '.overlay:not([hidden]) .panel'));

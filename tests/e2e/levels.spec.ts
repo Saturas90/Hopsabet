@@ -8,7 +8,8 @@ test.describe('alle zwölf Level, gespielt mit den Eingaben des Solvers', () => 
       await seedSave(page, { unlockAll: true, name: TEST_NAME });
       await openGame(page);
       await openMap(page);
-      await autoplay(page, 4);
+      // Im Zeitraffer: Gerechnet wird jeder einzelne Tick, nur gezeichnet wird seltener.
+      await autoplay(page, 12);
       await page.locator(`[data-level="${i + 1}"]`).click();
       await waitForFinish(page);
 

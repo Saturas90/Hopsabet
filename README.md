@@ -1,3 +1,76 @@
 # Hopsabet
 
-Ein Lern-Jump-'n'-Run im Weltraum für Kinder, die noch nicht lesen können. In Arbeit, siehe [PROGRESS.md](PROGRESS.md).
+Ein Lern-Jump-'n'-Run im Weltraum für Kinder, die noch nicht lesen können. Lumi läuft von selbst, ein Tipp lässt sie springen. In jedem Level sammelt sie ein Wort Buchstabe für Buchstabe ein.
+
+**Spielen: https://saturas90.github.io/Hopsabet/**
+
+Zwölf Level: MAMA, OMA, LAMA, LILA, PAPA, OPA, SALAMI, ESEL, TOMATE, NASE, ROSE und der Name des Kindes. Kein Game Over, keine Leben, keine Zeit. Kein Konto, keine Werbung, kein Tracking.
+
+## Auf dem Gerät installieren
+
+Einmal mit Internet öffnen und installieren, danach läuft das Spiel auch offline.
+
+**iPad**
+1. Die Adresse oben in **Safari** öffnen.
+2. Auf *Teilen* tippen (Quadrat mit Pfeil), dann auf *Zum Home-Bildschirm*.
+3. Hopsabet ab jetzt über das neue Symbol starten und einmal mit Internet öffnen.
+
+**Android**
+1. Die Adresse in **Chrome** öffnen.
+2. Im Menü (drei Punkte) *App installieren* oder *Zum Startbildschirm hinzufügen* wählen.
+
+**PC:** Adresse im Browser öffnen. Gesprungen wird mit Leertaste oder Mausklick, Escape macht Pause.
+
+Auf dem iPad haben Safari und das Symbol auf dem Home-Bildschirm getrennte Speicher. Name und Aufnahmen deshalb erst **nach** dem Installieren in der App eingeben. Safari löscht außerdem Daten von Webseiten, die länger nicht besucht wurden. Mit dem Symbol auf dem Home-Bildschirm passiert das nicht so leicht.
+
+## Elternbereich
+
+Auf dem Startbild den Knopf mit den zwei Figuren oben rechts **drei Sekunden gedrückt halten**.
+
+- **Name des Kindes:** wird zu Level 12. Möglich sind A bis Z, Ä, Ö, Ü und ß, höchstens 16 Buchstaben.
+- **Eigene Laute aufnehmen:** Mikrofon antippen, den Laut sprechen („mmm“, nicht „Em“), noch einmal antippen. Die Aufnahme ersetzt die Sprachausgabe für diesen Buchstaben, der Papierkorb löscht sie wieder.
+- **Alle Level freischalten** oder den **Fortschritt zurücksetzen**.
+
+Name, Fortschritt und Aufnahmen bleiben auf dem Gerät und werden nirgendwohin geschickt. Werden im Browser die Webseitendaten gelöscht, sind sie weg.
+
+**Zur Stimme:** Das Spiel sagt das Anlautwort an („Maus“), nie den Buchstabennamen. Es benutzt nur deutsche Stimmen, die auf dem Gerät installiert sind, denn Netzstimmen würden den Text an fremde Server schicken. Fehlt eine solche Stimme, steht im Elternbereich ein Hinweis. Dann lässt sie sich in den Geräteeinstellungen nachladen, oder man nimmt eigene Laute auf. Das Spiel funktioniert auch ganz ohne Ton.
+
+## Entwickeln
+
+Node 22 oder neuer.
+
+```sh
+npm ci
+npm run dev        # Entwicklung
+npm run build      # fertige App in dist/
+npm run preview    # gebaute App auf http://localhost:4173/Hopsabet/
+npm run verify     # Typen, Lint, Unit, Build und Browsertests
+```
+
+Für die Browsertests braucht es einmalig `npx playwright install chromium webkit`. Fehlt WebKit, laufen lokal nur die Android-Tests, mit einer Warnung. In der CI sind beide Browser Pflicht. Die Tests legen Bildschirmfotos in `screenshots/` ab.
+
+Jeder Push auf `main` startet die CI. Ist sie grün, veröffentlicht der Workflow *Pages* den Stand und prüft die echte Adresse in einem Browser.
+
+| Ordner | Inhalt |
+| --- | --- |
+| `src/core` | Physik, Segmente, Levelgenerator, Solver und Bots. Reines TypeScript ohne Phaser |
+| `src/game` | Darstellung mit Phaser, Eingabe, Ton, Aufnahme |
+| `src/ui` | Menüs, Wortleiste, Elternbereich (HTML) |
+| `src/art` | Druckbuchstaben, Anlautbilder, Symbole |
+| `src/theme` | Aussehen der Spielwelt |
+| `src/levels` | Level als JSON |
+
+### Level ändern
+
+Das Format steht in [docs/LEVELFORMAT.md](docs/LEVELFORMAT.md). Die Wortliste ist `WORDS` in `src/core/catalog.ts`, `npm run levels` erzeugt daraus die Dateien in `src/levels/`. `npm test` prüft, ob jedes Segment lösbar ist.
+
+### Thema wechseln
+
+Ein Thema besteht aus Farben und Zeichnungen: Figur, Boden, Himmel, Planeten, Steine und Levelbilder. Regeln, Level und Buchstaben bleiben gleich.
+
+1. `src/theme/space/` kopieren, zum Beispiel nach `src/theme/ocean/`.
+2. Farben in `index.ts` und Zeichnungen in `hero.ts` anpassen. Was ein Thema liefern muss, steht in `src/theme/types.ts`; fehlt etwas, meldet es `npm run typecheck`.
+3. In `src/theme/index.ts` das neue Thema einsetzen.
+4. `npm run icons` erzeugt die App-Symbole neu. Die Hintergrundfarbe beim Start steht in `public/manifest.webmanifest` und `index.html`.
+
+Entscheidungen und ihre Gründe stehen in [DECISIONS.md](DECISIONS.md), der Stand in [PROGRESS.md](PROGRESS.md).

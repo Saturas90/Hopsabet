@@ -6,5 +6,7 @@ Zuerst lesen, dann beim ersten offenen Punkt weitermachen.
 - [x] M2 Core mit Solver und Bots
 - [x] M3 ein Level komplett spielbar
 - [x] M4 alle Level, Bilder und Ton
-- [ ] M5 Elternbereich, Namenslevel, Offline
-- [ ] M6 Sichtprüfung und Feinschliff
+- [x] M5 Elternbereich, Namenslevel, Offline
+- [x] M6 Sichtprüfung und Feinschliff
+
+Nur am echten Gerät zu prüfen: deutsche Stimme, echtes Mikrofon, Installation, Ton nach der ersten Berührung.

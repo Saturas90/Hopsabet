@@ -14,27 +14,29 @@ export function drawGround(
   roundLeft: boolean,
   roundRight: boolean,
 ): void {
-  // Gerade Kanten überlappen das Nachbarstück, sonst schimmert eine Naht durch.
-  if (!roundLeft) x0 -= 2;
-  if (!roundRight) x1 += 2;
-  const w = x1 - x0;
-  const radii = (r: number): Phaser.Types.GameObjects.Graphics.RoundedRectRadius => ({
-    tl: roundLeft ? r : 0,
-    tr: roundRight ? r : 0,
-    bl: 0,
-    br: 0,
-  });
-  g.fillStyle(colors.groundRim).fillRoundedRect(x0, 0, w, 60, radii(16));
-  g.fillStyle(colors.ground).fillRoundedRect(x0, 13, w, 80, radii(14));
-  g.fillStyle(colors.ground).fillRect(x0, 50, w, 60);
-  g.fillStyle(colors.groundDeep).fillRect(x0, 108, w, DEPTH);
+  // Gerade Kanten überlappen das Nachbarstück. Die inneren Flächen reichen dabei
+  // weiter als der helle Rand, sonst schimmert er an der Naht als Strich durch.
+  const layer = (color: number, y: number, height: number, overlap: number, radius: number): void => {
+    const left = roundLeft ? x0 : x0 - overlap;
+    const right = roundRight ? x1 : x1 + overlap;
+    g.fillStyle(color).fillRoundedRect(left, y, right - left, height, {
+      tl: roundLeft ? radius : 0,
+      tr: roundRight ? radius : 0,
+      bl: 0,
+      br: 0,
+    });
+  };
+  layer(colors.groundRim, 0, 60, 2, 16);
+  layer(colors.ground, 13, 97, 5, 14);
+  layer(colors.groundDeep, 108, DEPTH, 8, 0);
   // Krater, immer am selben Weltort, damit nichts springt.
   const step = 170;
   for (let i = Math.ceil(x0 / step); i * step < x1; i++) {
     const jitter = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
     const x = i * step + jitter * 60;
     const rx = 16 + jitter * 18;
-    if (x - rx < x0 + 20 || x + rx > x1 - 20) continue;
+    // Kein Krater ragt über eine Lochkante.
+    if (x - rx < x0 + 20 || x + 70 > x1 - 20) continue;
     g.fillStyle(colors.groundSpot).fillEllipse(x, 44 + jitter * 26, rx * 2, 14 + jitter * 6);
     g.fillStyle(colors.ground).fillEllipse(x + 40, 150 + jitter * 60, 60, 18);
   }

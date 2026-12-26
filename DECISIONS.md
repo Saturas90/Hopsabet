@@ -4,7 +4,7 @@ Kurz notiert: was entschieden wurde und warum.
 
 ## Name
 
-- **Das Spiel heißt „Hopsabet“.** Im Auftrag stand zuerst „Anlauf“, Michael hat das am 26.12.2026 korrigiert.
+- **Das Spiel heißt „Hopsabet“.** Im Auftrag stand zuerst „Anlauf“, das wurde am 26.12.2026 korrigiert.
 
 ## Werkzeuge
 
@@ -40,3 +40,12 @@ Kurz notiert: was entschieden wurde und warum.
 - **Anlautwörter mit kurzem und langem Vokal sind gemischt** (Affe, Ohr, Igel ...), weil ein Bild pro Buchstabe reichen muss. Für O, E, I passt der lange Laut zu OMA, ESEL und LILA.
 - **Hochformat und Querformat funktionieren beide.** Ein Hinweis „bitte drehen“ wäre für das Kind nicht verständlich.
 - **Level werden der Reihe nach frei.** Im Elternbereich lassen sich alle auf einmal freischalten.
+
+## App, Offline und Tests
+
+- **Eigener kleiner Service Worker (`scripts/pwa-plugin.ts`) statt einer Bibliothek.** Er legt beim ersten Besuch alle Dateien ab und liefert sie danach immer aus dem Speicher. Eine neue Version erscheint beim übernächsten Start.
+- **Der Build bricht ab, wenn alles zusammen größer als 5 MB ist.**
+- **Der Name wird nur auf dem Gerät gespeichert**, und Level 12 wird dort im Browser erzeugt. Tests benutzen erfundene Namen.
+- **Der Test-Zugang (`?test=1`) steuert nur Bot, Zeitraffer und Standbild.** Er geht über denselben Weg wie ein Tipp. Ein eigener Test spielt zusätzlich mit echten Tipps auf den Bildschirm.
+- **Die Browsertests laufen im Zeitraffer.** Jeder Tick wird gerechnet, nur gezeichnet wird seltener. Sonst dauert ein Durchlauf ohne Grafikkarte zu lange.
+- **Die CI verteilt `npm run verify` auf mehrere Jobs.** In einem einzigen Job brauchten beide Browser zusammen über eine halbe Stunde.

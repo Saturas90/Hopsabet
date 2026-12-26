@@ -40,7 +40,7 @@ test('ohne Tippen: nach zwei Fehlversuchen leichter und mit Hand, nie zu Ende', 
   const s = await state(page);
   expect(s).toMatchObject({ screen: 'play', easy: true, collected: 0, letterIndex: 0 });
   // Und von hier aus geht es immer noch weiter.
-  await autoplay(page, 4);
+  await autoplay(page, 12);
   await waitForFinish(page);
 });
 
@@ -94,7 +94,7 @@ test('Fortschritt: der Reihe nach frei, nach drei Leveln Pause, nach dem Neulade
   await page.locator('[data-level="5"]').click();
   expect((await state(page)).screen).toBe('map');
 
-  await autoplay(page, 6);
+  await autoplay(page, 12);
   await page.locator('[data-level="1"]').click();
   for (let level = 1; level <= 3; level++) {
     await expect.poll(async () => (await state(page)).screen, { timeout: 60_000 }).toBe('finish');
@@ -116,7 +116,7 @@ test('Fortschritt: der Reihe nach frei, nach drei Leveln Pause, nach dem Neulade
 
 test('gesprochen wird das Anlautwort, nie der Buchstabenname', async ({ page }) => {
   await openGame(page);
-  await autoplay(page, 6);
+  await autoplay(page, 12);
   await startLevel(page, 1);
   await waitForFinish(page);
   const { spoken } = await state(page);
@@ -136,7 +136,7 @@ test('spielbar ohne Ton, ohne Stimme und ohne Speicher', async ({ page }) => {
   });
   const seen = watch(page);
   await openGame(page);
-  await autoplay(page, 6);
+  await autoplay(page, 12);
   await startLevel(page, 1);
   await waitForFinish(page);
   expect(seen.errors).toEqual([]);

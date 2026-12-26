@@ -20,7 +20,7 @@ export class Backdrop {
     this.sky = scene.add.image(0, 0, 'sky').setOrigin(0);
     this.far = scene.add.tileSprite(0, 0, 16, 16, 'starsFar').setOrigin(0);
     this.near = scene.add.tileSprite(0, 0, 16, 16, 'starsNear').setOrigin(0);
-    this.planets = theme.art.planets.map((_, i) => scene.add.image(0, 0, `planet-${i}`));
+    this.planets = theme.art.planets.map((_, i) => scene.add.image(0, 0, `planet-${i}`).setAlpha(0.5));
     this.hills = scene.add.tileSprite(0, 0, 16, 16, 'hills').setOrigin(0, 1);
   }
 

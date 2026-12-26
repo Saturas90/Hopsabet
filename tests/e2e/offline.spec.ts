@@ -54,7 +54,7 @@ test('nach dem ersten Laden startet und läuft das Spiel ohne Server', async ({ 
 
   await page.reload();
   await page.waitForFunction(() => window.hopsabetTest !== undefined);
-  await autoplay(page, 6);
+  await autoplay(page, 12);
   await page.getByRole('button', { name: 'Spielen', exact: true }).click();
   await page.locator('[data-level="1"]').click();
   await waitForFinish(page);

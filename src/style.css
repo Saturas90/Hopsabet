@@ -209,6 +209,8 @@ svg {
 
   .logo {
     grid-column: 1 / -1;
+    /* Der Schriftzug passt zwischen die beiden Eckknöpfe. */
+    width: min(76vw, 760px, calc(100vw - var(--safe-l) - var(--safe-r) - 2 * var(--pad) - 176px));
   }
 
   .start-hero {
@@ -219,6 +221,14 @@ svg {
   .start-play {
     justify-self: start;
     margin-left: 4vw;
+  }
+}
+
+/* Schmal: Der Schriftzug rückt unter die Eckknöpfe. */
+@media (orientation: portrait) {
+  .logo {
+    width: min(90vw, 700px);
+    padding-top: 92px;
   }
 }
 
@@ -285,6 +295,8 @@ svg {
 .map {
   display: grid;
   place-items: center;
+  /* Ohne Sterne: Neben Buchstaben sehen kleine Punkte wie Satzzeichen aus. */
+  background: linear-gradient(var(--sky-0), var(--sky-1) 55%, var(--sky-2));
 }
 
 .planets {
@@ -294,12 +306,21 @@ svg {
   /* So groß wie möglich, aber alle zwölf passen ohne Scrollen neben den Zurück-Knopf. */
   --ball: min(
     170px,
-    calc((100vw - var(--safe-l) - var(--safe-r) - 2 * var(--pad) - 84px * 2 - (var(--cols) - 1) * var(--gap)) / var(--cols)),
+    calc((100vw - var(--safe-l) - var(--safe-r) - 2 * var(--pad) - 84px - (var(--cols) - 1) * var(--gap)) / var(--cols)),
     calc((100vh - var(--safe-t) - var(--safe-b) - 2 * var(--pad) - (var(--rows) - 1) * var(--gap)) / var(--rows) - 44px)
   );
   display: grid;
   grid-template-columns: repeat(var(--cols), var(--ball));
   gap: var(--gap);
+  margin-left: 84px;
+}
+
+/* iPad quer: drei Reihen nutzen den Platz besser als zwei. */
+@media (orientation: landscape) and (max-aspect-ratio: 3 / 2) {
+  .planets {
+    --cols: 4;
+    --rows: 3;
+  }
 }
 
 @media (orientation: portrait) {
@@ -310,9 +331,9 @@ svg {
     --ball: min(
       190px,
       calc((100vw - 2 * var(--pad) - (var(--cols) - 1) * var(--gap)) / var(--cols)),
-      calc((100vh - var(--safe-t) - var(--safe-b) - 2 * var(--pad) - 84px - (var(--rows) - 1) * var(--gap)) / var(--rows) - 44px)
+      max(64px, calc((100vh - var(--safe-t) - var(--safe-b) - 2 * var(--pad) - 84px - (var(--rows) - 1) * var(--gap)) / var(--rows) - 44px))
     );
-    margin-top: 84px;
+    margin: 84px 0 0;
   }
 }
 
@@ -367,7 +388,7 @@ svg {
 }
 
 .planet-word svg {
-  height: 24px;
+  height: min(24px, calc(var(--ball) * 0.24));
   width: auto;
   max-width: calc(var(--ball) + 4px);
 }
@@ -484,7 +505,13 @@ svg {
   justify-content: center;
   align-items: center;
   gap: calc(var(--tile) * 0.1);
-  height: 74px;
+  width: fit-content;
+  height: 78px;
+  margin: 0 auto;
+  padding: 0 8px;
+  border-radius: 24px;
+  /* Dicht genug, dass keine Sterne zwischen den Buchstaben stehen. */
+  background: rgb(20 15 61 / 88%);
 }
 
 .tile {
@@ -494,8 +521,8 @@ svg {
   width: var(--tile);
   height: calc(var(--tile) * 1.12);
   border-radius: calc(var(--tile) * 0.26);
-  background: rgb(20 15 61 / 62%);
-  color: rgb(255 255 255 / 62%);
+  background: rgb(255 255 255 / 10%);
+  color: rgb(255 255 255 / 70%);
   transition:
     width 0.2s,
     height 0.2s,
@@ -884,6 +911,39 @@ svg {
   .letter-row .art {
     grid-column: 2 / 4;
     width: 42px;
+  }
+}
+
+/* Sehr schmale Handys: Knöpfe der Laute in zwei Zeilen, Tafeln enger. */
+@media (max-width: 400px) {
+  .panel {
+    padding-inline: 14px;
+  }
+
+  .row {
+    gap: 8px;
+  }
+
+  .row .btn.big {
+    --size: 92px;
+  }
+
+  .row .btn.mid {
+    --size: 68px;
+  }
+
+  .letter-row {
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-items: center;
+  }
+
+  .letter-row .glyph {
+    width: 40px;
+  }
+
+  .letter-row .art {
+    grid-column: 2 / 4;
+    justify-self: start;
   }
 }
 

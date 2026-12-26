@@ -12,10 +12,14 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Zusammen prüfen diese Jobs dasselbe wie "npm run verify", nur gleichzeitig.
+# Die Browsertests spielen jedes Level in Echtzeitgrafik durch und wären in einem
+# einzigen Job auf den Rechnern der CI (ohne Grafikkarte) viel zu langsam.
 jobs:
-  verify:
+  pruefen:
+    name: Typen, Lint, Unit, Build
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.2.0
@@ -23,13 +27,35 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium webkit
-      - run: npm run verify
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  browser:
+    name: ${{ matrix.project }} ${{ matrix.shard }}/4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium-android, webkit-ipad]
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.project == 'webkit-ipad' && 'webkit' || 'chromium' }}
+      - run: npm run build
+      - run: npm run e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/4
       - name: Bilder und Testbericht aufheben
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: testbericht
+          name: testbericht-${{ matrix.project }}-${{ matrix.shard }}
           path: |
             playwright-report
             screenshots

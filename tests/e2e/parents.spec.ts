@@ -44,7 +44,7 @@ test('Name eingeben schaltet Level 12 frei, bleibt lokal und lässt sich spielen
   await page.reload();
   await openMap(page);
   await expect(page.locator('[data-level="12"]')).not.toHaveClass(/locked/);
-  await autoplay(page, 6);
+  await autoplay(page, 12);
   await page.locator('[data-level="12"]').click();
   await waitForFinish(page);
   expect((await state(page)).level).toBe('JÖRß');
@@ -93,7 +93,7 @@ test('eigene Aufnahme hat Vorrang, übersteht das Neuladen und lässt sich lösc
 
   await page.reload();
   await page.waitForFunction(() => window.hopsabetTest !== undefined);
-  await autoplay(page, 4);
+  await autoplay(page, 12);
   await openMap(page);
   await page.locator('[data-level="1"]').click();
   await waitForFinish(page);
