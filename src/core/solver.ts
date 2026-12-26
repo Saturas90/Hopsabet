@@ -1,4 +1,4 @@
-import { AIR_TICKS, MIN_WINDOW_TICKS, RUN_SPEED } from './constants';
+import { AIR_TICKS, HERO_HEIGHT, MIN_WINDOW_TICKS, RUN_SPEED } from './constants';
 import { type Level, LevelError, type Variant } from './level';
 import { type Body, canJump, type Outcome, startBody, stepBody } from './physics';
 
@@ -222,4 +222,21 @@ export function checkLevel(level: Level, minWindow: number = MIN_WINDOW_TICKS): 
       checked.add(segment[kind]);
     }
   });
+}
+
+/**
+ * Die Flugbahn der nötigen Sprünge: Mitte der Figur in Weltpunkten, alle paar
+ * Ticks. Das Spiel streut dort Sternenstaub als Wegweiser.
+ */
+export function guidePath(variant: Variant, everyTicks = 5): { x: number; y: number }[] {
+  const jumps = solve(variant)?.jumps ?? [];
+  const taps = new Set(jumps.map((jump) => jump.tap));
+  const points: { x: number; y: number }[] = [];
+  const body = startBody();
+  let airborne = 0;
+  while (stepBody(variant, body, taps.has(body.x)) === 'run') {
+    airborne = body.grounded ? 0 : airborne + 1;
+    if (airborne % everyTicks === 3) points.push({ x: body.x, y: (body.y >> 8) + (HERO_HEIGHT >> 1) });
+  }
+  return points;
 }

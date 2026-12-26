@@ -26,3 +26,17 @@ Kurz notiert: was entschieden wurde und warum.
 - **Die leichte Fassung ist immer gleich:** flacher Boden, ein niedriger Buchstabe, Tipp-Hinweis.
 - **Der allererste Sprung in Level 1 zeigt den Tipp-Hinweis sofort.** Das Kind kann keine Anleitung lesen.
 - **Namen:** ß bleibt ß, andere Akzente fallen weg (É wird E), Leerzeichen und Bindestriche auch. Höchstens 16 Buchstaben.
+
+## Darstellung und Ton
+
+- **Menüs und Leiste sind HTML, nur die Spielwelt ist Phaser.** Safe Areas, große Tippflächen und Vorlesehilfen funktionieren in HTML von selbst.
+- **Eigene Druckbuchstaben aus Strichen (`src/art/glyphs.ts`) statt einer Schriftart.** So sehen sie auf jedem Gerät gleich aus und haben runde Schulformen.
+- **Figur: Lumi**, ein kleines rundes, oranges Wesen im Glashelm. Frei erfunden.
+- **Richtige und falsche Buchstaben sehen gleich aus.** Nur die Form des Buchstabens entscheidet.
+- **Sternenstaub zeigt die Flugbahn nur, wo es keine falschen Buchstaben gibt.** Sonst würde er die Lösung verraten.
+- **Keine Hintergrundmusik.** Die Laute sollen gut zu hören sein.
+- **Der Buchstabe wird zweimal angesagt:** am Segmentanfang („das suchst du“) und beim Einsammeln.
+- **Nur Stimmen, die auf dem Gerät liegen (`localService`).** Netzstimmen, etwa „Google Deutsch“ in Chrome am PC, schicken den Text an fremde Server. Gibt es keine lokale deutsche Stimme, bleibt es bei Effekten und eigenen Aufnahmen.
+- **Anlautwörter mit kurzem und langem Vokal sind gemischt** (Affe, Ohr, Igel ...), weil ein Bild pro Buchstabe reichen muss. Für O, E, I passt der lange Laut zu OMA, ESEL und LILA.
+- **Hochformat und Querformat funktionieren beide.** Ein Hinweis „bitte drehen“ wäre für das Kind nicht verständlich.
+- **Level werden der Reihe nach frei.** Im Elternbereich lassen sich alle auf einmal freischalten.

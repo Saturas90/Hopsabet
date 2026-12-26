@@ -20,11 +20,18 @@ export default defineConfig({
   retries: 0,
   workers: isCI ? 2 : 3,
   reporter: isCI ? [['list'], ['github'], ['html', { open: 'never' }]] : [['list']],
-  use: { baseURL: BASE },
+  // Ruhige Oberfläche: Playwright wartet sonst vergeblich, bis pulsierende Knöpfe stillstehen.
+  use: { baseURL: BASE, contextOptions: { reducedMotion: 'reduce' } },
   projects: [
     {
       name: 'chromium-android',
-      use: { ...devices['Pixel 7 landscape'] },
+      use: {
+        ...devices['Pixel 7 landscape'],
+        permissions: ['microphone'],
+        launchOptions: {
+          args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
+        },
+      },
     },
     ...(hasWebkit
       ? [
