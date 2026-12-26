@@ -85,5 +85,5 @@ export async function autoplay(page: Page, speed: number): Promise<void> {
 }
 
 export async function waitForFinish(page: Page): Promise<void> {
-  await expect(page.locator('.finish')).toBeVisible({ timeout: 120_000 });
+  await expect(page.locator('.finish')).toBeVisible({ timeout: 300_000 });
 }

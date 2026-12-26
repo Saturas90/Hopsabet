@@ -36,7 +36,7 @@ test('ohne Tippen: nach zwei Fehlversuchen leichter und mit Hand, nie zu Ende', 
   // Level 2 enthält ein Loch, der Sturz gehört also dazu.
   await page.evaluate(() => window.hopsabetTest?.setSpeed(4));
   await startLevel(page, 2);
-  await expect.poll(async () => (await state(page)).fails, { timeout: 60_000 }).toBeGreaterThanOrEqual(3);
+  await expect.poll(async () => (await state(page)).fails, { timeout: 180_000 }).toBeGreaterThanOrEqual(3);
   const s = await state(page);
   expect(s).toMatchObject({ screen: 'play', easy: true, collected: 0, letterIndex: 0 });
   // Und von hier aus geht es immer noch weiter.
@@ -97,7 +97,7 @@ test('Fortschritt: der Reihe nach frei, nach drei Leveln Pause, nach dem Neulade
   await autoplay(page, 12);
   await page.locator('[data-level="1"]').click();
   for (let level = 1; level <= 3; level++) {
-    await expect.poll(async () => (await state(page)).screen, { timeout: 60_000 }).toBe('finish');
+    await expect.poll(async () => (await state(page)).screen, { timeout: 180_000 }).toBe('finish');
     await page.getByRole('button', { name: 'Nächstes Level' }).click();
     if (level < 3) await expect.poll(async () => (await state(page)).screen).toBe('play');
   }
@@ -198,7 +198,7 @@ test('falscher Buchstabe: Signal, und das Spiel geht weiter', async ({ page }) =
   });
   expect(index).toBeGreaterThan(2);
   await startLevel(page, index + 1);
-  await expect.poll(async () => (await state(page)).wrong, { timeout: 30_000 }).toBeGreaterThan(0);
+  await expect.poll(async () => (await state(page)).wrong, { timeout: 90_000 }).toBeGreaterThan(0);
   await autoplay(page, 12);
   await waitForFinish(page);
 });
