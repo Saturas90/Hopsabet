@@ -2,22 +2,23 @@
 
 `src/voice/*.mp3` enthält alle Ansagen außer dem Namen des Kindes. Zum Spielen und Bauen ist hier nichts nötig, nur für neue Wörter.
 
-1. Wort und Lautschrift in `lautschrift.json` eintragen. Erlaubt sind die Zeichen aus `phonemes.txt` der Stimme, `#` trennt Wörter. Klingt ein kurzes Wort undeutlich, hilft oft das zweite Modell (`"glow-speak"`, eigene `phonemes.txt`). `"im Satz"` prüft das Wort zusätzlich als letztes Wort eines Satzes.
-2. Stimme und Spracherkennung holen. Beides liegt in öffentlichen Docker-Images:
-   - `synesthesiam/opentts:de`, Ordner `/home/opentts/app/voices`
-   - `alphacep/kaldi-de:latest`, Ordner `/opt/vosk-model-de/model`
-3. `pip install onnxruntime numpy vosk` und `ffmpeg` mit MP3 installieren.
-4. `python scripts/voice/sprechen.py <voices> <model> [Wort ...]` aufrufen. Ohne Wörter entstehen alle neu.
+1. Wort in `ansagen.json` eintragen.
+2. Modelle holen:
+   - Stimme: [Supertone/supertonic-3](https://huggingface.co/Supertone/supertonic-3), die Ordner `onnx` und `voice_styles`
+   - Vocoder zum Dehnen der Laute: `larynx/hifi_gan/universal_large/generator.onnx` aus dem Docker-Image `synesthesiam/opentts:de`, Ordner `/home/opentts/app/voices`
+   - Spracherkennung: Ordner `/opt/vosk-model-de/model` aus dem Docker-Image `alphacep/kaldi-de:latest`
+3. `pip install supertonic librosa vosk` und `ffmpeg` mit MP3 installieren.
+4. `python scripts/voice/sprechen.py <supertonic-3> <generator.onnx> <model> [Wort ...]` aufrufen. Ohne Wörter entstehen alle neu.
 
-Das Skript erzeugt von jedem Wort mindestens 18 Fassungen und behält nur eine, die die Spracherkennung richtig versteht.
+Das Skript erzeugt von jedem Wort mindestens neun Fassungen. Es behält nur eine, die die Spracherkennung richtig versteht, und bevorzugt ruhig gesprochene, die am Ende nicht wie eine Frage klingen.
 
 ## Laute
 
-Vor „wie Maus“ steht der Laut aus `laute.json`. `aus` ist eine Silbe, in der er rein vorkommt, `von` und `bis` sind seine Bilder im Mel-Spektrogramm (je 11,6 ms), `lang` dehnt ihn auf so viele Bilder. `wie` ist die Lautschrift des Anlautworts. Neu erzeugen: `... sprechen.py <voices> <model> M`.
+Vor „wie Maus“ steht der Laut aus `laute.json`. `aus` ist ein Wort, in dem er rein vorkommt, `von` und `bis` sind seine Bilder im Mel-Spektrogramm (je 11,6 ms), `lang` dehnt ihn auf so viele Bilder, die ersten `fest` Bilder ausgenommen. Ohne `lang` bleibt er, wie er gesprochen wurde. `zischen` mischt beim S einen zweiten Ausschnitt dazu. Neu erzeugen: `... sprechen.py ... M`.
 
-Die Spracherkennung prüft hier nur „wie Maus“, denn einzelne Laute versteht sie nicht. Die Laute wurden einmal geprüft, indem sie direkt vor einen Wortrest gesetzt wurden: „t“ vor „isch“ muss „Tisch“ ergeben.
+Die Spracherkennung prüft hier nur „wie Maus“, denn einzelne Laute versteht sie nicht. Die Konsonanten wurden einmal geprüft, indem sie direkt vor einen Wortrest gesetzt wurden: „t“ vor „isch“ muss „Tisch“ ergeben. Nur das S ließ sich so nicht eindeutig bestätigen. Bei den Vokalen wurden die Formanten nachgemessen.
 
 ## Herkunft
 
-- Stimme: Thorsten Müller, [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice), CC0. Modelle aus [Larynx](https://github.com/rhasspy/larynx) (MIT) und [glow-speak](https://github.com/rhasspy/glow-speak) (Stimmmodell CC0; der Programmcode, GPL, wird nicht verwendet).
+- Stimme: [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) von Supertone, Stimme F2. Lizenz des Modells: OpenRAIL-M. An den erzeugten Ansagen beansprucht der Hersteller keine Rechte, sie müssen aber als computergeneriert erkennbar sein. Der Hinweis steht im Elternbereich und im README.
 - Vocoder: [HiFi-GAN](https://github.com/jik876/hifi-gan), MIT.

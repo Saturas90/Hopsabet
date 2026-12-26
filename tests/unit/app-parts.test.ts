@@ -104,11 +104,12 @@ describe('Ton', () => {
     expect(pickVoice([])).toBeNull();
   });
 
-  test('nimmt eine männliche Stimme, wenn es eine gibt', () => {
-    const martin = voice('de-DE', true, false, 'Martin');
-    expect(pickVoice([voice('de-DE', true, true), martin])).toBe(martin);
-    expect(pickVoice([voice('de-DE', true, true), voice('en-US', true, false, 'Martin')])?.name).toBe('Anna');
-    expect(pickVoice([voice('de-DE'), voice('de-DE', false, false, 'Conrad Online')])?.name).toBe('Anna');
+  test('nimmt eine weibliche Stimme, wenn es eine gibt', () => {
+    const martin = voice('de-DE', true, true, 'Martin');
+    expect(pickVoice([martin, voice('de-DE')])?.name).toBe('Anna');
+    expect(pickVoice([martin, voice('de-AT')])?.name).toBe('Anna');
+    expect(pickVoice([martin, voice('en-US')])).toBe(martin);
+    expect(pickVoice([martin, voice('de-DE', false, false, 'Katja Online')])).toBe(martin);
     // Apples Stimmen liegen auf dem Gerät, auch wenn localService etwas anderes sagt.
     const apple = { ...voice('de-DE', false), voiceURI: 'com.apple.voice.compact.de-DE.Anna' };
     expect(pickVoice([apple])).toBe(apple);

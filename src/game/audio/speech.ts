@@ -1,7 +1,7 @@
 /** Pause nach dem Abbrechen: Safari verschluckt sonst, was direkt danach gesprochen wird. */
 const AFTER_CANCEL_MS = 80;
 
-/** Männliche deutsche Stimmen von Apple und Windows. Wie sie heißen, ist das Einzige, was der Browser verrät. */
+/** Männliche deutsche Stimmen von Apple und Windows. Nur am Namen sind sie zu erkennen. */
 const MALE = /\b(martin|markus|viktor|yannick|stefan|conrad|killian)\b/i;
 
 /**
@@ -54,8 +54,6 @@ export class Speech {
     const busy = this.stop();
     const utterance = this.utter(text);
     utterance.rate = 0.85;
-    // Gibt es keine männliche Stimme, spricht die vorhandene wenigstens tiefer.
-    utterance.pitch = MALE.test(this.voice.name) ? 1 : 0.8;
     if (busy) this.timer = window.setTimeout(() => this.speakNow(utterance), AFTER_CANCEL_MS);
     else this.speakNow(utterance);
   }
@@ -96,10 +94,12 @@ export class Speech {
 
 type VoiceInfo = Pick<SpeechSynthesisVoice, 'lang' | 'localService' | 'default' | 'name' | 'voiceURI'>;
 
-/** Beste lokale deutsche Stimme: erst männlich, dann de-DE, dann jede andere deutsche. */
+/** Beste lokale deutsche Stimme: weiblich wie die Ansagen, möglichst de-DE, sonst jede andere deutsche. */
 export function pickVoice<T extends VoiceInfo>(voices: readonly T[]): T | null {
   // Apples Stimmen liegen immer auf dem Gerät, auch wenn Safari das nicht bei allen angibt.
   const german = voices.filter((v) => (v.localService || v.voiceURI.startsWith('com.apple.')) && /^de([-_]|$)/i.test(v.lang));
-  const exact = german.filter((v) => /^de[-_]DE$/i.test(v.lang));
-  return german.find((v) => MALE.test(v.name)) ?? exact.find((v) => v.default) ?? exact[0] ?? german[0] ?? null;
+  const female = german.filter((v) => !MALE.test(v.name));
+  const fitting = female.length > 0 ? female : german;
+  const exact = fitting.filter((v) => /^de[-_]DE$/i.test(v.lang));
+  return exact.find((v) => v.default) ?? exact[0] ?? fitting[0] ?? null;
 }
