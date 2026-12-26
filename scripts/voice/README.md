@@ -11,6 +11,12 @@
 
 Das Skript erzeugt von jedem Wort mindestens 18 Fassungen und behält nur eine, die die Spracherkennung richtig versteht.
 
+## Laute
+
+Vor „wie Maus“ steht der Laut aus `laute.json`. `aus` ist eine Silbe, in der er rein vorkommt, `von` und `bis` sind seine Bilder im Mel-Spektrogramm (je 11,6 ms), `lang` dehnt ihn auf so viele Bilder. `wie` ist die Lautschrift des Anlautworts. Neu erzeugen: `... sprechen.py <voices> <model> M`.
+
+Die Spracherkennung prüft hier nur „wie Maus“, denn einzelne Laute versteht sie nicht. Die Laute wurden einmal geprüft, indem sie direkt vor einen Wortrest gesetzt wurden: „t“ vor „isch“ muss „Tisch“ ergeben.
+
 ## Herkunft
 
 - Stimme: Thorsten Müller, [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice), CC0. Modelle aus [Larynx](https://github.com/rhasspy/larynx) (MIT) und [glow-speak](https://github.com/rhasspy/glow-speak) (Stimmmodell CC0; der Programmcode, GPL, wird nicht verwendet).

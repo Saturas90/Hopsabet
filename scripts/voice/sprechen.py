@@ -1,7 +1,8 @@
 """Erzeugt die Ansagen in src/voice/ mit der Stimme "Thorsten". Anleitung: README.md in diesem Ordner.
 
 Von jedem Text entstehen mehrere Fassungen. Eine Spracherkennung hört sie ab, und nur
-eine Fassung, die sie richtig versteht, kommt ins Spiel.
+eine Fassung, die sie richtig versteht, kommt ins Spiel. Für die Buchstaben kommt vor
+"wie Maus" der gedehnte Laut aus laute.json.
 """
 
 import itertools
@@ -24,6 +25,10 @@ NOISES = (0.25, 0.5, 0.667)
 MAX_ROUNDS = 4
 # Klingt genauso, die Spracherkennung schreibt es nur anders.
 SOUNDS_LIKE = {"Rad": {"rat"}, "Lok": {"log"}}
+FRAME = 256  # Abtastwerte je Bild des Mel-Spektrogramms
+LAUT_LENGTH, LAUT_NOISE, LAUT_SEED = 1.5, 0.333, 1  # Dazu passen "von" und "bis" in laute.json.
+LAUT_PAUSE = 0.2
+WIE = {"larynx": "v iː # ", "glow-speak": "v ˈ iː # "}
 MODELS = {"larynx": "larynx/de-de/thorsten-glow_tts", "glow-speak": "glow-speak/de_thorsten"}
 
 
@@ -39,6 +44,9 @@ class Voice:
         self.mel_to_audio = ort.InferenceSession(str(voices / "larynx/hifi_gan/universal_large/generator.onnx"))
 
     def say(self, phonemes: str, length: float, noise: float, seed: int) -> np.ndarray:
+        return trim(self.vocode(self.mel(phonemes, length, noise, seed)))
+
+    def mel(self, phonemes: str, length: float, noise: float, seed: int) -> np.ndarray:
         ids = [self.ids["#"]]
         for word in phonemes.split("#"):
             ids += [self.ids[p] for p in word.split()] + [self.ids["#"]]
@@ -47,7 +55,7 @@ class Voice:
         else:
             ids.append(self.ids["‖"])
         ort.set_seed(seed)
-        mel = self.text_to_mel.run(
+        return self.text_to_mel.run(
             None,
             {
                 "input": np.array([ids], np.int64),
@@ -55,10 +63,38 @@ class Voice:
                 "scales": np.array([noise, length], np.float32),
             },
         )[0]
+
+    def vocode(self, mel: np.ndarray) -> np.ndarray:
         # Das Modell liefert Dezibel zwischen -1 und 1, der Vocoder will natürliche Logarithmen.
         decibel = (np.clip(mel, -1, 1) + 1) * 50 - 80
         mel = np.log(np.maximum(1e-5, np.power(10.0, decibel))).astype(np.float32)
-        return trim(self.mel_to_audio.run(None, {"mel": mel})[0].squeeze())
+        return self.mel_to_audio.run(None, {"mel": mel})[0].squeeze()
+
+    def laut(self, recipe: dict) -> np.ndarray:
+        """Schneidet einen einzelnen Laut aus einer Silbe und dehnt ihn auf "lang" Bilder."""
+        whole = self.mel(recipe["aus"], LAUT_LENGTH, LAUT_NOISE, LAUT_SEED)
+        part = whole[:, :, recipe["von"] : recipe["bis"]]
+        held = "lang" in recipe
+        if held:
+            at = np.linspace(0, part.shape[2] - 1, recipe["lang"])
+            low = np.floor(at).astype(int)
+            high = np.minimum(low + 1, part.shape[2] - 1)
+            part = part[:, :, low] * (1 - (at - low)) + part[:, :, high] * (at - low)
+        silence = np.full((1, 80, 8), whole.min(), np.float32)
+        audio = self.vocode(np.concatenate([silence, part, silence], 2).astype(np.float32))
+        audio = audio[7 * FRAME : -7 * FRAME].copy()
+        fade_in, fade_out = (600, 1800) if held else (100, 700)
+        audio[:fade_in] *= np.linspace(0, 1, fade_in)
+        audio[-fade_out:] *= np.linspace(1, 0, fade_out)
+        # Leise Laute wie F dürfen leiser bleiben als Vokale, aber nicht untergehen.
+        reference = loudness(self.vocode(whole))
+        audio *= np.clip(0.2 * loudness(audio) / reference, 0.09, 0.17) / loudness(audio)
+        return audio * min(1, 0.95 / np.abs(audio).max())
+
+
+def loudness(audio: np.ndarray) -> float:
+    active = np.abs(audio) > np.abs(audio).max() * 0.05
+    return float(np.sqrt(np.mean(audio[active] ** 2)))
 
 
 def trim(audio: np.ndarray) -> np.ndarray:
@@ -68,8 +104,7 @@ def trim(audio: np.ndarray) -> np.ndarray:
     audio = audio[max(0, loud[0] - 400) : loud[-1] + 1500].copy()
     audio[:200] *= np.linspace(0, 1, 200)
     audio[-1000:] *= np.linspace(1, 0, 1000)
-    active = np.abs(audio) > np.abs(audio).max() * 0.05
-    audio *= 0.2 / np.sqrt(np.mean(audio[active] ** 2))
+    audio *= 0.2 / loudness(audio)
     return audio * min(1, 0.95 / np.abs(audio).max())
 
 
@@ -99,7 +134,7 @@ def save(audio: np.ndarray, path: Path) -> None:
 
 
 def best_version(voice: Voice, model: Model, pool: ThreadPoolExecutor, text: str, phonemes: str, before: np.ndarray | None):
-    wanted = {" ".join(re.findall(r"[a-zäöüß]+", text.lower()))} | SOUNDS_LIKE.get(text, set())
+    wanted = {" ".join(re.findall(r"[a-zäöüß]+", text.lower()))} | {t.lower() for t in SOUNDS_LIKE.get(text, set())}
     versions = []
     for round_ in range(MAX_ROUNDS):
 
@@ -138,23 +173,35 @@ def main() -> None:
     ort.set_default_logger_severity(3)
     speakers, model = {name: Voice(voices, name) for name in MODELS}, Model(ears)
     OUT.mkdir(parents=True, exist_ok=True)
+    words = json.loads((HERE / "lautschrift.json").read_text(encoding="utf-8"))
+    letters = json.loads((HERE / "laute.json").read_text(encoding="utf-8"))
     failed = []
+
+    def record(text: str, spoken: str, entry: str | dict, laut: np.ndarray | None = None) -> None:
+        entry = {"larynx": entry} if isinstance(entry, str) else entry
+        name = next(name for name in MODELS if name in entry)
+        sentence = entry.get("im Satz")
+        before = speakers["larynx"].say(sentence, 1.1, 0.333, 1) if sentence else None
+        result = best_version(speakers[name], model, pool, spoken, entry[name], before)
+        if not result:
+            failed.append(text)
+            print(f"{text}: NICHT VERSTANDEN", flush=True)
+            return
+        best, good, count = result
+        audio = best["audio"]
+        if laut is not None:
+            audio = np.concatenate([laut, np.zeros(int(LAUT_PAUSE * RATE)), audio])
+        save(audio, OUT / f"{file_name(text)}.mp3")
+        print(f"{text}: {good}/{count} verstanden, Sicherheit {best['confidence']:.2f}, Tempo {best['length']}, {len(audio) / RATE:.2f} s", flush=True)
+
     with ThreadPoolExecutor(4) as pool:
-        for text, entry in json.loads((HERE / "lautschrift.json").read_text(encoding="utf-8")).items():
-            if only and text not in only:
-                continue
-            entry = {"larynx": entry} if isinstance(entry, str) else entry
-            name = next(name for name in MODELS if name in entry)
-            sentence = entry.get("im Satz")
-            before = speakers["larynx"].say(sentence, 1.1, 0.333, 1) if sentence else None
-            result = best_version(speakers[name], model, pool, text, entry[name], before)
-            if not result:
-                failed.append(text)
-                print(f"{text}: NICHT VERSTANDEN", flush=True)
-                continue
-            best, good, count = result
-            save(best["audio"], OUT / f"{file_name(text)}.mp3")
-            print(f"{text}: {good}/{count} verstanden, Sicherheit {best['confidence']:.2f}, Tempo {best['length']}, {len(best['audio']) / RATE:.2f} s", flush=True)
+        for text, entry in words.items():
+            if not only or text in only:
+                record(text, text, entry)
+        for letter, recipe in letters.items():
+            if not only or letter in only:
+                phrase = {model_: WIE[model_] + recipe["wie"][model_] for model_ in recipe["wie"]}
+                record(f"{letter} wie {recipe['Wort']}", f"wie {recipe['Wort']}", phrase, speakers["larynx"].laut(recipe))
     if failed:
         sys.exit(f"Ohne brauchbare Fassung: {', '.join(failed)}")
 

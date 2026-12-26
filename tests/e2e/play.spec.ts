@@ -177,13 +177,13 @@ test('schneller Wechsel zwischen den Welten zeigt immer die zuletzt gewählte', 
   expect(seen).toEqual({ errors: [], foreign: [] });
 });
 
-test('jedes Anlautwort kommt einmal vor dem Buchstaben, beim Einsammeln nur der Erfolgston', async ({ page }) => {
+test('jede Ansage „Laut wie Wort“ kommt einmal vor dem Buchstaben, beim Einsammeln nur der Erfolgston', async ({ page }) => {
   await openGame(page);
   await autoplay(page, 12);
   await startLevel(page, 1);
   await waitForFinish(page);
   const { spoken } = await state(page);
-  expect(spoken.map((s) => s.text)).toEqual(['Maus', 'Affe', 'Maus', 'Affe', 'Mama']);
+  expect(spoken.map((s) => s.text)).toEqual(['M wie Maus', 'A wie Affe', 'M wie Maus', 'A wie Affe', 'Mama']);
 });
 
 test('falscher Buchstabe: Signal, und das Spiel geht weiter', async ({ page }) => {

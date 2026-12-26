@@ -8,7 +8,7 @@ import { clipName, clipUrl } from '../../src/game/audio/clips';
 import { pickFormat } from '../../src/game/audio/recorder';
 import { RecordingStore } from '../../src/game/audio/recordings';
 import { pickVoice } from '../../src/game/audio/speech';
-import { BREAK_QUESTION } from '../../src/game/audio/voice';
+import { BREAK_QUESTION, letterText } from '../../src/game/audio/voice';
 import { PLAY_HEIGHT, viewLayout } from '../../src/game/view-layout';
 import { readSaved, Store } from '../../src/store';
 import { WORLDS } from '../../src/worlds';
@@ -114,11 +114,14 @@ describe('Ton', () => {
     expect(pickVoice([apple])).toBe(apple);
   });
 
-  test('zu jedem Anlautwort, jedem festen Wort und der Pausenfrage gibt es eine Ansage', () => {
+  test('zu jedem Buchstaben mit Anlautbild, jedem festen Wort und der Pausenfrage gibt es eine Ansage', () => {
     expect(clipName('Güterzug')).toBe('gueterzug');
     expect(clipName('Straße, bitte!')).toBe('strasse-bitte');
     const words = Object.values(WORDS).flat().map((word) => word.charAt(0) + word.slice(1).toLowerCase());
-    const texts = [...Object.values(ANLAUTE).map((a) => a?.word ?? ''), ...words, BREAK_QUESTION];
+    expect(letterText('Ö')).toBe('Ö wie Öl');
+    expect(letterText('ß')).toBeNull();
+    const letters = Object.keys(ANLAUTE).map((letter) => letterText(letter) ?? '');
+    const texts = [...letters, ...words, BREAK_QUESTION];
     expect(texts.filter((text) => !clipUrl(text))).toEqual([]);
     expect(clipUrl('Name')).toBeNull();
   });

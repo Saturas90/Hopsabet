@@ -52,7 +52,8 @@ Kurz notiert: was entschieden wurde und warum.
 - **Sternenstaub zeigt die Flugbahn nur, wo es keine falschen Buchstaben gibt.** Sonst würde er die Lösung verraten.
 - **In der Zug-Welt pfeift am Ende die Lok, in der Flugzeug-Welt klingt der Flughafen-Gong**, statt der Fanfare und nicht zusätzlich. So klingt nie zweierlei gleichzeitig.
 - **Keine Hintergrundmusik.** Die Laute sollen gut zu hören sein.
-- **Der Buchstabe wird nur am Segmentanfang angesagt („das suchst du“).** Beim Einsammeln kommt allein der Erfolgston. Anfangs wurde das Anlautwort dabei wiederholt, das hat beim Spielen verwirrt.
+- **Angesagt wird der Laut mit seinem Wort („Mmm wie Maus“), nicht der Buchstabenname („Em wie Maus“).** So passt es zum Lesenlernen nach Lauten. Dehnbare Laute werden etwa 0,35 Sekunden gehalten, P, T und K kommen ohne Vokal dahinter, B, D und G nur mit einem ganz kurzen. S ist weich wie in Sonne.
+- **Der Buchstabe wird nur am Segmentanfang angesagt („das suchst du“).** Beim Einsammeln kommt allein der Erfolgston. Anfangs wurde die Ansage dabei wiederholt, das hat beim Spielen verwirrt.
 - **Die Ansagen sind mitgelieferte Tondateien, nicht mehr die Sprachausgabe des Geräts.** Auf Apple-Geräten blieb sie stumm, obwohl die Effekte zu hören waren, und eine männliche deutsche Stimme bieten die wenigsten Geräte. Die Dateien klingen überall gleich und laufen über denselben Ausgang wie die Effekte. Stimme: „Thorsten“ (CC0), erzeugt mit `scripts/voice`. Eine Spracherkennung prüft jede Datei auf Verständlichkeit.
 - **Den Namen des Kindes spricht das Gerät,** weil er nie ins Repository darf. Dafür kommen nur Stimmen infrage, die auf dem Gerät liegen, am liebsten männliche. Netzstimmen, etwa „Google Deutsch“ in Chrome am PC, schicken den Text an fremde Server.
 - **Anlautwörter mit kurzem und langem Vokal sind gemischt** (Affe, Ohr, Igel ...), weil ein Bild pro Buchstabe reichen muss. Für O, E, I passt der lange Laut zu OMA, ESEL und LILA.
