@@ -187,6 +187,7 @@ test('jedes Anlautwort kommt einmal vor dem Buchstaben, beim Einsammeln nur der 
 });
 
 test('falscher Buchstabe: Signal, und das Spiel geht weiter', async ({ page }) => {
+  const seen = watch(page);
   await seedSave(page, { unlockAll: true });
   await openGame(page);
   await page.evaluate(() => window.hopsabetTest?.setSpeed(6));
@@ -201,6 +202,7 @@ test('falscher Buchstabe: Signal, und das Spiel geht weiter', async ({ page }) =
   await expect.poll(async () => (await state(page)).wrong, { timeout: 90_000 }).toBeGreaterThan(0);
   await autoplay(page, 12);
   await waitForFinish(page);
+  expect(seen.errors).toEqual([]);
 });
 
 test('spielbar ohne Ton, ohne Stimme und ohne Speicher', async ({ page }) => {

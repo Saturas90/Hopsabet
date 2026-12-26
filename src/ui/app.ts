@@ -372,8 +372,8 @@ export class App implements PlayListener {
         break;
       case 'decoy':
         this.sfx.decoy();
-        // Spürbar, wo es das Gerät kann (Android). Safari kennt vibrate() nicht.
-        if ('vibrate' in navigator && !this.store.muted) navigator.vibrate([60, 50, 60]);
+        // Spürbar, wo es das Gerät kann (Android). In WebKit gibt es den Namen, aber keine Funktion dahinter.
+        if (typeof navigator.vibrate === 'function' && !this.store.muted) navigator.vibrate([60, 50, 60]);
         break;
       case 'fall':
         this.sfx.fall();
