@@ -76,6 +76,8 @@ export async function openMap(page: Page, world: WorldId = 'weltraum'): Promise<
 }
 
 export async function autoplay(page: Page, speed: number): Promise<void> {
+  // Der Test-Zugang lädt nach der Seite. Direkt nach einem Neuladen ist er manchmal noch nicht da.
+  await page.waitForFunction(() => window.hopsabetTest !== undefined);
   await page.evaluate((factor) => {
     window.hopsabetTest?.autoplay(true);
     window.hopsabetTest?.setSpeed(factor);
