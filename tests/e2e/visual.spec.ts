@@ -157,7 +157,7 @@ LEVELS.forEach(({ world, number, level }) => {
     await expect.poll(async () => {
       const s = await state(page);
       return s.letterIndex === index && s.x >= stopAt;
-    }, { timeout: 60_000 }).toBe(true);
+    }, { timeout: 180_000 }).toBe(true);
     await shots(page, info.project.name, browserName, `${world}-level-${String(number).padStart(2, '0')}`, () => checkInside(page, '.tile'));
   });
 });
@@ -173,7 +173,7 @@ for (const world of WORLD_IDS) {
     await shots(page, project, browserName, `40-pause-${world}`, () => checkInside(page, '.overlay:not([hidden]) .panel'));
     await page.getByRole('button', { name: 'Weiterspielen' }).click();
     for (let level = 1; level <= 3; level++) {
-      await expect.poll(async () => (await state(page)).screen, { timeout: 60_000 }).toBe('finish');
+      await expect.poll(async () => (await state(page)).screen, { timeout: 180_000 }).toBe('finish');
       if (level === 1) {
         await waitForFinish(page);
         await page.waitForTimeout(1200);

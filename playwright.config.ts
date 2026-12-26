@@ -13,7 +13,8 @@ const BASE = 'http://127.0.0.1:4173/Hopsabet/';
 
 export default defineConfig({
   testDir: 'tests/e2e',
-  timeout: 180_000,
+  // GitHub-Rechner ohne Grafikkarte zeichnen je nach Tag dreimal so langsam. Die Grenzen fangen nur Hänger ab.
+  timeout: 360_000,
   expect: { timeout: 15_000 },
   fullyParallel: true,
   forbidOnly: isCI,
