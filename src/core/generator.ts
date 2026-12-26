@@ -68,6 +68,8 @@ const LEAD = 380;
 /** Flacher Boden zwischen zwei Aufgaben. */
 const BREATHER = 300;
 const LOW_Y = 34;
+/** So weit liegt ein hoher Buchstabe mindestens über dem Boden, wenn unter ihm ein falscher hängt. */
+const APART_Y = 158;
 const DECK_Y = 92;
 
 function draft(shape: Shape, difficulty: Difficulty, rng: Rng, falseLetter: () => string): Variant {
@@ -108,12 +110,12 @@ function draft(shape: Shape, difficulty: Difficulty, rng: Rng, falseLetter: () =
       target = { x: lastCenter, y: highY };
       break;
     case 'high':
-      target = { x, y: highY };
+      target = { x, y: APART_Y + rng.int(0, 10) };
       decoys.push({ letter: falseLetter(), x, y: LOW_Y });
       break;
     case 'low':
       target = { x, y: LOW_Y };
-      decoys.push({ letter: falseLetter(), x, y: highY });
+      decoys.push({ letter: falseLetter(), x, y: APART_Y + rng.int(0, 10) });
       break;
     case 'deck':
     case 'under': {

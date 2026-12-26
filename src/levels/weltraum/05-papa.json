@@ -13,11 +13,11 @@
         "platforms": [],
         "target": {
           "x": 548,
-          "y": 129
+          "y": 163
         },
         "decoys": [
           {
-            "letter": "L",
+            "letter": "A",
             "x": 548,
             "y": 34
           }
@@ -28,24 +28,24 @@
     {
       "letter": "A",
       "normal": {
-        "length": 1108,
+        "length": 1116,
         "gaps": [
           {
-            "x": 385,
-            "w": 91
+            "x": 388,
+            "w": 86
           }
         ],
         "stones": [],
         "platforms": [],
         "target": {
-          "x": 779,
+          "x": 785,
           "y": 34
         },
         "decoys": [
           {
-            "letter": "J",
-            "x": 779,
-            "y": 140
+            "letter": "F",
+            "x": 785,
+            "y": 159
           }
         ],
         "hint": false
@@ -54,23 +54,23 @@
     {
       "letter": "P",
       "normal": {
-        "length": 1144,
+        "length": 1128,
         "gaps": [
           {
-            "x": 384,
-            "w": 97
+            "x": 386,
+            "w": 85
           }
         ],
         "stones": [],
         "platforms": [],
         "target": {
-          "x": 816,
-          "y": 131
+          "x": 799,
+          "y": 162
         },
         "decoys": [
           {
-            "letter": "N",
-            "x": 816,
+            "letter": "A",
+            "x": 799,
             "y": 34
           }
         ],
@@ -80,23 +80,23 @@
     {
       "letter": "A",
       "normal": {
-        "length": 1048,
+        "length": 1028,
         "gaps": [],
         "stones": [
           {
-            "x": 411
+            "x": 391
           }
         ],
         "platforms": [],
         "target": {
-          "x": 718,
+          "x": 700,
           "y": 34
         },
         "decoys": [
           {
-            "letter": "P",
-            "x": 718,
-            "y": 131
+            "letter": "H",
+            "x": 700,
+            "y": 164
           }
         ],
         "hint": false

@@ -40,7 +40,7 @@
         "platforms": [],
         "target": {
           "x": 523,
-          "y": 134
+          "y": 166
         },
         "decoys": [
           {
@@ -55,29 +55,29 @@
     {
       "letter": "L",
       "normal": {
-        "length": 1420,
+        "length": 1364,
         "gaps": [
           {
-            "x": 406,
-            "w": 108
+            "x": 389,
+            "w": 91
           }
         ],
         "stones": [],
         "platforms": [
           {
-            "x": 851,
-            "w": 269,
+            "x": 782,
+            "w": 281,
             "y": 92
           }
         ],
         "target": {
-          "x": 985,
+          "x": 922,
           "y": 34
         },
         "decoys": [
           {
-            "letter": "W",
-            "x": 985,
+            "letter": "K",
+            "x": 922,
             "y": 126
           }
         ],
@@ -87,19 +87,30 @@
     {
       "letter": "O",
       "normal": {
-        "length": 860,
-        "gaps": [],
+        "length": 1388,
+        "gaps": [
+          {
+            "x": 388,
+            "w": 96
+          }
+        ],
         "stones": [],
-        "platforms": [],
+        "platforms": [
+          {
+            "x": 815,
+            "w": 272,
+            "y": 92
+          }
+        ],
         "target": {
-          "x": 532,
-          "y": 128
+          "x": 951,
+          "y": 34
         },
         "decoys": [
           {
-            "letter": "M",
-            "x": 532,
-            "y": 34
+            "letter": "P",
+            "x": 951,
+            "y": 126
           }
         ],
         "hint": false
@@ -108,30 +119,19 @@
     {
       "letter": "T",
       "normal": {
-        "length": 1412,
-        "gaps": [
-          {
-            "x": 411,
-            "w": 93
-          }
-        ],
+        "length": 856,
+        "gaps": [],
         "stones": [],
-        "platforms": [
-          {
-            "x": 819,
-            "w": 292,
-            "y": 92
-          }
-        ],
+        "platforms": [],
         "target": {
-          "x": 965,
-          "y": 34
+          "x": 528,
+          "y": 168
         },
         "decoys": [
           {
-            "letter": "D",
-            "x": 965,
-            "y": 126
+            "letter": "P",
+            "x": 528,
+            "y": 34
           }
         ],
         "hint": false

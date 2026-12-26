@@ -18,11 +18,11 @@
         "platforms": [],
         "target": {
           "x": 811,
-          "y": 130
+          "y": 163
         },
         "decoys": [
           {
-            "letter": "E",
+            "letter": "G",
             "x": 811,
             "y": 34
           }
@@ -33,22 +33,22 @@
     {
       "letter": "A",
       "normal": {
-        "length": 1072,
+        "length": 1032,
         "gaps": [],
         "stones": [
           {
-            "x": 404
+            "x": 392
           }
         ],
         "platforms": [],
         "target": {
-          "x": 742,
-          "y": 131
+          "x": 701,
+          "y": 159
         },
         "decoys": [
           {
-            "letter": "N",
-            "x": 742,
+            "letter": "G",
+            "x": 701,
             "y": 34
           }
         ],
@@ -58,24 +58,24 @@
     {
       "letter": "G",
       "normal": {
-        "length": 1136,
+        "length": 1132,
         "gaps": [],
         "stones": [],
         "platforms": [
           {
-            "x": 553,
-            "w": 281,
+            "x": 522,
+            "w": 307,
             "y": 92
           }
         ],
         "target": {
-          "x": 693,
+          "x": 675,
           "y": 126
         },
         "decoys": [
           {
-            "letter": "E",
-            "x": 693,
+            "letter": "W",
+            "x": 675,
             "y": 34
           }
         ],
@@ -85,24 +85,24 @@
     {
       "letter": "E",
       "normal": {
-        "length": 1164,
+        "length": 1156,
         "gaps": [
           {
-            "x": 392,
-            "w": 108
+            "x": 407,
+            "w": 98
           }
         ],
         "stones": [],
         "platforms": [],
         "target": {
-          "x": 833,
+          "x": 826,
           "y": 34
         },
         "decoys": [
           {
-            "letter": "O",
-            "x": 833,
-            "y": 136
+            "letter": "M",
+            "x": 826,
+            "y": 166
           }
         ],
         "hint": false
@@ -111,23 +111,23 @@
     {
       "letter": "N",
       "normal": {
-        "length": 1060,
+        "length": 1056,
         "gaps": [],
         "stones": [
           {
-            "x": 417
+            "x": 409
           }
         ],
         "platforms": [],
         "target": {
-          "x": 732,
+          "x": 725,
           "y": 34
         },
         "decoys": [
           {
-            "letter": "I",
-            "x": 732,
-            "y": 129
+            "letter": "O",
+            "x": 725,
+            "y": 166
           }
         ],
         "hint": false

@@ -1,6 +1,6 @@
 import { DOWN_TICKS, FAILS_UNTIL_EASY, HERO_HALF_WIDTH, LETTER_HALF, RETURN_TICKS } from './constants';
 import type { Level, Segment, Variant } from './level';
-import { type Body, startBody, stepBody, touches } from './physics';
+import { type Body, startBody, stepBody, takesDecoy } from './physics';
 
 export type RunPhase =
   /** Die Figur läuft und springt. */
@@ -111,7 +111,7 @@ export class LevelRun {
       this.events.push({ type: 'collect', letter: stage.letter, index: stage.index });
     }
     stage.variant.decoys.forEach((decoy, i) => {
-      if (this.bumped.has(i) || !touches(body, decoy)) return;
+      if (this.bumped.has(i) || !takesDecoy(body, decoy)) return;
       this.bumped.add(i);
       this.events.push({ type: 'decoy', decoy: i, letter: decoy.letter });
     });

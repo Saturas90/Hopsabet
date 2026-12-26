@@ -39,7 +39,7 @@ Auf dem Startbild den Knopf mit den zwei Figuren oben rechts **drei Sekunden ged
 
 Name, Fortschritt und Aufnahmen bleiben auf dem Gerät und werden nirgendwohin geschickt. Werden im Browser die Webseitendaten gelöscht, sind sie weg.
 
-**Zur Stimme:** Das Spiel sagt das Anlautwort an („Maus“), nie den Buchstabennamen. Es benutzt nur deutsche Stimmen, die auf dem Gerät installiert sind, denn Netzstimmen würden den Text an fremde Server schicken. Fehlt eine solche Stimme, steht im Elternbereich ein Hinweis. Dann lässt sie sich in den Geräteeinstellungen nachladen, oder man nimmt eigene Laute auf. Das Spiel funktioniert auch ganz ohne Ton.
+**Zur Stimme:** Das Spiel sagt das Anlautwort an („Maus“), nie den Buchstabennamen. Die Ansagen werden mitgeliefert und brauchen keine Stimme auf dem Gerät. Nur den Namen des Kindes spricht das Gerät selbst, und zwar mit einer deutschen Stimme, die darauf installiert ist. Fehlt sie, steht im Elternbereich ein Hinweis. Das Spiel funktioniert auch ganz ohne Ton.
 
 ## Entwickeln
 
@@ -70,6 +70,8 @@ Jeder Push auf `main` startet die CI. Ist sie grün, veröffentlicht der Workflo
 ### Level ändern
 
 Das Format steht in [docs/LEVELFORMAT.md](docs/LEVELFORMAT.md). Die Wortlisten stehen in `WORDS` in `src/core/catalog.ts`, `npm run levels` erzeugt daraus die Dateien in `src/levels/`. Zu jedem Wort gehört ein Bild in `src/art/pictures.ts`, `train-pictures.ts` oder `plane-pictures.ts`. `npm test` prüft, ob jedes Segment lösbar ist.
+
+Neue Wörter brauchen eine Ansage, sonst schlägt `npm test` fehl. Wie sie entsteht, steht in [scripts/voice/README.md](scripts/voice/README.md).
 
 ### Thema wechseln oder ergänzen
 

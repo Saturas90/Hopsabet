@@ -168,7 +168,7 @@ test('eigene Aufnahme hat Vorrang, übersteht das Neuladen und lässt sich lösc
   const { spoken } = await state(page);
   expect(spoken.filter((s) => s.text === 'M' && s.source === 'recording').length).toBeGreaterThan(0);
   expect(spoken.some((s) => s.text === 'Maus')).toBe(false);
-  expect(spoken.some((s) => s.text === 'Affe' && s.source === 'speech')).toBe(true);
+  expect(spoken.some((s) => s.text === 'Affe' && s.source === 'clip')).toBe(true);
 
   await page.reload();
   await page.waitForFunction(() => window.hopsabetTest !== undefined);
@@ -176,7 +176,7 @@ test('eigene Aufnahme hat Vorrang, übersteht das Neuladen und lässt sich lösc
   await row.getByRole('button', { name: 'Aufnahme für M löschen' }).click();
   await expect(row.getByRole('button', { name: 'Aufnahme für M löschen' })).toBeDisabled();
   await row.getByRole('button', { name: 'M anhören' }).click();
-  await expect.poll(async () => (await state(page)).spoken.at(-1)).toEqual({ source: 'speech', text: 'Maus' });
+  await expect.poll(async () => (await state(page)).spoken.at(-1)).toEqual({ source: 'clip', text: 'Maus' });
 });
 
 test('ein Gerät ohne Aufnahmefunktion bekommt eine Erklärung', async ({ page }) => {

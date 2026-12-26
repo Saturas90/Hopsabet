@@ -27,6 +27,11 @@ export const BUFFER_TICKS = 8;
 
 /** Halbe Kantenlänge der Trefferfläche eines Buchstabens. */
 export const LETTER_HALF = 28;
+/**
+ * Bei falschen Buchstaben ist sie viel kleiner: Nur wer sie wirklich trifft, hat
+ * sie gewählt. So lässt sich der richtige nehmen, ohne den falschen zu streifen.
+ */
+export const DECOY_HALF = 10;
 /** Trefferfläche eines Steins. */
 export const STONE_HALF_WIDTH = 14;
 export const STONE_HEIGHT = 28;

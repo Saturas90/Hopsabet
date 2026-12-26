@@ -19,7 +19,7 @@ Ein Level ist eine JSON-Datei in `src/levels/<welt>/`, also `weltraum`, `zuege` 
         "stones": [],
         "platforms": [],
         "target": { "x": 780, "y": 34 },
-        "decoys": [{ "letter": "M", "x": 780, "y": 136 }]
+        "decoys": [{ "letter": "M", "x": 780, "y": 160 }]
       }
     },
     { "letter": "M", "normal": { "length": 920, "target": { "x": 560, "y": 130 } } },
@@ -34,7 +34,7 @@ Ein Level ist eine JSON-Datei in `src/levels/<welt>/`, also `weltraum`, `zuege` 
 - `x` zählt ab dem Segmentanfang nach rechts, `y` ab dem Boden nach oben.
 - Die Figur läuft 4 Weltpunkte pro Tick, das sind 240 pro Sekunde. Sie ist 36 breit und 60 hoch.
 - Ein Sprung dauert 55 Ticks (rund 0,9 s), ist 128 hoch und auf flachem Boden 220 weit.
-- Ein Buchstabe trifft in einem Quadrat von 56 × 56 um seinen Mittelpunkt.
+- Der richtige Buchstabe trifft in einem Quadrat von 56 × 56 um seinen Mittelpunkt, ein falscher nur in einem von 20 × 20. Wer ihn bloß streift, hat ihn nicht gewählt.
 
 ## Felder
 
@@ -72,7 +72,8 @@ Felder einer Fassung (`normal` und `easy`):
 
 4. Jede Fassung ist lösbar, und die Figur steht am Ende wieder auf dem Boden.
 5. Jeder nötige Sprung hat ein zusammenhängendes Zeitfenster von mindestens 18 Ticks (300 ms). Nach jedem Tipp in diesem Fenster bleibt auch der Rest so lösbar.
-6. Das gilt auch, wenn die Figur springend aus dem vorigen Segment ankommt.
+6. Auf diesem Weg berührt die Figur keinen falschen Buchstaben, bevor sie den richtigen hat. Mit rund 125 Punkten Abstand in der Höhe geht das bequem.
+7. Das gilt auch, wenn die Figur springend aus dem vorigen Segment ankommt.
 
 ## Eigene Level prüfen
 

@@ -62,6 +62,8 @@ export class PlayScene extends Phaser.Scene {
   private previous = { x: 0, y: 0 };
   private downAt = { x: 0, kind: 'fall' as 'fall' | 'stumble' };
   private celebrated = false;
+  /** Berührte falsche Buchstaben im laufenden Level, für den Test-Zugang. */
+  wrongCount = 0;
   private unit = 1;
   private heroScreenX = 0;
   private groundScreenY = 0;
@@ -147,6 +149,7 @@ export class PlayScene extends Phaser.Scene {
     this.clear();
     this.listener = listener;
     this.run = new LevelRun(level);
+    this.wrongCount = 0;
     this.layout();
     this.handleEvents(this.run);
     this.previous = { x: this.run.worldX, y: 0 };
@@ -234,7 +237,17 @@ export class PlayScene extends Phaser.Scene {
         this.sparkle.explode(18, middle.x + 20, middle.y - 20);
         break;
       case 'decoy':
-        view?.bumpDecoy(event.decoy, run.body.vy > 0 ? 1 : -1);
+        this.wrongCount += 1;
+        view?.bumpDecoy(event.decoy);
+        // Die Figur schüttelt sich kurz, läuft aber weiter.
+        this.tweens.add({
+          targets: this.hero.root,
+          angle: { from: -9, to: 9 },
+          duration: 80,
+          yoyo: true,
+          repeat: 2,
+          onComplete: () => this.hero.root.setAngle(0),
+        });
         break;
       case 'fall':
       case 'stumble':

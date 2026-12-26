@@ -76,11 +76,11 @@
         "platforms": [],
         "target": {
           "x": 724,
-          "y": 135
+          "y": 168
         },
         "decoys": [
           {
-            "letter": "L",
+            "letter": "H",
             "x": 724,
             "y": 34
           }
@@ -91,24 +91,24 @@
     {
       "letter": "N",
       "normal": {
-        "length": 1120,
+        "length": 1160,
         "gaps": [],
         "stones": [],
         "platforms": [
           {
-            "x": 557,
-            "w": 260,
+            "x": 554,
+            "w": 306,
             "y": 92
           }
         ],
         "target": {
-          "x": 687,
+          "x": 707,
           "y": 126
         },
         "decoys": [
           {
-            "letter": "K",
-            "x": 687,
+            "letter": "L",
+            "x": 707,
             "y": 34
           }
         ],
@@ -118,22 +118,24 @@
     {
       "letter": "E",
       "normal": {
-        "length": 1020,
+        "length": 1148,
         "gaps": [],
-        "stones": [
+        "stones": [],
+        "platforms": [
           {
-            "x": 384
+            "x": 551,
+            "w": 297,
+            "y": 92
           }
         ],
-        "platforms": [],
         "target": {
-          "x": 692,
-          "y": 134
+          "x": 699,
+          "y": 126
         },
         "decoys": [
           {
             "letter": "U",
-            "x": 692,
+            "x": 699,
             "y": 34
           }
         ],
@@ -143,25 +145,30 @@
     {
       "letter": "L",
       "normal": {
-        "length": 1308,
-        "gaps": [],
+        "length": 1416,
+        "gaps": [
+          {
+            "x": 393,
+            "w": 102
+          }
+        ],
         "stones": [],
         "platforms": [
           {
-            "x": 538,
-            "w": 467,
-            "y": 56
+            "x": 808,
+            "w": 308,
+            "y": 92
           }
         ],
         "target": {
-          "x": 875,
-          "y": 212
+          "x": 962,
+          "y": 34
         },
         "decoys": [
           {
-            "letter": "N",
-            "x": 875,
-            "y": 90
+            "letter": "O",
+            "x": 962,
+            "y": 126
           }
         ],
         "hint": false

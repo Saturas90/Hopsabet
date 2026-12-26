@@ -11,7 +11,7 @@ export class StageView {
   private readonly root: Phaser.GameObjects.Container;
   private readonly target: Phaser.GameObjects.Container;
   private readonly targetBaseY: number;
-  private readonly decoys: { image: Phaser.GameObjects.Image; baseY: number; bumped: boolean }[] = [];
+  private readonly decoys: { node: Phaser.GameObjects.Container; cross: Phaser.GameObjects.Graphics; baseY: number; bumped: boolean }[] = [];
   private readonly dust: { dot: Phaser.GameObjects.Image; x: number; y: number }[] = [];
   private readonly tapZone: Phaser.GameObjects.Graphics | null = null;
   /** Bereich, in dem ein Tipp zum Ziel führt, für die tippende Hand. */
@@ -24,7 +24,7 @@ export class StageView {
     parent: Phaser.GameObjects.Container,
     readonly stage: Stage,
     theme: Theme,
-    private readonly texel: number,
+    texel: number,
   ) {
     const { variant, origin } = stage;
     this.root = scene.add.container(origin, 0);
@@ -81,9 +81,11 @@ export class StageView {
     }
 
     for (const decoy of variant.decoys) {
-      const image = scene.add.image(decoy.x, -decoy.y, textureKey(theme, `letter-${decoy.letter}`)).setScale(texel * 0.7);
-      this.decoys.push({ image, baseY: -decoy.y, bumped: false });
-      this.root.add(image);
+      const image = scene.add.image(0, 0, textureKey(theme, `letter-${decoy.letter}`)).setScale(texel * 0.7);
+      const cross = drawCross(scene.add.graphics()).setVisible(false);
+      const node = scene.add.container(decoy.x, -decoy.y, [image, cross]);
+      this.decoys.push({ node, cross, baseY: -decoy.y, bumped: false });
+      this.root.add(node);
     }
 
     this.targetBaseY = -variant.target.y;
@@ -109,7 +111,7 @@ export class StageView {
   update(timeMs: number, heroX: number, heroMiddleY: number): void {
     if (!this.collected) this.target.y = this.targetBaseY + Math.sin(timeMs / 380) * 4;
     this.decoys.forEach((d, i) => {
-      if (!d.bumped) d.image.y = d.baseY + Math.sin(timeMs / 380 + 2 + i) * 4;
+      if (!d.bumped) d.node.y = d.baseY + Math.sin(timeMs / 380 + 2 + i) * 4;
     });
     this.tapZone?.setAlpha(0.55 + Math.sin(timeMs / 120) * 0.35);
     const localX = heroX - this.stage.origin;
@@ -122,23 +124,45 @@ export class StageView {
   takeTarget(): { x: number; y: number } {
     this.collected = true;
     this.target.setVisible(false);
+    // Die Wahl ist getroffen: Übrige falsche Buchstaben verschwinden und stören nicht mehr.
+    for (const decoy of this.decoys) {
+      if (decoy.bumped) continue;
+      decoy.bumped = true;
+      this.scene.tweens.add({ targets: decoy.node, alpha: 0, scale: 0.4, duration: 260 });
+    }
     return { x: this.stage.origin + this.target.x, y: this.target.y };
   }
 
-  /** Der falsche Buchstabe federt weg und kommt sanft zurück. */
-  bumpDecoy(index: number, direction: 1 | -1): void {
+  /** Der falsche Buchstabe bekommt ein rotes Kreuz und federt weg. */
+  bumpDecoy(index: number): void {
     const decoy = this.decoys[index];
     if (!decoy || decoy.bumped) return;
     decoy.bumped = true;
-    const { image, baseY } = decoy;
-    this.scene.tweens.add({ targets: image, x: image.x + 90, duration: 700, ease: 'Sine.easeOut' });
-    this.scene.tweens.add({ targets: image, y: baseY - direction * 70, duration: 350, ease: 'Sine.easeOut', yoyo: true });
-    this.scene.tweens.add({ targets: image, angle: 24, scaleX: this.texel * 0.82, scaleY: this.texel * 0.56, duration: 120, yoyo: true, repeat: 1 });
-    this.scene.tweens.add({ targets: image, alpha: 0.45, delay: 350, duration: 400 });
+    const { node, cross, baseY } = decoy;
+    cross.setVisible(true).setScale(1.8);
+    this.scene.tweens.add({ targets: cross, scale: 1, duration: 160, ease: 'Back.easeOut' });
+    // Er fliegt über der Figur mit, damit Buchstabe und Kreuz gut zu sehen sind.
+    this.scene.tweens.add({ targets: node, x: node.x + 300, duration: 1100 });
+    this.scene.tweens.add({ targets: node, y: baseY - 105, duration: 500, ease: 'Back.easeOut' });
+    this.scene.tweens.add({ targets: node, angle: { from: -14, to: 14 }, duration: 90, yoyo: true, repeat: 3, onComplete: () => node.setAngle(0) });
+    this.scene.tweens.add({ targets: node, alpha: 0, delay: 1100, duration: 350 });
   }
 
   destroy(): void {
-    this.scene.tweens.killTweensOf([this.root, ...this.decoys.map((d) => d.image)]);
+    this.scene.tweens.killTweensOf([this.root, ...this.decoys.flatMap((d) => [d.node, d.cross])]);
     this.root.destroy();
   }
+}
+
+/** Rotes Kreuz mit weißem Rand, auf jedem Hintergrund und jeder Buchstabenfarbe zu erkennen. */
+function drawCross(g: Phaser.GameObjects.Graphics): Phaser.GameObjects.Graphics {
+  for (const [width, color] of [
+    [17, 0xffffff],
+    [10, 0xf0323c],
+  ] as const) {
+    g.lineStyle(width, color).lineBetween(-20, -20, 20, 20).lineBetween(-20, 20, 20, -20);
+    g.fillStyle(color);
+    for (const x of [-20, 20]) for (const y of [-20, 20]) g.fillCircle(x, y, width / 2);
+  }
+  return g;
 }

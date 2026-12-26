@@ -1,6 +1,7 @@
 import {
   BUFFER_TICKS,
   COYOTE_TICKS,
+  DECOY_HALF,
   FOOT_HALF_WIDTH,
   GRAVITY,
   HERO_HALF_WIDTH,
@@ -12,7 +13,7 @@ import {
   STONE_HEIGHT,
   SUB,
 } from './constants';
-import type { Spot, Variant } from './level';
+import type { Decoy, Spot, Variant } from './level';
 
 /** Zustand der Figur innerhalb eines Segments. Alle Zahlen sind ganz. */
 export interface Body {
@@ -71,12 +72,17 @@ function landingHeight(variant: Variant, x: number, from: number, to: number): n
 }
 
 /** Berührt die Figur den Buchstaben an dieser Stelle? */
-export function touches(body: Body, spot: Spot): boolean {
+function touches(body: Body, spot: Spot, half: number): boolean {
   return (
-    Math.abs(body.x - spot.x) < HERO_HALF_WIDTH + LETTER_HALF &&
-    body.y < (spot.y + LETTER_HALF) * SUB &&
-    body.y + HERO_HEIGHT * SUB > (spot.y - LETTER_HALF) * SUB
+    Math.abs(body.x - spot.x) < HERO_HALF_WIDTH + half &&
+    body.y < (spot.y + half) * SUB &&
+    body.y + HERO_HEIGHT * SUB > (spot.y - half) * SUB
   );
+}
+
+/** Nimmt die Figur gerade diesen falschen Buchstaben? Ist der richtige schon da, zählt keiner mehr. */
+export function takesDecoy(body: Body, decoy: Decoy): boolean {
+  return !body.collected && touches(body, decoy, DECOY_HALF);
 }
 
 function hitsStone(variant: Variant, body: Body): boolean {
@@ -126,6 +132,6 @@ export function stepBody(variant: Variant, body: Body, tap: boolean): Outcome {
   }
 
   if (hitsStone(variant, body)) return 'stumble';
-  if (!body.collected && touches(body, variant.target)) body.collected = true;
+  if (!body.collected && touches(body, variant.target, LETTER_HALF)) body.collected = true;
   return body.x >= variant.length ? 'end' : 'run';
 }

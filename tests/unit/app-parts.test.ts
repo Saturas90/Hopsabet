@@ -4,9 +4,11 @@ import { letterArt, letterBubbleArt, wordArt } from '../../src/art/glyphs';
 import { ANLAUTE, WORD_PICTURES } from '../../src/art/pictures';
 import { buildNameLevel, levelId, NAME_LEVEL_IDS, WORDS, WORLD_IDS } from '../../src/core/catalog';
 import { LETTERS } from '../../src/core/letters';
+import { clipName, clipUrl } from '../../src/game/audio/clips';
 import { pickFormat } from '../../src/game/audio/recorder';
 import { RecordingStore } from '../../src/game/audio/recordings';
 import { pickVoice } from '../../src/game/audio/speech';
+import { BREAK_QUESTION } from '../../src/game/audio/voice';
 import { PLAY_HEIGHT, viewLayout } from '../../src/game/view-layout';
 import { readSaved, Store } from '../../src/store';
 import { WORLDS } from '../../src/worlds';
@@ -90,7 +92,7 @@ describe('Bildaufteilung', () => {
 });
 
 describe('Ton', () => {
-  const voice = (lang: string, localService = true, isDefault = false) => ({ lang, localService, default: isDefault });
+  const voice = (lang: string, localService = true, isDefault = false, name = 'Anna') => ({ lang, localService, default: isDefault, name, voiceURI: name });
 
   test('nimmt nur lokale deutsche Stimmen, am liebsten de-DE', () => {
     const at = voice('de-AT');
@@ -100,6 +102,25 @@ describe('Ton', () => {
     expect(pickVoice([voice('de_DE')])?.lang).toBe('de_DE');
     expect(pickVoice([voice('en-US'), voice('de-DE', false)])).toBeNull();
     expect(pickVoice([])).toBeNull();
+  });
+
+  test('nimmt eine männliche Stimme, wenn es eine gibt', () => {
+    const martin = voice('de-DE', true, false, 'Martin');
+    expect(pickVoice([voice('de-DE', true, true), martin])).toBe(martin);
+    expect(pickVoice([voice('de-DE', true, true), voice('en-US', true, false, 'Martin')])?.name).toBe('Anna');
+    expect(pickVoice([voice('de-DE'), voice('de-DE', false, false, 'Conrad Online')])?.name).toBe('Anna');
+    // Apples Stimmen liegen auf dem Gerät, auch wenn localService etwas anderes sagt.
+    const apple = { ...voice('de-DE', false), voiceURI: 'com.apple.voice.compact.de-DE.Anna' };
+    expect(pickVoice([apple])).toBe(apple);
+  });
+
+  test('zu jedem Anlautwort, jedem festen Wort und der Pausenfrage gibt es eine Ansage', () => {
+    expect(clipName('Güterzug')).toBe('gueterzug');
+    expect(clipName('Straße, bitte!')).toBe('strasse-bitte');
+    const words = Object.values(WORDS).flat().map((word) => word.charAt(0) + word.slice(1).toLowerCase());
+    const texts = [...Object.values(ANLAUTE).map((a) => a?.word ?? ''), ...words, BREAK_QUESTION];
+    expect(texts.filter((text) => !clipUrl(text))).toEqual([]);
+    expect(clipUrl('Name')).toBeNull();
   });
 
   test('prüft das Aufnahmeformat zur Laufzeit', () => {

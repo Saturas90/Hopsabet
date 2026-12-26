@@ -75,6 +75,10 @@ describe('Gegenprobe: Unlösbares wird abgelehnt', () => {
       target: { x: 500, y: 28 },
       gaps: [{ x: 520, w: 180 }],
     }),
+    'falsche Buchstaben versperren jeden Weg zum richtigen': variant({
+      target: { x: 640, y: 130 },
+      decoys: [34, 80, 165].map((y) => ({ letter: 'O', x: 480, y })),
+    }),
   };
 
   test.each(Object.entries(unsolvable))('%s', (_, v) => {

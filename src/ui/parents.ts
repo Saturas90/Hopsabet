@@ -96,10 +96,10 @@ export class ParentsScreen {
     this.nameInput.value = store.name;
     this.showName(store.name);
     this.unlock.checked = store.unlockAll;
-    this.status.textContent = recordingFormat() === null ? 'Dieser Browser kann nicht aufnehmen. Die Sprachausgabe funktioniert trotzdem.' : '';
+    this.status.textContent = recordingFormat() === null ? 'Dieser Browser kann nicht aufnehmen. Die mitgelieferten Ansagen funktionieren trotzdem.' : '';
     this.speechInfo.textContent = this.options.speechAvailable()
-      ? 'Ohne Aufnahme spricht das Gerät das Anlautwort, zum Beispiel „Maus“.'
-      : 'Auf diesem Gerät ist keine deutsche Stimme installiert. Ohne eigene Aufnahmen bleiben die Buchstaben stumm.';
+      ? 'Ohne Aufnahme ist das Anlautwort zu hören, zum Beispiel „Maus“. Den Namen des Kindes spricht die Stimme des Geräts.'
+      : 'Ohne Aufnahme ist das Anlautwort zu hören, zum Beispiel „Maus“. Nur der Name des Kindes bleibt stumm, weil auf diesem Gerät keine deutsche Stimme installiert ist.';
     for (const letter of LETTERS) this.refreshRow(letter);
   }
 
