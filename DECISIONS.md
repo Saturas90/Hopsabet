@@ -27,6 +27,16 @@ Kurz notiert: was entschieden wurde und warum.
 - **Der allererste Sprung in Level 1 zeigt den Tipp-Hinweis sofort.** Das Kind kann keine Anleitung lesen.
 - **Namen:** ß bleibt ß, andere Akzente fallen weg (É wird E), Leerzeichen und Bindestriche auch. Höchstens 16 Buchstaben.
 
+## Welten
+
+- **„Züge“ ist eine zweite Welt neben dem Weltraum, kein Ersatz.** Die Level und der Spielstand vom Weltraum bleiben, wie sie waren. Jede Welt hat ihren eigenen Fortschritt, ihr erstes Level ist immer offen.
+- **Zwei Bildkarten auf dem Startbild ersetzen den Startknopf.** So wählt das Kind ohne Lesen und ohne zusätzlichen Schritt.
+- **Elf Zug-Wörter plus Name, also zwölf Level wie im Weltraum.** Die Schwierigkeit steigt genauso, falsche Buchstaben gibt es ab Level 4.
+- **Wortwahl:** nur Wörter, deren Buchstaben alle ein Anlautbild haben, und möglichst so geschrieben, wie man sie spricht. Deshalb LOK statt LOKOMOTIVE (V) und keine BRÜCKE oder SCHIENE (C).
+- **Figur: Pfiff**, eine kleine lila Dampflok. Frei erfunden, und bewusst nicht blau, grün oder rot wie bekannte Lok-Figuren.
+- **Waggons sind Plattformen.** Sie stehen auf dem Nebengleis: Die Lok fährt davor vorbei oder springt aufs Dach. Die Regeln im Kern sind dieselben.
+- **Das Namenslevel sieht in jeder Welt anders aus**, gebaut wird es weiter auf dem Gerät.
+
 ## Darstellung und Ton
 
 - **Menüs und Leiste sind HTML, nur die Spielwelt ist Phaser.** Safe Areas, große Tippflächen und Vorlesehilfen funktionieren in HTML von selbst.
@@ -34,6 +44,7 @@ Kurz notiert: was entschieden wurde und warum.
 - **Figur: Lumi**, ein kleines rundes, oranges Wesen im Glashelm. Frei erfunden.
 - **Richtige und falsche Buchstaben sehen gleich aus.** Nur die Form des Buchstabens entscheidet.
 - **Sternenstaub zeigt die Flugbahn nur, wo es keine falschen Buchstaben gibt.** Sonst würde er die Lösung verraten.
+- **In der Zug-Welt pfeift am Ende die Lok**, statt der Fanfare und nicht zusätzlich. So klingt nie zweierlei gleichzeitig.
 - **Keine Hintergrundmusik.** Die Laute sollen gut zu hören sein.
 - **Der Buchstabe wird nur am Segmentanfang angesagt („das suchst du“).** Beim Einsammeln kommt allein der Erfolgston. Anfangs wurde das Anlautwort dabei wiederholt, das hat beim Spielen verwirrt.
 - **Nur Stimmen, die auf dem Gerät liegen (`localService`).** Netzstimmen, etwa „Google Deutsch“ in Chrome am PC, schicken den Text an fremde Server. Gibt es keine lokale deutsche Stimme, bleibt es bei Effekten und eigenen Aufnahmen.
@@ -45,7 +56,7 @@ Kurz notiert: was entschieden wurde und warum.
 
 - **Eigener kleiner Service Worker (`scripts/pwa-plugin.ts`) statt einer Bibliothek.** Er legt beim ersten Besuch alle Dateien ab und liefert sie danach immer aus dem Speicher. Eine neue Version erscheint beim übernächsten Start.
 - **Der Build bricht ab, wenn alles zusammen größer als 5 MB ist.**
-- **Der Name wird nur auf dem Gerät gespeichert**, und Level 12 wird dort im Browser erzeugt. Tests benutzen erfundene Namen.
+- **Der Name wird nur auf dem Gerät gespeichert**, und die Namenslevel werden dort im Browser erzeugt. Tests benutzen erfundene Namen.
 - **Der Test-Zugang (`?test=1`) steuert nur Bot, Zeitraffer und Standbild.** Er geht über denselben Weg wie ein Tipp. Ein eigener Test spielt zusätzlich mit echten Tipps auf den Bildschirm.
 - **Die Browsertests laufen im Zeitraffer.** Jeder Tick wird gerechnet, nur gezeichnet wird seltener. Sonst dauert ein Durchlauf ohne Grafikkarte zu lange.
 - **Die CI verteilt `npm run verify` auf mehrere Jobs.** In einem einzigen Job brauchten beide Browser zusammen über eine halbe Stunde.

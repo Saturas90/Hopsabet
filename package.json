@@ -2,7 +2,7 @@
   "name": "hopsabet",
   "version": "1.0.0",
   "private": true,
-  "description": "Hopsabet: ein Lern-Jump-'n'-Run im Weltraum für Kinder, die noch nicht lesen können",
+  "description": "Hopsabet: ein Lern-Jump-'n'-Run für Kinder, die noch nicht lesen können",
   "type": "module",
   "engines": {
     "node": ">=22.13.0"

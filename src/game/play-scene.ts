@@ -44,6 +44,8 @@ export class PlayScene extends Phaser.Scene {
   private backdrop!: Backdrop;
   private world!: Phaser.GameObjects.Container;
   private stageLayer!: Phaser.GameObjects.Container;
+  /** Eingesammelte Buchstaben auf dem Weg in die Wortleiste. */
+  private flying!: Phaser.GameObjects.Container;
   private groundBefore!: Phaser.GameObjects.Graphics;
   private groundAfter!: Phaser.GameObjects.Graphics;
   private hero!: HeroView;
@@ -63,6 +65,7 @@ export class PlayScene extends Phaser.Scene {
   private unit = 1;
   private heroScreenX = 0;
   private groundScreenY = 0;
+  private cameraX = 0;
 
   constructor(
     theme: Theme,
@@ -132,7 +135,8 @@ export class PlayScene extends Phaser.Scene {
       scale: { start: 0.45 * this.texel, end: 1.3 * this.texel },
       alpha: { start: 0.9, end: 0 },
     });
-    this.world.add([this.smoke, this.sparkle, this.confetti, this.hand]);
+    this.flying = this.add.container(0, 0);
+    this.world.add([this.smoke, this.sparkle, this.confetti, this.hand, this.flying]);
   }
 
   tap(): void {
@@ -150,6 +154,8 @@ export class PlayScene extends Phaser.Scene {
 
   clear(): void {
     this.tweens.killAll();
+    // Wer mitten im Flug aufhört, soll den Buchstaben nicht im nächsten Level wiedersehen.
+    this.flying.removeAll(true);
     for (const view of this.stages) view.destroy();
     this.nextStage?.destroy();
     // Hinter den Tafeln bleibt das letzte Bild stehen, auch dort soll der Boden durchgehen.
@@ -173,6 +179,8 @@ export class PlayScene extends Phaser.Scene {
     this.groundScreenY = view.groundY * this.pixelRatio;
     this.world.setScale(this.unit).setY(this.groundScreenY);
     this.backdrop.resize(this.scale.width, this.scale.height, this.unit, this.groundScreenY);
+    // Auch ohne laufendes Level: Wird das Gerät hinter einer Tafel gedreht, bleibt der Ort derselbe.
+    this.lookAt(this.cameraX);
   }
 
   override update(time: number, delta: number): void {
@@ -279,7 +287,7 @@ export class PlayScene extends Phaser.Scene {
 
   private flyLetter(from: { x: number; y: number }, letter: string, index: number): void {
     const image = this.add.image(from.x, from.y, textureKey(this.theme, `letter-${letter}`)).setScale(this.texel * 0.7);
-    this.world.add(image);
+    this.flying.add(image);
     const slot = this.listener?.letterSlot(index);
     const start = { x: this.world.x + from.x * this.unit, y: this.world.y + from.y * this.unit };
     const end = slot ? { x: slot.x * this.pixelRatio, y: slot.y * this.pixelRatio } : { x: this.scale.width / 2, y: 0 };
@@ -348,11 +356,17 @@ export class PlayScene extends Phaser.Scene {
 
     this.hero.update({ x, y, mode, lift: Math.max(-1, Math.min(1, body.vy / 2349)), angle }, time, delta, shadowY);
     this.puff(x, y, mode, time);
-    this.world.x = this.heroScreenX - cameraX * this.unit;
-    this.backdrop.update(cameraX);
+    this.lookAt(cameraX);
     for (const view of this.stages) view.update(time, x, y + 30);
     this.nextStage?.update(time, x, y + 30);
     this.showHand(run, x, time);
+  }
+
+  /** Schiebt Welt und Hintergrund so, dass dieser Weltort dort steht, wo die Figur läuft. */
+  private lookAt(x: number): void {
+    this.cameraX = x;
+    this.world.x = this.heroScreenX - x * this.unit;
+    this.backdrop.update(x);
   }
 
   /** Rauch aus dem Schornstein, solange die Lok fährt. */

@@ -65,7 +65,7 @@ export class StageView {
         this.hintTo = jump.to;
         this.tapZone = scene.add.graphics();
         const w = jump.to - jump.from;
-        this.tapZone.fillStyle(0xffe27a).fillRoundedRect(jump.from, -3, w, 14, 7);
+        this.tapZone.fillStyle(theme.colors.tapZone).fillRoundedRect(jump.from, -3, w, 14, 7);
         this.root.add(this.tapZone);
       }
     }

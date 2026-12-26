@@ -104,6 +104,7 @@ export const spaceTheme: Theme = {
     ground: { kind: 'moon', rim: 0xe6dcff, body: 0xa58fe0, deep: 0x8069c4, crater: 0x8f79d0 },
     platform: { kind: 'hover', top: 0x9af5e6, side: 0x35b8b0, glow: 0x7af0ff },
     hole: { color: 0x120b38, alpha: 0.82, top: 26 },
+    tapZone: 0xffe27a,
     bubble: { fill: '#fffdf2', ring: '#ffc83d', ink: '#1d1650' },
     confetti: [0xffd166, 0xff8fb1, 0x5fd0c5, 0x8fa8ff, 0xffffff],
     ui: {

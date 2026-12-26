@@ -43,6 +43,8 @@ export interface Theme {
     readonly platform: PlatformStyle;
     /** Tiefe in den Löchern. Sie beginnt bei `top` unter der Lauffläche, damit sie nicht über runde Kanten schaut. */
     readonly hole: { readonly color: number; readonly alpha: number; readonly top: number };
+    /** Streifen am Boden, der beim Tipp-Hinweis zeigt, wo gesprungen wird. */
+    readonly tapZone: number;
     readonly bubble: { readonly fill: string; readonly ring: string; readonly ink: string };
     readonly confetti: readonly number[];
     /** Oberfläche der Menüs, wird zu CSS-Variablen. */

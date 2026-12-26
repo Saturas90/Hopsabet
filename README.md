@@ -1,10 +1,15 @@
 # Hopsabet
 
-Ein Lern-Jump-'n'-Run im Weltraum für Kinder, die noch nicht lesen können. Lumi läuft von selbst, ein Tipp lässt sie springen. In jedem Level sammelt sie ein Wort Buchstabe für Buchstabe ein.
+Ein Lern-Jump-'n'-Run für Kinder, die noch nicht lesen können. Die Figur läuft von selbst, ein Tipp lässt sie springen. In jedem Level sammelt sie ein Wort Buchstabe für Buchstabe ein.
 
 **Spielen: https://saturas90.github.io/Hopsabet/**
 
-Zwölf Level: MAMA, OMA, LAMA, LILA, PAPA, OPA, SALAMI, ESEL, TOMATE, NASE, ROSE und der Name des Kindes. Kein Game Over, keine Leben, keine Zeit. Kein Konto, keine Werbung, kein Tracking.
+Auf dem Startbild wählt das Kind mit einer Bildkarte seine Welt. Jede hat zwölf Level, die langsam schwerer werden, und ihren eigenen Fortschritt:
+
+- **Weltraum** mit Lumi: MAMA, OMA, LAMA, LILA, PAPA, OPA, SALAMI, ESEL, TOMATE, NASE, ROSE und der Name des Kindes.
+- **Züge** mit der kleinen Lok Pfiff: LOK, ZUG, RAD, HUPE, KRAN, AMPEL, WAGEN, TUNNEL, KOFFER, LATERNE, GÜTERZUG und der Name des Kindes.
+
+Kein Game Over, keine Leben, keine Zeit. Kein Konto, keine Werbung, kein Tracking.
 
 ## Auf dem Gerät installieren
 
@@ -27,7 +32,7 @@ Auf dem iPad haben Safari und das Symbol auf dem Home-Bildschirm getrennte Speic
 
 Auf dem Startbild den Knopf mit den zwei Figuren oben rechts **drei Sekunden gedrückt halten**.
 
-- **Name des Kindes:** wird zu Level 12. Möglich sind A bis Z, Ä, Ö, Ü und ß, höchstens 16 Buchstaben.
+- **Name des Kindes:** wird in beiden Welten zu Level 12. Möglich sind A bis Z, Ä, Ö, Ü und ß, höchstens 16 Buchstaben.
 - **Eigene Laute aufnehmen:** Mikrofon antippen, den Laut sprechen („mmm“, nicht „Em“), noch einmal antippen. Die Aufnahme ersetzt die Sprachausgabe für diesen Buchstaben, der Papierkorb löscht sie wieder.
 - **Alle Level freischalten** oder den **Fortschritt zurücksetzen**.
 
@@ -57,20 +62,27 @@ Jeder Push auf `main` startet die CI. Ist sie grün, veröffentlicht der Workflo
 | `src/game` | Darstellung mit Phaser, Eingabe, Ton, Aufnahme |
 | `src/ui` | Menüs, Wortleiste, Elternbereich (HTML) |
 | `src/art` | Druckbuchstaben, Anlautbilder, Symbole |
-| `src/theme` | Aussehen der Spielwelt |
-| `src/levels` | Level als JSON |
+| `src/theme` | Aussehen der Spielwelten |
+| `src/levels` | Level als JSON, ein Ordner pro Welt |
+| `src/worlds.ts` | Verbindet Level und Aussehen zu Welten |
 
 ### Level ändern
 
-Das Format steht in [docs/LEVELFORMAT.md](docs/LEVELFORMAT.md). Die Wortliste ist `WORDS` in `src/core/catalog.ts`, `npm run levels` erzeugt daraus die Dateien in `src/levels/`. `npm test` prüft, ob jedes Segment lösbar ist.
+Das Format steht in [docs/LEVELFORMAT.md](docs/LEVELFORMAT.md). Die Wortlisten stehen in `WORDS` in `src/core/catalog.ts`, `npm run levels` erzeugt daraus die Dateien in `src/levels/`. Zu jedem Wort gehört ein Bild in `src/art/pictures.ts` oder `src/art/train-pictures.ts`. `npm test` prüft, ob jedes Segment lösbar ist.
 
-### Thema wechseln
+### Thema wechseln oder ergänzen
 
-Ein Thema besteht aus Farben und Zeichnungen: Figur, Boden, Himmel, Planeten, Steine und Levelbilder. Regeln, Level und Buchstaben bleiben gleich.
+Ein Thema besteht aus Farben und Zeichnungen: Figur, Boden, Himmel, Hindernisse, Plattformen und Levelbilder. Regeln und Anlautbilder bleiben gleich. Was ein Thema liefern muss, steht in `src/theme/types.ts`; fehlt etwas, meldet es `npm run typecheck`.
 
-1. `src/theme/space/` kopieren, zum Beispiel nach `src/theme/ocean/`.
-2. Farben in `index.ts` und Zeichnungen in `hero.ts` anpassen. Was ein Thema liefern muss, steht in `src/theme/types.ts`; fehlt etwas, meldet es `npm run typecheck`.
-3. In `src/theme/index.ts` das neue Thema einsetzen.
-4. `npm run icons` erzeugt die App-Symbole neu. Die Hintergrundfarbe beim Start steht in `public/manifest.webmanifest` und `index.html`.
+**Aussehen einer Welt ändern:** Farben und Zeichnungen in `src/theme/space/` oder `src/theme/trains/` anpassen.
+
+**Neue Welt hinzufügen:**
+
+1. `src/theme/space/` oder `src/theme/trains/` kopieren, zum Beispiel nach `src/theme/ocean/`, und anpassen.
+2. In `src/core/catalog.ts` elf Wörter unter einer neuen Kennung in `WORDS` eintragen, dazu eine Kennung für das Namenslevel.
+3. Wortbilder zeichnen, dann `npm run levels` ausführen.
+4. Die Welt in `src/worlds.ts` anhängen. Das Startbild zeigt dann eine weitere Karte; wie viele nebeneinander passen, regelt `.worlds` in `src/style.css`.
+
+Die erste Welt in `src/worlds.ts` gibt Startbild und Elternbereich die Farben. `npm run icons` erzeugt die App-Symbole aus dem Weltraum-Thema neu. Die Hintergrundfarbe beim Start steht in `public/manifest.webmanifest` und `index.html`.
 
 Entscheidungen und ihre Gründe stehen in [DECISIONS.md](DECISIONS.md), der Stand in [PROGRESS.md](PROGRESS.md).

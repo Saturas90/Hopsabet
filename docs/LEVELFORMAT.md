@@ -1,6 +1,6 @@
 # Levelformat (Version 1)
 
-Ein Level ist eine JSON-Datei in `src/levels/`. Der Dateiname beginnt mit einer Nummer, sie bestimmt die Reihenfolge (`01-mama.json`). Das Spiel liest jede Datei mit `parseLevel()` aus `src/core/level.ts`. Ein externer Generator braucht nur dieses Format zu schreiben.
+Ein Level ist eine JSON-Datei in `src/levels/<welt>/`, also `weltraum` oder `zuege`. Der Dateiname beginnt mit einer Nummer, sie bestimmt die Reihenfolge (`01-mama.json`). Das Spiel liest jede Datei mit `parseLevel()` aus `src/core/level.ts`. Ein externer Generator braucht nur dieses Format zu schreiben.
 
 ## Beispiel
 
@@ -41,7 +41,7 @@ Ein Level ist eine JSON-Datei in `src/levels/`. Der Dateiname beginnt mit einer 
 | Feld | Bedeutung |
 | --- | --- |
 | `format`, `version` | Immer `"hopsabet-level"` und `1`. |
-| `id` | Kennung aus `a-z`, `0-9` und Bindestrich, höchstens 40 Zeichen. Unter ihr wird der Fortschritt gespeichert. |
+| `id` | Kennung aus `a-z`, `0-9` und Bindestrich, höchstens 40 Zeichen. Unter ihr wird der Fortschritt gespeichert, deshalb darf sie in keiner anderen Welt vorkommen. |
 | `word` | 1 bis 16 Buchstaben aus `A-Z`, `Ä`, `Ö`, `Ü`, `ß`. |
 | `segments` | Genau ein Segment pro Buchstabe, in der Reihenfolge des Worts. |
 | `segments[].letter` | Der Buchstabe dieses Segments. |
@@ -76,6 +76,6 @@ Felder einer Fassung (`normal` und `easy`):
 
 ## Eigene Level prüfen
 
-Datei nach `src/levels/` legen und `npm test` ausführen. Die Tests prüfen jede Datei in diesem Ordner. `tests/unit/generator.test.ts` erwartet dabei die elf Wörter aus `src/core/catalog.ts`. Wer die Wortliste ändert, ändert sie dort mit.
+Datei nach `src/levels/<welt>/` legen und `npm test` ausführen. Die Tests prüfen jede Datei in diesen Ordnern. `tests/unit/generator.test.ts` erwartet dabei pro Welt die elf Wörter aus `src/core/catalog.ts`. Wer die Wortliste ändert, ändert sie dort mit.
 
-`npm run levels` schreibt die elf mitgelieferten Level neu. Eigene Änderungen an diesen Dateien gehen dabei verloren.
+`npm run levels` schreibt alle mitgelieferten Level neu. Eigene Änderungen an diesen Dateien gehen dabei verloren.

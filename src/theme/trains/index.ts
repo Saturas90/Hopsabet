@@ -158,6 +158,7 @@ export const trainTheme: Theme = {
       hub: 0xb9c6d6,
     },
     hole: { color: 0x3a2b3f, alpha: 1, top: 14 },
+    tapZone: 0xffa800,
     bubble: { fill: '#fffdf2', ring: '#ff9a1f', ink: '#1d1650' },
     confetti: [0xffd166, 0xff8fb1, 0x5fd0c5, 0x9a5cf0, 0xffffff],
     ui: {
@@ -186,9 +187,9 @@ export const trainTheme: Theme = {
     heroSleeping,
     stone,
     spark: {
-      w: 12,
-      h: 12,
-      body: '<path d="M6 0C6.600 4 8 5.400 12 6C8 6.600 6.600 8 6 12C5.400 8 4 6.600 0 6C4 5.400 5.400 4 6 0Z" fill="#fff7c9" stroke="#e58a00" stroke-width=".8"/>',
+      w: 18,
+      h: 18,
+      body: '<path d="M9 1.500C9.800 6.500 11.500 8.200 16.500 9C11.500 9.800 9.800 11.500 9 16.500C8.200 11.500 6.500 9.800 1.500 9C6.500 8.200 8.200 6.500 9 1.500Z" fill="#fff" stroke="#f07800" stroke-width="2" stroke-linejoin="round"/>',
     },
     skyFar: clouds(11, [[40, 90], [330, 40], [500, 250], [180, 330], [420, 470], [20, 560]], 44, 70, 0.6),
     skyNear: clouds(23, [[210, 150], [470, 380], [60, 440]], 96, 130, 0.85),
