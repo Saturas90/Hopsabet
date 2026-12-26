@@ -1,0 +1,81 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "lama",
+  "word": "LAMA",
+  "segments": [
+    {
+      "letter": "L",
+      "normal": {
+        "length": 1056,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 420
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 420,
+          "y": 144
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 1112,
+        "gaps": [
+          {
+            "x": 410,
+            "w": 93
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 456,
+          "y": 128
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "M",
+      "normal": {
+        "length": 872,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 542,
+          "y": 132
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 1024,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 417
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 417,
+          "y": 140
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

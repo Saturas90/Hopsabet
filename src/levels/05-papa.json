@@ -1,0 +1,106 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "papa",
+  "word": "PAPA",
+  "segments": [
+    {
+      "letter": "P",
+      "normal": {
+        "length": 876,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 548,
+          "y": 129
+        },
+        "decoys": [
+          {
+            "letter": "L",
+            "x": 548,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 1108,
+        "gaps": [
+          {
+            "x": 385,
+            "w": 91
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 779,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "J",
+            "x": 779,
+            "y": 140
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "P",
+      "normal": {
+        "length": 1144,
+        "gaps": [
+          {
+            "x": 384,
+            "w": 97
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 816,
+          "y": 131
+        },
+        "decoys": [
+          {
+            "letter": "N",
+            "x": 816,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 1048,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 411
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 718,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "P",
+            "x": 718,
+            "y": 131
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

@@ -13,3 +13,16 @@ Kurz notiert: was entschieden wurde und warum.
 - **WebKit ist in der CI Pflicht, lokal optional.** Fehlt WebKit auf einem Rechner, überspringt die Playwright-Konfiguration das iPad-Projekt mit einer sichtbaren Warnung. In der CI (`CI=true`) wird es nie übersprungen.
 - **CI und Pages sind getrennte Workflows.** Pages veröffentlicht nur Stände mit grüner CI und prüft danach die echte Adresse mit einem Browser.
 - **Content-Security-Policy im HTML.** Der Browser selbst verbietet damit jeden Aufruf fremder Server.
+
+## Spielregeln im Kern
+
+- **Zeit und Ort sind dasselbe.** Die Figur läuft immer 4 Weltpunkte pro Tick. Der Solver kann dadurch vollständig suchen statt zu raten.
+- **Strenge Lesart des Zeitfensters.** Nach jedem Tipp in einem Fenster muss auch der Rest noch mit Fenstern von mindestens 18 Ticks lösbar sein, nicht nur nach dem besten Tipp.
+- **„Im selben Zustand“ gilt für den Lösungsweg.** Tippt das Kind im letzten Augenblick, fliegt die Figur ohne Ruck ins nächste Segment, statt dass Tipps am Segmentende verpuffen. Der flache Anfang (240 Punkte, ein Sprung ist 220 weit) fängt das auf. Der Solver prüft jedes Segment aus allen fliegenden Anfangszuständen mit.
+- **Stolpern über Steine zählt wie ein Sturz.** So gibt es nur eine Regel: zurück an den Segmentanfang.
+- **Nach einem Sturz ist auch der Buchstabe dieses Segments wieder offen.** Im Generator kommt der Buchstabe immer nach dem letzten Hindernis, der Fall tritt also nur in fremden Leveln auf.
+- **Falsche Buchstaben ändern die Flugbahn nicht.** Sie federn selbst weg. Ein Fehler kostet nichts außer der Gelegenheit.
+- **Ähnliche Buchstaben (O/Q, M/N, E/F ...) stehen nie als richtig und falsch nebeneinander.**
+- **Die leichte Fassung ist immer gleich:** flacher Boden, ein niedriger Buchstabe, Tipp-Hinweis.
+- **Der allererste Sprung in Level 1 zeigt den Tipp-Hinweis sofort.** Das Kind kann keine Anleitung lesen.
+- **Namen:** ß bleibt ß, andere Akzente fallen weg (É wird E), Leerzeichen und Bindestriche auch. Höchstens 16 Buchstaben.

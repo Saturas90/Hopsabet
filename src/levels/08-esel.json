@@ -1,0 +1,119 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "esel",
+  "word": "ESEL",
+  "segments": [
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1096,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 522,
+            "w": 274,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 659,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "S",
+            "x": 659,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "S",
+      "normal": {
+        "length": 1068,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 420
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 738,
+          "y": 143
+        },
+        "decoys": [
+          {
+            "letter": "L",
+            "x": 738,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1328,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 530,
+            "w": 498,
+            "y": 56
+          }
+        ],
+        "target": {
+          "x": 898,
+          "y": 212
+        },
+        "decoys": [
+          {
+            "letter": "O",
+            "x": 898,
+            "y": 90
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "L",
+      "normal": {
+        "length": 1420,
+        "gaps": [
+          {
+            "x": 383,
+            "w": 101
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 822,
+            "w": 295,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 969,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "S",
+            "x": 969,
+            "y": 126
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "oma",
+  "word": "OMA",
+  "segments": [
+    {
+      "letter": "O",
+      "normal": {
+        "length": 1088,
+        "gaps": [
+          {
+            "x": 397,
+            "w": 81
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 437,
+          "y": 131
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "M",
+      "normal": {
+        "length": 848,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 520,
+          "y": 123
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 864,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 535,
+          "y": 128
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "mama",
+  "word": "MAMA",
+  "segments": [
+    {
+      "letter": "M",
+      "normal": {
+        "length": 856,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 528,
+          "y": 133
+        },
+        "decoys": [],
+        "hint": true
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 872,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 544,
+          "y": 121
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "M",
+      "normal": {
+        "length": 888,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 560,
+          "y": 122
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 852,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 524,
+          "y": 129
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

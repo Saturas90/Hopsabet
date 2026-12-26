@@ -1,0 +1,102 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "lila",
+  "word": "LILA",
+  "segments": [
+    {
+      "letter": "L",
+      "normal": {
+        "length": 1160,
+        "gaps": [
+          {
+            "x": 416,
+            "w": 86
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 832,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "A",
+            "x": 832,
+            "y": 141
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "I",
+      "normal": {
+        "length": 852,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 523,
+          "y": 141
+        },
+        "decoys": [
+          {
+            "letter": "R",
+            "x": 523,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "L",
+      "normal": {
+        "length": 1156,
+        "gaps": [
+          {
+            "x": 408,
+            "w": 99
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 827,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "P",
+            "x": 827,
+            "y": 140
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 856,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 525,
+          "y": 144
+        },
+        "decoys": [
+          {
+            "letter": "I",
+            "x": 525,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}
