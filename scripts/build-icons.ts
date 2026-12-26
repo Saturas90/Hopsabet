@@ -1,13 +1,13 @@
 /** Zeichnet die App-Symbole aus der Figur. Aufruf: npm run icons */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { theme } from '../src/theme';
+import { spaceTheme } from '../src/theme/space';
 
 const dir = new URL('../public/icons/', import.meta.url);
 mkdirSync(dir, { recursive: true });
 
-const { heroFull } = theme.art;
-const [top, middle, bottom] = theme.colors.sky;
+const { heroFull } = spaceTheme.art;
+const [top, middle, bottom] = spaceTheme.colors.sky;
 
 /** `inset` = Anteil Rand um die Figur. Maskierbare Symbole brauchen mehr, weil Android sie rund zuschneidet. */
 function icon(inset: number, round: number): string {

@@ -1,0 +1,137 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "wagen",
+  "word": "WAGEN",
+  "segments": [
+    {
+      "letter": "W",
+      "normal": {
+        "length": 1140,
+        "gaps": [
+          {
+            "x": 381,
+            "w": 104
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 811,
+          "y": 130
+        },
+        "decoys": [
+          {
+            "letter": "E",
+            "x": 811,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 1072,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 404
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 742,
+          "y": 131
+        },
+        "decoys": [
+          {
+            "letter": "N",
+            "x": 742,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "G",
+      "normal": {
+        "length": 1136,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 553,
+            "w": 281,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 693,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "E",
+            "x": 693,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1164,
+        "gaps": [
+          {
+            "x": 392,
+            "w": 108
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 833,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "O",
+            "x": 833,
+            "y": 136
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "N",
+      "normal": {
+        "length": 1060,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 417
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 732,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "I",
+            "x": 732,
+            "y": 129
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

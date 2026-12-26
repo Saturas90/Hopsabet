@@ -39,9 +39,9 @@ export const heroBlink: Art = { w: 96, h: 98, body: figure(closedEyes) };
 const bootShape =
   '<path d="M4 4H20V12C28 12 32 16 32 22H4Z" fill="#fff"/><path d="M2 19H33V24C33 26 31 27 29 27H5C3 27 2 26 2 24Z" fill="#4c7dff"/>';
 
-export const boot: Art = { w: 36, h: 28, body: bootShape };
+export const foot: Art = { w: 36, h: 28, body: bootShape };
 
-export const flame: Art = {
+export const thrust: Art = {
   w: 28,
   h: 44,
   body:

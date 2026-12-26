@@ -1,5 +1,11 @@
 import type Phaser from 'phaser';
 import { type Art, svgDocument } from '../art/svg';
+import type { Theme } from '../theme/types';
+
+/** Jedes Thema hat seine eigenen Texturen, so können mehrere gleichzeitig geladen sein. */
+export function textureKey(theme: Theme, part: string): string {
+  return `${theme.id}/${part}`;
+}
 
 /** Rastert SVG-Zeichnungen in Bildschirmauflösung und legt sie als Texturen ab. */
 export class Textures {

@@ -2,7 +2,7 @@ import { wordArt } from '../art/glyphs';
 import { WORD_PICTURES } from '../art/pictures';
 import { svgInline } from '../art/svg';
 import { ICONS } from '../art/icons';
-import { buildNameLevel, NAME_LEVEL_ID } from '../core/catalog';
+import { buildNameLevel, NAME_LEVEL_IDS } from '../core/catalog';
 import type { Level } from '../core/level';
 import type { LevelRun, RunEvent } from '../core/run';
 import { AudioEngine } from '../game/audio/engine';
@@ -12,9 +12,9 @@ import { Speech } from '../game/audio/speech';
 import { Voice } from '../game/audio/voice';
 import type { GameHost } from '../game/host';
 import type { PlayListener } from '../game/play-scene';
-import { LEVELS } from '../levels';
 import type { Store } from '../store';
-import type { Theme } from '../theme/types';
+import { applyTheme } from '../theme/apply';
+import type { World } from '../worlds';
 import { el, holdButton, iconButton } from './dom';
 import { Hud } from './hud';
 import { ParentsScreen } from './parents';
@@ -24,7 +24,6 @@ export type ScreenName = 'start' | 'map' | 'play' | 'pause' | 'finish' | 'break'
 /** Nach so vielen Leveln schlägt die Figur eine Pause vor. */
 const LEVELS_UNTIL_BREAK = 3;
 export const PARENTS_HOLD_MS = 3000;
-const LEVEL_COUNT = LEVELS.length + 1;
 const LOGO_COLORS = ['#ffc83d', '#ff8fb1', '#66c7ff', '#8fdc7a'];
 
 /** Steuert, welcher Bildschirm zu sehen ist, und verbindet Spiel, Ton und Spielstand. */
@@ -35,7 +34,9 @@ export class App implements PlayListener {
   readonly voice = new Voice(this.engine, this.speech, new RecordingStore());
   readonly hud: Hud;
   screen: ScreenName = 'start';
-  /** 0 bis 11. */
+  /** Die Welt, in der gerade gespielt wird. */
+  world: World;
+  /** Platz des Levels in seiner Welt, 0 bis 11. */
   current = 0;
 
   private readonly screens: Record<Exclude<ScreenName, 'play'>, HTMLElement>;
@@ -44,15 +45,18 @@ export class App implements PlayListener {
   private readonly finishWord = el('div', { class: 'finish-word' });
   private readonly finishPicture = el('div', { class: 'finish-picture' });
   private readonly soundButton: HTMLButtonElement;
+  /** Hier steht die Figur der jeweiligen Welt. */
+  private readonly heroSlots: { readonly node: HTMLElement; readonly pose: 'heroFull' | 'heroSleeping' }[] = [];
   private levelsSinceBreak = 0;
   private lastSegment = -1;
 
   constructor(
     private readonly host: GameHost,
     private readonly store: Store,
-    private readonly theme: Theme,
+    private readonly worlds: readonly [World, ...World[]],
     root: HTMLElement,
   ) {
+    this.world = worlds[0];
     this.hud = new Hud(
       () => this.pause(),
       () => this.sayNext(),
@@ -62,7 +66,7 @@ export class App implements PlayListener {
       store,
       voice: this.voice,
       speechAvailable: () => this.speech.available,
-      onNameChange: (name) => store.setName(name, NAME_LEVEL_ID),
+      onNameChange: (name) => store.setName(name, Object.values(NAME_LEVEL_IDS)),
       onClose: () => this.show('start'),
     });
     this.screens = {
@@ -97,12 +101,38 @@ export class App implements PlayListener {
       el('div', { class: 'corner left' }, [this.soundButton]),
       el('div', { class: 'corner right' }, [parents]),
       el('h1', { class: 'logo', svg: svgInline(wordArt('HOPSABET', LOGO_COLORS)), attrs: { 'aria-label': 'Hopsabet' } }),
-      el('div', { class: 'start-hero', svg: svgInline(this.theme.art.heroFull) }),
-      iconButton('play', 'Spielen', 'big accent start-play', () => {
-        this.sfx.tap();
-        this.show('map');
-      }),
+      el('div', { class: 'worlds' }, this.worlds.map((world) => this.worldCard(world))),
     ]);
+  }
+
+  /** Bildkarte einer Welt: Landschaft, Figur und Startzeichen. */
+  private worldCard(world: World): HTMLElement {
+    const { card, heroFull } = world.theme.art;
+    const button = el('button', { class: 'world', attrs: { type: 'button', 'aria-label': `Spielen: ${world.title}`, 'data-world': world.id } }, [
+      el('span', { class: 'world-scene', svg: svgInline(card) }),
+      el('span', { class: 'world-hero', svg: svgInline(heroFull) }),
+      el('span', { class: 'world-play', svg: svgInline(ICONS.play) }),
+    ]);
+    button.addEventListener('click', () => {
+      button.blur();
+      this.sfx.tap();
+      this.enterWorld(world);
+    });
+    return button;
+  }
+
+  private enterWorld(world: World): void {
+    this.world = world;
+    for (const { node, pose } of this.heroSlots) node.innerHTML = svgInline(world.theme.art[pose]);
+    // Schon jetzt laden: Bis ein Level gewählt ist, steht die Landschaft.
+    void this.host.useTheme(world.theme);
+    this.show('map');
+  }
+
+  private heroSlot(className: string, pose: 'heroFull' | 'heroSleeping'): HTMLElement {
+    const node = el('div', { class: className });
+    this.heroSlots.push({ node, pose });
+    return node;
   }
 
   private buildMap(): HTMLElement {
@@ -120,7 +150,7 @@ export class App implements PlayListener {
   private buildPause(): HTMLElement {
     return el('section', { class: 'screen overlay', attrs: { 'aria-label': 'Pause' } }, [
       el('div', { class: 'panel' }, [
-        el('div', { class: 'panel-hero', svg: svgInline(this.theme.art.heroFull) }),
+        this.heroSlot('panel-hero', 'heroFull'),
         el('div', { class: 'row' }, [
           iconButton('map', 'Level wählen', 'mid', () => this.leaveTo('map')),
           iconButton('play', 'Weiterspielen', 'big accent', () => this.resume()),
@@ -149,7 +179,7 @@ export class App implements PlayListener {
   private buildBreak(): HTMLElement {
     return el('section', { class: 'screen overlay', attrs: { 'aria-label': 'Pause machen?' } }, [
       el('div', { class: 'panel' }, [
-        el('div', { class: 'panel-hero wide', svg: svgInline(this.theme.art.heroSleeping) }),
+        this.heroSlot('panel-hero wide', 'heroSleeping'),
         el('div', { class: 'row' }, [
           iconButton('play', 'Weiterspielen', 'mid', () => this.goOn()),
           iconButton('moon', 'Pause machen', 'big accent', () => {
@@ -163,7 +193,7 @@ export class App implements PlayListener {
 
   private buildSleep(): HTMLElement {
     return el('section', { class: 'screen sleep', attrs: { 'aria-label': 'Pause' } }, [
-      el('div', { class: 'sleep-hero', svg: svgInline(this.theme.art.heroSleeping) }),
+      this.heroSlot('sleep-hero', 'heroSleeping'),
       iconButton('play', 'Weiterspielen', 'mid', () => this.goOn()),
     ]);
   }
@@ -171,6 +201,8 @@ export class App implements PlayListener {
   show(name: ScreenName): void {
     this.screen = name;
     if (name === 'map') this.fillMap();
+    // Startbild und Elternbereich sehen immer gleich aus, der Rest wie die gewählte Welt.
+    applyTheme(name === 'start' || name === 'parents' ? this.worlds[0].theme : this.world.theme);
     const inGame = name === 'play' || name === 'pause' || name === 'finish';
     document.body.dataset.screen = name;
     this.hud.root.hidden = !inGame;
@@ -185,30 +217,37 @@ export class App implements PlayListener {
 
   // --- Übersicht -----------------------------------------------------------
 
+  /** Alle festen Level der Welt und das Namenslevel. */
+  private get levelCount(): number {
+    return this.world.levels.length + 1;
+  }
+
   /** Level für einen Platz, oder null, wenn Level 12 noch keinen Namen hat. */
-  levelAt(index: number): Level | null {
-    if (index < LEVELS.length) return LEVELS[index] ?? null;
-    return this.store.name ? buildNameLevel(this.store.name) : null;
+  private levelAt(index: number): Level | null {
+    const { id, levels } = this.world;
+    if (index < levels.length) return levels[index] ?? null;
+    return this.store.name ? buildNameLevel(id, this.store.name) : null;
   }
 
   private idAt(index: number): string {
-    return LEVELS[index]?.id ?? NAME_LEVEL_ID;
+    return this.world.levels[index]?.id ?? NAME_LEVEL_IDS[this.world.id];
   }
 
   private isOpen(index: number): boolean {
-    if (index === LEVELS.length && !this.store.name) return false;
+    if (index === this.levelCount - 1 && !this.store.name) return false;
     return this.store.unlockAll || index === 0 || this.store.isDone(this.idAt(index)) || this.store.isDone(this.idAt(index - 1));
   }
 
   private fillMap(): void {
-    const nextIndex = Array.from({ length: LEVEL_COUNT }, (_, i) => i).find((i) => this.isOpen(i) && !this.store.isDone(this.idAt(i)));
+    const { theme, levels } = this.world;
+    const nextIndex = Array.from({ length: this.levelCount }, (_, i) => i).find((i) => this.isOpen(i) && !this.store.isDone(this.idAt(i)));
     this.map.replaceChildren(
-      ...Array.from({ length: LEVEL_COUNT }, (_, index) => {
+      ...Array.from({ length: this.levelCount }, (_, index) => {
         const id = this.idAt(index);
-        const word = LEVELS[index]?.word ?? this.store.name;
+        const word = levels[index]?.word ?? this.store.name;
         const open = this.isOpen(index);
         const done = this.store.isDone(id);
-        const picture = WORD_PICTURES[id] ?? this.theme.art.heroFull;
+        const picture = WORD_PICTURES[id] ?? theme.art.heroFull;
         const button = el(
           'button',
           {
@@ -216,7 +255,7 @@ export class App implements PlayListener {
             attrs: { type: 'button', 'aria-label': `Level ${index + 1}${word ? `: ${word}` : ''}${open ? '' : ' (noch zu)'}`, 'data-level': String(index + 1) },
           },
           [
-            el('span', { class: 'ball', svg: svgInline(this.theme.art.levelTile(index), 'tile-bg') + svgInline(picture, 'tile-art') }),
+            el('span', { class: 'ball', svg: svgInline(theme.art.levelTile(index), 'tile-bg') + svgInline(picture, 'tile-art') }),
             el('span', { class: 'planet-word', svg: word ? svgInline(wordArt(word, ['currentColor'])) : '' }),
             ...(done ? [el('span', { class: 'mark star', svg: svgInline(ICONS.star) })] : []),
             ...(open ? [] : [el('span', { class: 'mark lock', svg: svgInline(ICONS.lock) })]),
@@ -252,7 +291,7 @@ export class App implements PlayListener {
     this.hud.setWord(level.word);
     this.hud.setProgress(0, level.segments[0]?.letter ?? null);
     this.show('play');
-    await this.host.play(level, this);
+    await this.host.play(level, this.world.theme, this);
     // Während die Buchstaben geladen wurden, kann schon wieder pausiert worden sein.
     if (this.screen !== 'play') this.host.setPaused(true);
   }
@@ -280,7 +319,7 @@ export class App implements PlayListener {
     this.voice.stop();
     this.host.stop();
     const next = this.current + 1;
-    this.pendingLevel = goal === 'next' && next < LEVEL_COUNT && this.isOpen(next) ? next : null;
+    this.pendingLevel = goal === 'next' && next < this.levelCount && this.isOpen(next) ? next : null;
     if (this.levelsSinceBreak >= LEVELS_UNTIL_BREAK) {
       this.levelsSinceBreak = 0;
       this.show('break');
@@ -340,14 +379,14 @@ export class App implements PlayListener {
       case 'done':
         this.store.markDone(run.level.id);
         this.levelsSinceBreak += 1;
-        this.sfx.fanfare();
+        this.sfx[this.world.theme.cheer]();
         break;
     }
   }
 
   onCelebrated(run: LevelRun): void {
     const { word, id } = run.level;
-    this.finishPicture.innerHTML = svgInline(WORD_PICTURES[id] ?? this.theme.art.heroFull);
+    this.finishPicture.innerHTML = svgInline(WORD_PICTURES[id] ?? this.world.theme.art.heroFull);
     this.finishWord.innerHTML = svgInline(wordArt(word, ['currentColor']));
     this.finishWord.setAttribute('aria-label', word);
     this.host.setPaused(true);

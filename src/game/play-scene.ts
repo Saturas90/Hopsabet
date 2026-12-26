@@ -5,7 +5,9 @@ import { LevelRun, type RunEvent } from '../core/run';
 import type { Theme } from '../theme/types';
 import { Backdrop } from './backdrop';
 import { HeroView } from './hero-view';
-import { drawGround, StageView } from './stage-view';
+import { drawGround, groundPeriod } from './ground';
+import { StageView } from './stage-view';
+import { textureKey } from './textures';
 import { viewLayout } from './view-layout';
 
 const TICK_MS = 1000 / TICKS_PER_SECOND;
@@ -34,6 +36,8 @@ export class PlayScene extends Phaser.Scene {
   /** Angehalten wird nur noch gezeichnet, die Zeit steht. */
   halted = false;
 
+  /** Aussehen der Welt. Wechselt mit useTheme(). */
+  private theme: Theme;
   private readonly pixelRatio: number;
   private readonly texel: number;
   private listener: PlayListener | null = null;
@@ -46,6 +50,8 @@ export class PlayScene extends Phaser.Scene {
   private hand!: Phaser.GameObjects.Image;
   private sparkle!: Phaser.GameObjects.Particles.ParticleEmitter;
   private confetti!: Phaser.GameObjects.Particles.ParticleEmitter;
+  private smoke!: Phaser.GameObjects.Particles.ParticleEmitter;
+  private nextPuffAt = 0;
 
   private stages: StageView[] = [];
   private nextStage: StageView | null = null;
@@ -59,27 +65,49 @@ export class PlayScene extends Phaser.Scene {
   private groundScreenY = 0;
 
   constructor(
-    private readonly theme: Theme,
+    theme: Theme,
     options: { pixelRatio: number; texel: number },
   ) {
     super('play');
+    this.theme = theme;
     this.pixelRatio = options.pixelRatio;
     this.texel = options.texel;
   }
 
   create(): void {
+    this.build();
+    this.input.on(Phaser.Input.Events.POINTER_DOWN, () => this.tap());
+    this.input.keyboard?.on('keydown-SPACE', (event: KeyboardEvent) => {
+      if (!event.repeat) this.tap();
+    });
+    this.scale.on(Phaser.Scale.Events.RESIZE, () => this.layout());
+    this.layout();
+  }
+
+  /** Tauscht das Aussehen der Welt. Die Texturen des Themas müssen schon geladen sein. */
+  useTheme(theme: Theme): void {
+    if (theme === this.theme) return;
+    this.clear();
+    this.backdrop.destroy();
+    this.world.destroy();
+    this.theme = theme;
+    this.build();
+    this.layout();
+  }
+
+  private build(): void {
     const { colors } = this.theme;
     this.backdrop = new Backdrop(this, this.theme, this.texel);
     this.world = this.add.container(0, 0);
     this.groundBefore = this.add.graphics();
-    drawGround(this.groundBefore, colors, -4000, 2, false, false);
+    drawGround(this.groundBefore, colors.ground, { x0: -4000, x1: 2, roundLeft: false, roundRight: false });
     this.stageLayer = this.add.container(0, 0);
     this.groundAfter = this.add.graphics();
-    drawGround(this.groundAfter, colors, 0, 5000, false, false);
+    drawGround(this.groundAfter, colors.ground, { x0: 0, x1: 5000, roundLeft: false, roundRight: false });
     this.world.add([this.groundBefore, this.stageLayer, this.groundAfter]);
-    this.hero = new HeroView(this, this.world, this.texel);
+    this.hero = new HeroView(this, this.world, this.theme, this.texel);
     this.hand = this.add.image(0, 0, 'hand').setOrigin(0.36, 0.1).setVisible(false);
-    this.sparkle = this.add.particles(0, 0, 'dust', {
+    this.sparkle = this.add.particles(0, 0, textureKey(this.theme, 'spark'), {
       emitting: false,
       speed: { min: 60, max: 260 },
       lifespan: { min: 350, max: 750 },
@@ -96,14 +124,15 @@ export class PlayScene extends Phaser.Scene {
       gravityY: 480,
       tint: [...colors.confetti],
     });
-    this.world.add([this.sparkle, this.confetti, this.hand]);
-
-    this.input.on(Phaser.Input.Events.POINTER_DOWN, () => this.tap());
-    this.input.keyboard?.on('keydown-SPACE', (event: KeyboardEvent) => {
-      if (!event.repeat) this.tap();
+    this.smoke = this.add.particles(0, 0, 'smoke', {
+      emitting: false,
+      speedX: { min: -30, max: 10 },
+      speedY: { min: -70, max: -40 },
+      lifespan: { min: 700, max: 1100 },
+      scale: { start: 0.45 * this.texel, end: 1.3 * this.texel },
+      alpha: { start: 0.9, end: 0 },
     });
-    this.scale.on(Phaser.Scale.Events.RESIZE, () => this.layout());
-    this.layout();
+    this.world.add([this.smoke, this.sparkle, this.confetti, this.hand]);
   }
 
   tap(): void {
@@ -123,6 +152,8 @@ export class PlayScene extends Phaser.Scene {
     this.tweens.killAll();
     for (const view of this.stages) view.destroy();
     this.nextStage?.destroy();
+    // Hinter den Tafeln bleibt das letzte Bild stehen, auch dort soll der Boden durchgehen.
+    if (this.run) this.continueGround(this.run.worldX - 1500);
     this.stages = [];
     this.nextStage = null;
     this.run = null;
@@ -224,7 +255,7 @@ export class PlayScene extends Phaser.Scene {
       this.stages.push(new StageView(this, this.stageLayer, stage, this.theme, this.texel));
     }
     while (this.stages.length > 2) this.stages.shift()?.destroy();
-    this.groundAfter.setAlpha(1).setX(stage.origin + stage.variant.length);
+    this.continueGround(stage.origin + stage.variant.length);
   }
 
   /** Baut das nächste Segment auf, sobald der Kern weiß, welches es wird. */
@@ -234,11 +265,20 @@ export class PlayScene extends Phaser.Scene {
     if (!upcoming || upcoming === 'finish') return;
     this.nextStage = new StageView(this, this.stageLayer, upcoming, this.theme, this.texel);
     this.nextStage.fadeIn(220);
-    this.groundAfter.setX(upcoming.origin + upcoming.variant.length);
+    this.continueGround(upcoming.origin + upcoming.variant.length);
+  }
+
+  /**
+   * Hinter dem letzten Segment geht der Boden flach weiter. Er beginnt etwas früher,
+   * auf dem flachen Segmentende, damit sein Muster genau weiterläuft.
+   */
+  private continueGround(x: number): void {
+    const period = groundPeriod(this.theme.colors.ground);
+    this.groundAfter.setX(Math.floor(x / period) * period);
   }
 
   private flyLetter(from: { x: number; y: number }, letter: string, index: number): void {
-    const image = this.add.image(from.x, from.y, `letter-${letter}`).setScale(this.texel * 0.7);
+    const image = this.add.image(from.x, from.y, textureKey(this.theme, `letter-${letter}`)).setScale(this.texel * 0.7);
     this.world.add(image);
     const slot = this.listener?.letterSlot(index);
     const start = { x: this.world.x + from.x * this.unit, y: this.world.y + from.y * this.unit };
@@ -307,11 +347,20 @@ export class PlayScene extends Phaser.Scene {
     }
 
     this.hero.update({ x, y, mode, lift: Math.max(-1, Math.min(1, body.vy / 2349)), angle }, time, delta, shadowY);
+    this.puff(x, y, mode, time);
     this.world.x = this.heroScreenX - cameraX * this.unit;
     this.backdrop.update(cameraX);
     for (const view of this.stages) view.update(time, x, y + 30);
     this.nextStage?.update(time, x, y + 30);
     this.showHand(run, x, time);
+  }
+
+  /** Rauch aus dem Schornstein, solange die Lok fährt. */
+  private puff(x: number, y: number, mode: 'run' | 'air' | 'stand' | 'tumble' | 'float', time: number): void {
+    const { chimney } = this.theme;
+    if (!chimney || this.halted || time < this.nextPuffAt || (mode !== 'run' && mode !== 'air')) return;
+    this.nextPuffAt = time + 170;
+    this.smoke.emitParticleAt(x + chimney.x, -y - chimney.y, 1);
   }
 
   /** Die Hand tippt neben der Figur, sobald ein Tipp zum Ziel führt. */

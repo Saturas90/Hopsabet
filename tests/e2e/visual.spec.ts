@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { WORLD_IDS } from '../../src/core/catalog';
 import { autoplay, LEVELS, openGame, openMap, seedSave, state, TEST_NAME, waitForFinish } from './helpers';
 
 /** Bildschirmgrößen für die Sichtprüfung. WebKit prüft die iPad-Formate, Chromium alle. */
@@ -66,11 +67,11 @@ async function shots(page: Page, project: string, browserName: string, name: str
 }
 
 test('Menüs in allen Größen', async ({ page, browserName }, info) => {
-  await seedSave(page, { done: ['mama', 'oma', 'lama'], name: TEST_NAME });
+  await seedSave(page, { done: ['mama', 'oma', 'lama', 'lok'], name: TEST_NAME });
   await openGame(page);
   const project = info.project.name;
   await shots(page, project, browserName, '01-start', async () => {
-    await checkInside(page, '.logo svg, .start-hero svg');
+    await checkInside(page, '.logo svg, .world-scene, .world-hero svg, .world-play');
     // Der Schriftzug liegt unter keinem Knopf.
     const hidden = await page.evaluate(() => {
       const logo = document.querySelector('.logo svg')?.getBoundingClientRect();
@@ -84,10 +85,11 @@ test('Menüs in allen Größen', async ({ page, browserName }, info) => {
     });
     expect(hidden).toEqual([]);
   });
-  await openMap(page);
-  await shots(page, project, browserName, '02-uebersicht', () => checkInside(page, '.planet, .planet-word svg'));
-
-  await page.getByRole('button', { name: 'Startseite' }).click();
+  for (const world of WORLD_IDS) {
+    await openMap(page, world);
+    await shots(page, project, browserName, `02-uebersicht-${world}`, () => checkInside(page, '.planet, .planet-word svg'));
+    await page.getByRole('button', { name: 'Startseite' }).click();
+  }
   await page.setViewportSize(SIZES['ipad-quer']);
   const gate = await page.getByRole('button', { name: /^Elternbereich/ }).boundingBox();
   if (!gate) throw new Error('Elternknopf fehlt');
@@ -114,11 +116,11 @@ test('Menüs in allen Größen', async ({ page, browserName }, info) => {
   });
 });
 
-LEVELS.forEach((level, i) => {
-  test(`Level ${i + 1} (${level.word}) in allen Größen`, async ({ page, browserName }, info) => {
+LEVELS.forEach(({ world, number, level }) => {
+  test(`${world} ${number} (${level.word}) in allen Größen`, async ({ page, browserName }, info) => {
     await seedSave(page, { unlockAll: true, name: TEST_NAME });
     await openGame(page);
-    await openMap(page);
+    await openMap(page, world);
     // Das Segment mit den meisten Dingen zeigt am ehesten Überlagerungen.
     const busy = level.segments.map(({ normal: n }) => n.gaps.length + n.stones.length + 2 * n.platforms.length + n.decoys.length);
     const index = busy.indexOf(Math.max(...busy));
@@ -126,34 +128,36 @@ LEVELS.forEach((level, i) => {
     await autoplay(page, 12);
     const stopAt = Math.max(120, target.x - 300);
     await page.evaluate(([segment, x]) => window.hopsabetTest?.freezeAt(segment, x), [index, stopAt] as const);
-    await page.locator(`[data-level="${i + 1}"]`).click();
+    await page.locator(`[data-level="${number}"]`).click();
     await expect.poll(async () => {
       const s = await state(page);
       return s.letterIndex === index && s.x >= stopAt;
     }, { timeout: 60_000 }).toBe(true);
-    await shots(page, info.project.name, browserName, `${String(i + 10)}-level-${i + 1}`, () => checkInside(page, '.tile'));
+    await shots(page, info.project.name, browserName, `${world}-level-${String(number).padStart(2, '0')}`, () => checkInside(page, '.tile'));
   });
 });
 
-test('Tafeln in allen Größen', async ({ page, browserName }, info) => {
-  const project = info.project.name;
-  await openGame(page);
-  await openMap(page);
-  await autoplay(page, 12);
-  await page.locator('[data-level="1"]').click();
-  await page.keyboard.press('Escape');
-  await shots(page, project, browserName, '40-pause', () => checkInside(page, '.overlay:not([hidden]) .panel'));
-  await page.getByRole('button', { name: 'Weiterspielen' }).click();
-  for (let level = 1; level <= 3; level++) {
-    await expect.poll(async () => (await state(page)).screen, { timeout: 60_000 }).toBe('finish');
-    if (level === 1) {
-      await waitForFinish(page);
-      await page.waitForTimeout(1200);
-      await shots(page, project, browserName, '41-geschafft', () => checkInside(page, '.overlay:not([hidden]) .panel'));
+for (const world of WORLD_IDS) {
+  test(`${world}: Tafeln in allen Größen`, async ({ page, browserName }, info) => {
+    const project = info.project.name;
+    await openGame(page);
+    await openMap(page, world);
+    await autoplay(page, 12);
+    await page.locator('[data-level="1"]').click();
+    await page.keyboard.press('Escape');
+    await shots(page, project, browserName, `40-pause-${world}`, () => checkInside(page, '.overlay:not([hidden]) .panel'));
+    await page.getByRole('button', { name: 'Weiterspielen' }).click();
+    for (let level = 1; level <= 3; level++) {
+      await expect.poll(async () => (await state(page)).screen, { timeout: 60_000 }).toBe('finish');
+      if (level === 1) {
+        await waitForFinish(page);
+        await page.waitForTimeout(1200);
+        await shots(page, project, browserName, `41-geschafft-${world}`, () => checkInside(page, '.overlay:not([hidden]) .panel'));
+      }
+      await page.getByRole('button', { name: 'Nächstes Level' }).click();
     }
-    await page.getByRole('button', { name: 'Nächstes Level' }).click();
-  }
-  await shots(page, project, browserName, '42-pause-vorschlag', () => checkInside(page, '.overlay:not([hidden]) .panel'));
-  await page.getByRole('button', { name: 'Pause machen' }).click();
-  await shots(page, project, browserName, '43-schlaf');
-});
+    await shots(page, project, browserName, `42-pause-vorschlag-${world}`, () => checkInside(page, '.overlay:not([hidden]) .panel'));
+    await page.getByRole('button', { name: 'Pause machen' }).click();
+    await shots(page, project, browserName, `43-schlaf-${world}`);
+  });
+}

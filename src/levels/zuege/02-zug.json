@@ -1,0 +1,63 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "zug",
+  "word": "ZUG",
+  "segments": [
+    {
+      "letter": "Z",
+      "normal": {
+        "length": 1132,
+        "gaps": [
+          {
+            "x": 408,
+            "w": 85
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 450,
+          "y": 131
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "U",
+      "normal": {
+        "length": 852,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 524,
+          "y": 136
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "G",
+      "normal": {
+        "length": 1088,
+        "gaps": [
+          {
+            "x": 390,
+            "w": 81
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 430,
+          "y": 141
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

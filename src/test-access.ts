@@ -1,4 +1,5 @@
 import { type Bot, idleBot, nextJump, perfectBot } from './core/bots';
+import type { WorldId } from './core/catalog';
 import type { RunPhase } from './core/run';
 import type { Spoken } from './game/audio/voice';
 import type { GameHost } from './game/host';
@@ -6,6 +7,7 @@ import type { App, ScreenName } from './ui/app';
 
 export interface TestState {
   readonly screen: ScreenName;
+  readonly world: WorldId;
   readonly level: string | null;
   readonly phase: RunPhase | null;
   readonly letterIndex: number;
@@ -61,6 +63,7 @@ export function installTestAccess(app: App, host: GameHost): void {
       const { run } = scene;
       return {
         screen: app.screen,
+        world: app.world.id,
         level: run?.level.word ?? null,
         phase: run?.phase ?? null,
         letterIndex: run?.stage.index ?? -1,

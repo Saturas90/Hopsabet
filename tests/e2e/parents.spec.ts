@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { WORLD_IDS } from '../../src/core/catalog';
 import { autoplay, openGame, openMap, seedSave, state, waitForFinish } from './helpers';
 
 const gate = (page: Page) => page.getByRole('button', { name: 'Elternbereich: drei Sekunden halten' });
@@ -29,12 +30,14 @@ test('öffnet erst nach drei Sekunden Halten', async ({ page }) => {
   await expect(area(page)).toBeHidden();
 });
 
-test('Name eingeben schaltet Level 12 frei, bleibt lokal und lässt sich spielen', async ({ page }) => {
+test('Name eingeben schaltet in jeder Welt Level 12 frei, bleibt lokal und lässt sich spielen', async ({ page }) => {
   await seedSave(page, { unlockAll: true });
   await openGame(page);
-  await openMap(page);
-  await expect(page.locator('[data-level="12"]')).toHaveClass(/locked/);
-  await page.getByRole('button', { name: 'Startseite' }).click();
+  for (const world of WORLD_IDS) {
+    await openMap(page, world);
+    await expect(page.locator('[data-level="12"]')).toHaveClass(/locked/);
+    await page.getByRole('button', { name: 'Startseite' }).click();
+  }
 
   await openParents(page);
   await page.getByLabel('Name des Kindes').fill('jörß 7!');
@@ -42,12 +45,16 @@ test('Name eingeben schaltet Level 12 frei, bleibt lokal und lässt sich spielen
   await page.getByRole('button', { name: 'Schließen' }).click();
 
   await page.reload();
-  await openMap(page);
-  await expect(page.locator('[data-level="12"]')).not.toHaveClass(/locked/);
   await autoplay(page, 12);
-  await page.locator('[data-level="12"]').click();
-  await waitForFinish(page);
-  expect((await state(page)).level).toBe('JÖRß');
+  for (const world of WORLD_IDS) {
+    await openMap(page, world);
+    await expect(page.locator('[data-level="12"]')).not.toHaveClass(/locked/);
+    await page.locator('[data-level="12"]').click();
+    await waitForFinish(page);
+    expect(await state(page)).toMatchObject({ world, level: 'JÖRß' });
+    await page.locator('.finish').getByRole('button', { name: 'Level wählen' }).click();
+    await page.getByRole('button', { name: 'Startseite' }).click();
+  }
   expect(await page.evaluate(() => window.localStorage.getItem('hopsabet'))).toContain('JÖRß');
 });
 

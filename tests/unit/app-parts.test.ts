@@ -2,13 +2,14 @@ import { IDBFactory } from 'fake-indexeddb';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { letterArt, letterBubbleArt, wordArt } from '../../src/art/glyphs';
 import { ANLAUTE, WORD_PICTURES } from '../../src/art/pictures';
-import { buildNameLevel, levelId, WORDS } from '../../src/core/catalog';
+import { buildNameLevel, levelId, NAME_LEVEL_IDS, WORDS, WORLD_IDS } from '../../src/core/catalog';
 import { LETTERS } from '../../src/core/letters';
 import { pickFormat } from '../../src/game/audio/recorder';
 import { RecordingStore } from '../../src/game/audio/recordings';
 import { pickVoice } from '../../src/game/audio/speech';
 import { PLAY_HEIGHT, viewLayout } from '../../src/game/view-layout';
 import { readSaved, Store } from '../../src/store';
+import { WORLDS } from '../../src/worlds';
 
 describe('Buchstaben und Bilder', () => {
   test('jeder Buchstabe hat eine Druckform', () => {
@@ -34,9 +35,37 @@ describe('Buchstaben und Bilder', () => {
   });
 
   test('jedes Wort hat ein Bild, und jeder seiner Buchstaben ein Anlautbild', () => {
-    for (const word of WORDS) {
+    for (const word of Object.values(WORDS).flat()) {
       expect(WORD_PICTURES[levelId(word)]).toBeDefined();
       for (const letter of word) expect(ANLAUTE[letter]).toBeDefined();
+    }
+  });
+});
+
+describe('Welten', () => {
+  test('jede hat ihre Karte, elf Level und eigene Kennungen', () => {
+    expect(WORLDS.map((w) => w.id)).toEqual(WORLD_IDS);
+    for (const { id, theme, levels } of WORLDS) {
+      expect(theme.id).toBe(id);
+      expect(levels.map((l) => l.word)).toEqual(WORDS[id]);
+    }
+    // Der Spielstand merkt sich nur Kennungen: Zwei Level mit derselben würden zusammen als geschafft gelten.
+    const ids = [...WORLDS.flatMap((w) => w.levels.map((l) => l.id)), ...Object.values(NAME_LEVEL_IDS)];
+    expect(ids).toHaveLength(24);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  test('jedes Thema bringt gültige Zeichnungen mit', () => {
+    for (const { theme } of WORLDS) {
+      const { levelTile, floaters, ...single } = theme.art;
+      const arts = [...Object.values(single), ...floaters, ...Array.from({ length: 12 }, (_, n) => levelTile(n))];
+      expect(floaters).toHaveLength(3);
+      for (const { w, h, body } of arts) {
+        expect(w).toBeGreaterThan(0);
+        expect(h).toBeGreaterThan(0);
+        expect(body).toContain('<');
+        expect(body).not.toMatch(/NaN|undefined/);
+      }
     }
   });
 });
@@ -99,6 +128,7 @@ describe('Ton', () => {
 });
 
 describe('Spielstand', () => {
+  const NAME_IDS = Object.values(NAME_LEVEL_IDS);
   const memory = () => {
     const data = new Map<string, string>();
     return { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v) };
@@ -108,20 +138,21 @@ describe('Spielstand', () => {
     const storage = memory();
     const store = new Store(storage);
     store.markDone('mama');
-    store.setName('MIA', 'name');
+    store.setName('MIA', NAME_IDS);
     store.muted = true;
     const again = new Store(storage);
     expect([again.isDone('mama'), again.isDone('oma'), again.name, again.muted]).toEqual([true, false, 'MIA', true]);
   });
 
-  test('ein neuer Name ist ein neues Level', () => {
+  test('ein neuer Name ist in jeder Welt ein neues Level', () => {
     const store = new Store(memory());
-    store.setName('MIA', 'name');
-    store.markDone('name');
-    store.setName('MIA', 'name');
-    expect(store.isDone('name')).toBe(true);
-    store.setName('LEO', 'name');
-    expect(store.isDone('name')).toBe(false);
+    store.setName('MIA', NAME_IDS);
+    for (const id of [...NAME_IDS, 'lok']) store.markDone(id);
+    store.setName('MIA', NAME_IDS);
+    expect(NAME_IDS.map((id) => store.isDone(id))).toEqual([true, true]);
+    store.setName('LEO', NAME_IDS);
+    expect(NAME_IDS.map((id) => store.isDone(id))).toEqual([false, false]);
+    expect(store.isDone('lok')).toBe(true);
   });
 
   test.each([null, '', '{', 'null', '[]', '{"done":7,"name":{}}', '{"done":[1,"mama"],"name":"<b>x</b>"}'])('liest %j ohne Absturz', (text) => {
@@ -145,6 +176,6 @@ describe('Spielstand', () => {
   });
 
   test('das Namenslevel baut sich aus jedem gespeicherten Namen', () => {
-    expect(buildNameLevel('ß').segments).toHaveLength(1);
+    for (const world of WORLD_IDS) expect(buildNameLevel(world, 'ß').segments).toHaveLength(1);
   });
 });

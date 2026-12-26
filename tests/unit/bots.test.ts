@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest';
 import { chaosBot, clumsyBot, idleBot, perfectBot } from '../../src/core/bots';
-import { buildNameLevel } from '../../src/core/catalog';
+import { buildNameLevel, WORLD_IDS } from '../../src/core/catalog';
 import { FLAT_START } from '../../src/core/constants';
 import { LevelRun } from '../../src/core/run';
 import { LEVELS } from '../../src/levels';
 import { assertSane, play } from './helpers';
 
-const ALL = [...LEVELS, buildNameLevel('MUSTERKIND')];
-const table = ALL.map((level) => [level.word, level] as const);
+const ALL = WORLD_IDS.flatMap((world) => [...LEVELS[world], buildNameLevel(world, 'MUSTERKIND')]);
+const table = ALL.map((level) => [`${level.word} (${level.id})`, level] as const);
 
 describe('perfekter Bot', () => {
   test.each(table)('%s: jeder Buchstabe beim ersten Versuch', (_, level) => {
@@ -116,7 +116,7 @@ describe('Ablauf', () => {
   });
 
   test('ein Sturz setzt genau an den Segmentanfang zurück', () => {
-    const level = LEVELS.find((l) => l.segments.some((s) => s.normal.gaps.length > 0));
+    const level = ALL.find((l) => l.segments.some((s) => s.normal.gaps.length > 0));
     if (!level) throw new Error('kein Level mit Loch');
     const run = new LevelRun(level);
     const starts = new Map<number, number>();

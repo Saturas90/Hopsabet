@@ -2,45 +2,9 @@ import type Phaser from 'phaser';
 import type { Stage } from '../core/run';
 import { guidePath, solve } from '../core/solver';
 import type { Theme } from '../theme/types';
-
-const DEPTH = 1400;
-
-/** Zeichnet festen Boden von x0 bis x1. An Lochkanten ist er abgerundet. */
-export function drawGround(
-  g: Phaser.GameObjects.Graphics,
-  colors: Theme['colors'],
-  x0: number,
-  x1: number,
-  roundLeft: boolean,
-  roundRight: boolean,
-): void {
-  // Gerade Kanten überlappen das Nachbarstück. Die inneren Flächen reichen dabei
-  // weiter als der helle Rand, sonst schimmert er an der Naht als Strich durch.
-  const layer = (color: number, y: number, height: number, overlap: number, radius: number): void => {
-    const left = roundLeft ? x0 : x0 - overlap;
-    const right = roundRight ? x1 : x1 + overlap;
-    g.fillStyle(color).fillRoundedRect(left, y, right - left, height, {
-      tl: roundLeft ? radius : 0,
-      tr: roundRight ? radius : 0,
-      bl: 0,
-      br: 0,
-    });
-  };
-  layer(colors.groundRim, 0, 60, 2, 16);
-  layer(colors.ground, 13, 97, 5, 14);
-  layer(colors.groundDeep, 108, DEPTH, 8, 0);
-  // Krater, immer am selben Weltort, damit nichts springt.
-  const step = 170;
-  for (let i = Math.ceil(x0 / step); i * step < x1; i++) {
-    const jitter = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
-    const x = i * step + jitter * 60;
-    const rx = 16 + jitter * 18;
-    // Kein Krater ragt über eine Lochkante.
-    if (x - rx < x0 + 20 || x + 70 > x1 - 20) continue;
-    g.fillStyle(colors.groundSpot).fillEllipse(x, 44 + jitter * 26, rx * 2, 14 + jitter * 6);
-    g.fillStyle(colors.ground).fillEllipse(x + 40, 150 + jitter * 60, 60, 18);
-  }
-}
+import { drawGround, GROUND_DEPTH } from './ground';
+import { drawPlatform } from './platforms';
+import { textureKey } from './textures';
 
 /** Alles, was zu einem Segment gehört. */
 export class StageView {
@@ -67,26 +31,31 @@ export class StageView {
     parent.add(this.root);
 
     const g = scene.add.graphics();
+    // drawGround rechnet in Weltorten, der Container liegt aber am Segmentanfang.
+    g.save();
+    g.translateCanvas(-origin, 0);
+    const ground = (from: number, to: number, roundLeft: boolean, roundRight: boolean): void =>
+      drawGround(g, theme.colors.ground, { x0: origin + from, x1: origin + to, roundLeft, roundRight });
     let x = 0;
     for (const gap of variant.gaps) {
-      drawGroundLocal(g, theme, origin, x, gap.x, x > 0, true);
+      ground(x, gap.x, x > 0, true);
       x = gap.x + gap.w;
     }
-    drawGroundLocal(g, theme, origin, x, variant.length, x > 0, false);
+    ground(x, variant.length, x > 0, false);
+    g.restore();
     // Die Lochfüllung liegt hinter den Bodenkanten.
     const holes = scene.add.graphics();
-    for (const gap of variant.gaps) holes.fillStyle(0x120b38, 0.82).fillRect(gap.x - 16, 26, gap.w + 32, DEPTH);
+    const { color, alpha, top } = theme.colors.hole;
+    for (const gap of variant.gaps) holes.fillStyle(color, alpha).fillRect(gap.x - 16, top, gap.w + 32, GROUND_DEPTH);
     this.root.add([holes, g]);
 
-    for (const p of variant.platforms) {
+    for (const platform of variant.platforms) {
       const slab = scene.add.graphics();
-      slab.fillStyle(theme.colors.platformGlow, 0.35).fillEllipse(p.x + p.w / 2, -p.y + 30, p.w * 0.7, 16);
-      slab.fillStyle(theme.colors.platformSide).fillRoundedRect(p.x - 6, -p.y, p.w + 12, 24, 12);
-      slab.fillStyle(theme.colors.platformTop).fillRoundedRect(p.x - 6, -p.y, p.w + 12, 11, 5.5);
+      drawPlatform(slab, theme.colors.platform, platform, stage.index);
       this.root.add(slab);
     }
     for (const stone of variant.stones) {
-      this.root.add(scene.add.image(stone.x, 4, 'stone').setOrigin(0.5, 1).setScale(texel * 0.86));
+      this.root.add(scene.add.image(stone.x, 4, textureKey(theme, 'stone')).setOrigin(0.5, 1).setScale(texel * 0.86));
     }
 
     if (variant.hint) {
@@ -101,18 +70,18 @@ export class StageView {
       }
     }
 
-    // Sternenstaub zeigt den Weg, solange er keine Buchstaben-Entscheidung verrät.
+    // Funken zeigen den Weg, solange das keine Buchstaben-Entscheidung verrät.
     if (variant.decoys.length === 0) {
       for (const point of guidePath(variant)) {
         if (Math.abs(point.x - variant.target.x) < 44 && Math.abs(point.y - variant.target.y) < 44) continue;
-        const dot = scene.add.image(point.x, -point.y, 'dust').setScale(texel);
+        const dot = scene.add.image(point.x, -point.y, textureKey(theme, 'spark')).setScale(texel);
         this.dust.push({ dot, ...point });
         this.root.add(dot);
       }
     }
 
     for (const decoy of variant.decoys) {
-      const image = scene.add.image(decoy.x, -decoy.y, `letter-${decoy.letter}`).setScale(texel * 0.7);
+      const image = scene.add.image(decoy.x, -decoy.y, textureKey(theme, `letter-${decoy.letter}`)).setScale(texel * 0.7);
       this.decoys.push({ image, baseY: -decoy.y, bumped: false });
       this.root.add(image);
     }
@@ -124,7 +93,7 @@ export class StageView {
       glow.fillStyle(0xffe27a, 0.28).fillCircle(0, 0, 58).fillStyle(0xffe27a, 0.35).fillCircle(0, 0, 46);
       this.target.add(glow);
     }
-    this.target.add(scene.add.image(0, 0, `letter-${stage.letter}`).setScale(texel * 0.7));
+    this.target.add(scene.add.image(0, 0, textureKey(theme, `letter-${stage.letter}`)).setScale(texel * 0.7));
     this.root.add(this.target);
   }
 
@@ -172,20 +141,4 @@ export class StageView {
     this.scene.tweens.killTweensOf([this.root, ...this.decoys.map((d) => d.image)]);
     this.root.destroy();
   }
-}
-
-/** drawGround rechnet in Weltorten (für ruhige Krater), der Container liegt aber am Segmentanfang. */
-function drawGroundLocal(
-  g: Phaser.GameObjects.Graphics,
-  theme: Theme,
-  origin: number,
-  from: number,
-  to: number,
-  roundLeft: boolean,
-  roundRight: boolean,
-): void {
-  g.save();
-  g.translateCanvas(-origin, 0);
-  drawGround(g, theme.colors, origin + from, origin + to, roundLeft, roundRight);
-  g.restore();
 }

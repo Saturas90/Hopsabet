@@ -1,0 +1,62 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "rad",
+  "word": "RAD",
+  "segments": [
+    {
+      "letter": "R",
+      "normal": {
+        "length": 1104,
+        "gaps": [
+          {
+            "x": 412,
+            "w": 84
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 454,
+          "y": 146
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 860,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 531,
+          "y": 121
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "D",
+      "normal": {
+        "length": 1020,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 388
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 388,
+          "y": 128
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

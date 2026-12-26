@@ -1,0 +1,53 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "lok",
+  "word": "LOK",
+  "segments": [
+    {
+      "letter": "L",
+      "normal": {
+        "length": 888,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 558,
+          "y": 122
+        },
+        "decoys": [],
+        "hint": true
+      }
+    },
+    {
+      "letter": "O",
+      "normal": {
+        "length": 868,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 537,
+          "y": 129
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "K",
+      "normal": {
+        "length": 848,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 520,
+          "y": 124
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

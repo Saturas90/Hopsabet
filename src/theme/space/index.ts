@@ -1,15 +1,7 @@
 import type { Art } from '../../art/svg';
+import { scatter } from '../scatter';
 import type { Theme } from '../types';
-import { boot, flame, hero, heroBlink, heroFull, heroSleeping } from './hero';
-
-/** Fester kleiner Zufall, damit Sterne und Krater immer gleich liegen. */
-function scatter(seed: number): () => number {
-  let s = seed;
-  return () => {
-    s = (s * 16807) % 2147483647;
-    return s / 2147483647;
-  };
-}
+import { foot, hero, heroBlink, heroFull, heroSleeping, thrust } from './hero';
 
 function stars(seed: number, count: number, min: number, max: number, colors: readonly string[]): Art {
   const rnd = scatter(seed);
@@ -92,18 +84,26 @@ function levelTile(n: number): Art {
   };
 }
 
+const card: Art = {
+  w: 250,
+  h: 200,
+  body:
+    '<defs><linearGradient id="card-space" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1552"/><stop offset="1" stop-color="#6a47b4"/></linearGradient></defs>' +
+    '<rect width="250" height="200" fill="url(#card-space)"/>' +
+    '<g fill="#fff"><circle cx="28" cy="30" r="2.500"/><circle cx="66" cy="62" r="2"/><circle cx="96" cy="22" r="2"/><circle cx="150" cy="34" r="2.500"/><circle cx="228" cy="96" r="2"/><circle cx="22" cy="104" r="2"/></g>' +
+    '<circle cx="200" cy="50" r="24" fill="#ff8fb1"/><path d="M164 60C176 76 220 62 236 38" fill="none" stroke="#ffd9a0" stroke-width="6" stroke-linecap="round"/><circle cx="42" cy="76" r="11" fill="#5fd0c5"/>' +
+    '<ellipse cx="125" cy="214" rx="200" ry="56" fill="#a58fe0"/><path d="M-20 178A200 56 0 0 1 270 178" fill="none" stroke="#e6dcff" stroke-width="7"/>' +
+    '<ellipse cx="40" cy="186" rx="18" ry="5" fill="#8f79d0"/><ellipse cx="206" cy="190" rx="14" ry="4" fill="#8f79d0"/>',
+};
+
 /** Weltraum: Lumi, ein kleines rundes Wesen im Glashelm, hüpft über violette Monde. */
 export const spaceTheme: Theme = {
   id: 'weltraum',
   colors: {
     sky: ['#140f3d', '#2b1f6b', '#5a3a9c'],
-    groundRim: 0xe6dcff,
-    ground: 0xa58fe0,
-    groundDeep: 0x8069c4,
-    groundSpot: 0x8f79d0,
-    platformTop: 0x9af5e6,
-    platformSide: 0x35b8b0,
-    platformGlow: 0x7af0ff,
+    ground: { kind: 'moon', rim: 0xe6dcff, body: 0xa58fe0, deep: 0x8069c4, crater: 0x8f79d0 },
+    platform: { kind: 'hover', top: 0x9af5e6, side: 0x35b8b0, glow: 0x7af0ff },
+    hole: { color: 0x120b38, alpha: 0.82, top: 26 },
     bubble: { fill: '#fffdf2', ring: '#ffc83d', ink: '#1d1650' },
     confetti: [0xffd166, 0xff8fb1, 0x5fd0c5, 0x8fa8ff, 0xffffff],
     ui: {
@@ -116,20 +116,27 @@ export const spaceTheme: Theme = {
       good: '#4fd18b',
       muted: '#8d7fd0',
       text: '#ffffff',
+      shade: '20 15 61',
     },
   },
+  gait: 'legs',
+  chimney: null,
+  cheer: 'fanfare',
+  floaterAlpha: 0.5,
   art: {
     hero,
     heroBlink,
-    boot,
-    flame,
+    foot,
+    thrust,
     heroFull,
     heroSleeping,
     stone,
-    starsFar: stars(77, 70, 0.8, 1.8, ['#ffffff', '#cfd6ff']),
-    starsNear: stars(4242, 22, 1.8, 3.4, ['#ffffff', '#ffe9a8', '#bfe9ff']),
+    spark: { w: 12, h: 12, body: '<path d="M6 0C6.600 4 8 5.400 12 6C8 6.600 6.600 8 6 12C5.400 8 4 6.600 0 6C4 5.400 5.400 4 6 0Z" fill="#fff3c4"/>' },
+    skyFar: stars(77, 70, 0.8, 1.8, ['#ffffff', '#cfd6ff']),
+    skyNear: stars(4242, 22, 1.8, 3.4, ['#ffffff', '#ffe9a8', '#bfe9ff']),
     hills,
-    planets,
+    floaters: planets,
+    card,
     levelTile,
   },
 };

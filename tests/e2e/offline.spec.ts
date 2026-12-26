@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
-import { autoplay, state, waitForFinish } from './helpers';
+import { autoplay, openMap, state, waitForFinish } from './helpers';
 
 const DIST = fileURLToPath(new URL('../../dist/', import.meta.url));
 const TYPES: Record<string, string> = {
@@ -55,10 +55,17 @@ test('nach dem ersten Laden startet und läuft das Spiel ohne Server', async ({ 
   await page.reload();
   await page.waitForFunction(() => window.hopsabetTest !== undefined);
   await autoplay(page, 12);
-  await page.getByRole('button', { name: 'Spielen', exact: true }).click();
-  await page.locator('[data-level="1"]').click();
-  await waitForFinish(page);
-  expect((await state(page)).collected).toBe(4);
+  for (const [world, word] of [
+    ['weltraum', 'MAMA'],
+    ['zuege', 'LOK'],
+  ] as const) {
+    await openMap(page, world);
+    await page.locator('[data-level="1"]').click();
+    await waitForFinish(page);
+    expect(await state(page)).toMatchObject({ world, level: word, collected: word.length });
+    await page.locator('.finish').getByRole('button', { name: 'Level wählen' }).click();
+    await page.getByRole('button', { name: 'Startseite' }).click();
+  }
 });
 
 test('der ganze Build ist kleiner als 5 MB', () => {

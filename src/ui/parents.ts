@@ -68,7 +68,7 @@ export class ParentsScreen {
           this.namePreview,
           el('p', {
             class: 'note',
-            text: `A bis Z, Ä, Ö, Ü und ß, höchstens ${MAX_WORD_LENGTH} Buchstaben. Der Name bleibt auf diesem Gerät.`,
+            text: `Der Name ist in jeder Welt das letzte Level. A bis Z, Ä, Ö, Ü und ß, höchstens ${MAX_WORD_LENGTH} Buchstaben. Er bleibt auf diesem Gerät.`,
           }),
         ]),
         el('div', { class: 'card' }, [

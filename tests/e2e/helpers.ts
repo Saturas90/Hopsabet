@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
-import { buildNameLevel } from '../../src/core/catalog';
+import { buildNameLevel, WORLD_IDS, type WorldId } from '../../src/core/catalog';
 import { type Level, parseLevel } from '../../src/core/level';
 import { solve } from '../../src/core/solver';
 import type { TestState } from '../../src/test-access';
@@ -9,11 +9,19 @@ import type { TestState } from '../../src/test-access';
 export const TEST_NAME = 'JÖßI';
 
 const dir = new URL('../../src/levels/', import.meta.url);
-const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
-export const LEVELS: readonly Level[] = [
-  ...files.map((f) => parseLevel(JSON.parse(readFileSync(new URL(f, dir), 'utf8')))),
-  buildNameLevel(TEST_NAME),
-];
+
+function levelsOf(world: WorldId): readonly Level[] {
+  const files = readdirSync(new URL(`${world}/`, dir)).filter((f) => f.endsWith('.json')).sort();
+  return [
+    ...files.map((f) => parseLevel(JSON.parse(readFileSync(new URL(`${world}/${f}`, dir), 'utf8')))),
+    buildNameLevel(world, TEST_NAME),
+  ];
+}
+
+/** Alle Level aller Welten mit ihrem Platz in der Übersicht. */
+export const LEVELS: readonly { readonly world: WorldId; readonly number: number; readonly level: Level }[] = WORLD_IDS.flatMap((world) =>
+  levelsOf(world).map((level, i) => ({ world, number: i + 1, level })),
+);
 
 /** So viele Tipps braucht der Solver für das ganze Level. */
 export function plannedJumps(level: Level): number {
@@ -61,8 +69,9 @@ export function state(page: Page): Promise<TestState> {
   });
 }
 
-export async function openMap(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'Spielen', exact: true }).click();
+/** Tippt auf dem Startbild die Karte einer Welt an. */
+export async function openMap(page: Page, world: WorldId = 'weltraum'): Promise<void> {
+  await page.locator(`[data-world="${world}"]`).click();
   await expect(page.locator('.map')).toBeVisible();
 }
 

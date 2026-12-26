@@ -56,10 +56,10 @@ export class Store {
   get name(): string {
     return this.saved.name;
   }
-  /** Ein neuer Name ist ein neues Level und damit noch nicht geschafft. */
-  setName(name: string, nameLevelId: string): void {
+  /** Ein neuer Name ist in jeder Welt ein neues Level und damit noch nicht geschafft. */
+  setName(name: string, nameLevelIds: readonly string[]): void {
     if (name === this.saved.name) return;
-    this.write({ name, done: this.saved.done.filter((id) => id !== nameLevelId) });
+    this.write({ name, done: this.saved.done.filter((id) => !nameLevelIds.includes(id)) });
   }
 
   get unlockAll(): boolean {

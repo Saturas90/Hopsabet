@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { perfectBot } from '../../src/core/bots';
-import { buildNameLevel } from '../../src/core/catalog';
+import { buildNameLevel, WORLD_IDS } from '../../src/core/catalog';
 import { isLetter, MAX_WORD_LENGTH, normalizeWord } from '../../src/core/letters';
 import { parseLevel } from '../../src/core/level';
 import { checkLevel } from '../../src/core/solver';
@@ -15,14 +15,21 @@ describe('Namen', () => {
     for (const char of 'ÄÖÜß') expect(words.some((w) => w.includes(char))).toBe(true);
   });
 
-  test.each(NAMES)('%s ergibt ein Level, das der perfekte Bot schafft', (name) => {
+  test.each(NAMES)('%s ergibt in jeder Welt ein Level, das der perfekte Bot schafft', (name) => {
     const word = normalizeWord(name);
     expect(word.length).toBeGreaterThan(0);
-    const level = buildNameLevel(word);
-    checkLevel(parseLevel(JSON.parse(JSON.stringify(level))));
-    const { run, events } = play(level, perfectBot(), 100_000);
-    expect(run.phase).toBe('done');
-    expect(events.filter((e) => e.type === 'collect').map((e) => e.letter).join('')).toBe(word);
+    for (const world of WORLD_IDS) {
+      const level = buildNameLevel(world, word);
+      checkLevel(parseLevel(JSON.parse(JSON.stringify(level))));
+      const { run, events } = play(level, perfectBot(), 100_000);
+      expect(run.phase).toBe('done');
+      expect(events.filter((e) => e.type === 'collect').map((e) => e.letter).join('')).toBe(word);
+    }
+  });
+
+  test('derselbe Name ergibt in jeder Welt ein anderes Level', () => {
+    const [first, second] = WORLD_IDS.map((world) => buildNameLevel(world, 'MUSTERKIND').segments);
+    expect(first).not.toEqual(second);
   });
 
   test.each([
@@ -47,6 +54,6 @@ describe('Namen', () => {
     const word = normalizeWord('Wolfeschlegelsteinhausenbergerdorff');
     expect(word).toHaveLength(MAX_WORD_LENGTH);
     expect([...word].every(isLetter)).toBe(true);
-    checkLevel(buildNameLevel(word));
+    for (const world of WORLD_IDS) checkLevel(buildNameLevel(world, word));
   });
 });

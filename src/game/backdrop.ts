@@ -1,13 +1,14 @@
 import type Phaser from 'phaser';
 import type { Theme } from '../theme/types';
+import { textureKey } from './textures';
 
-/** Himmel, Sterne, Planeten und Hügel hinter der Spielwelt. Zieht langsamer vorbei als der Boden. */
+/** Himmel, Sterne oder Wolken, vorbeiziehende Dinge und Hügel hinter der Spielwelt. Zieht langsamer vorbei als der Boden. */
 export class Backdrop {
   private readonly sky: Phaser.GameObjects.Image;
   private readonly far: Phaser.GameObjects.TileSprite;
   private readonly near: Phaser.GameObjects.TileSprite;
   private readonly hills: Phaser.GameObjects.TileSprite;
-  private readonly planets: readonly Phaser.GameObjects.Image[];
+  private readonly floaters: readonly Phaser.GameObjects.Image[];
   private width = 1;
   private height = 1;
   private unit = 1;
@@ -17,11 +18,16 @@ export class Backdrop {
     theme: Theme,
     private readonly texel: number,
   ) {
-    this.sky = scene.add.image(0, 0, 'sky').setOrigin(0);
-    this.far = scene.add.tileSprite(0, 0, 16, 16, 'starsFar').setOrigin(0);
-    this.near = scene.add.tileSprite(0, 0, 16, 16, 'starsNear').setOrigin(0);
-    this.planets = theme.art.planets.map((_, i) => scene.add.image(0, 0, `planet-${i}`).setAlpha(0.5));
-    this.hills = scene.add.tileSprite(0, 0, 16, 16, 'hills').setOrigin(0, 1);
+    const tiles = (part: string): Phaser.GameObjects.TileSprite => scene.add.tileSprite(0, 0, 16, 16, textureKey(theme, part)).setOrigin(0);
+    this.sky = scene.add.image(0, 0, textureKey(theme, 'sky')).setOrigin(0);
+    this.far = tiles('skyFar');
+    this.near = tiles('skyNear');
+    this.floaters = theme.art.floaters.map((_, i) => scene.add.image(0, 0, textureKey(theme, `floater-${i}`)).setAlpha(theme.floaterAlpha));
+    this.hills = tiles('hills').setOrigin(0, 1);
+  }
+
+  destroy(): void {
+    for (const part of [this.sky, this.far, this.near, ...this.floaters, this.hills]) part.destroy();
   }
 
   /** `unit` = Bildschirmpixel pro Weltpunkt. */
@@ -43,10 +49,10 @@ export class Backdrop {
     shift(this.near, 0.08);
     shift(this.hills, 0.22);
     const span = this.width + 260 * this.unit;
-    this.planets.forEach((planet, i) => {
+    this.floaters.forEach((floater, i) => {
       const raw = this.width * (0.2 + i * 0.37) - cameraX * this.unit * (0.035 + i * 0.014);
-      planet.setPosition((((raw % span) + span) % span) - 130 * this.unit, this.height * (0.3 + ((i * 7) % 3) * 0.075));
-      planet.setScale(this.texel * this.unit * 0.8);
+      floater.setPosition((((raw % span) + span) % span) - 130 * this.unit, this.height * (0.3 + ((i * 7) % 3) * 0.075));
+      floater.setScale(this.texel * this.unit * 0.8);
     });
   }
 }

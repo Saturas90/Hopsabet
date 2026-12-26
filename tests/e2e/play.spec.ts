@@ -114,6 +114,56 @@ test('Fortschritt: der Reihe nach frei, nach drei Leveln Pause, nach dem Neulade
   await expect(page.locator('.planet.current')).toHaveAttribute('data-level', '4');
 });
 
+test('jede Welt hat ihren eigenen Fortschritt, beide überstehen das Neuladen', async ({ page }) => {
+  await seedSave(page, { done: ['mama', 'oma'] });
+  await openGame(page);
+  await autoplay(page, 12);
+  // In der Zug-Welt ist noch alles neu: Nur das erste Level ist offen.
+  await openMap(page, 'zuege');
+  await expect(page.locator('.planet.locked')).toHaveCount(11);
+  await expect(page.locator('.planet.current')).toHaveAttribute('data-level', '1');
+  await page.locator('[data-level="1"]').click();
+  await waitForFinish(page);
+  expect(await state(page)).toMatchObject({ world: 'zuege', level: 'LOK' });
+  await page.getByRole('button', { name: 'Nächstes Level' }).click();
+  await expect.poll(async () => (await state(page)).level).toBe('ZUG');
+
+  await page.reload();
+  await openMap(page, 'zuege');
+  await expect(page.locator('.planet.done')).toHaveCount(1);
+  await expect(page.locator('.planet.current')).toHaveAttribute('data-level', '2');
+  await page.getByRole('button', { name: 'Startseite' }).click();
+  await openMap(page, 'weltraum');
+  await expect(page.locator('.planet.done')).toHaveCount(2);
+  await expect(page.locator('.planet.current')).toHaveAttribute('data-level', '3');
+});
+
+test('schneller Wechsel zwischen den Welten zeigt immer die zuletzt gewählte', async ({ page }) => {
+  const seen = watch(page);
+  await openGame(page);
+  await autoplay(page, 12);
+  // Ohne Warten, während die Zeichnungen der Zug-Welt noch laden.
+  await page.evaluate(() => {
+    const press = (selector: string): void => document.querySelector<HTMLElement>(selector)?.click();
+    press('[data-world="zuege"]');
+    press('[data-level="1"]');
+    press('.hud-pause');
+    press('.overlay:not([hidden]) [aria-label="Level wählen"]');
+    press('.map [aria-label="Startseite"]');
+    press('[data-world="weltraum"]');
+    press('[data-level="1"]');
+  });
+  await waitForFinish(page);
+  expect(await state(page)).toMatchObject({ world: 'weltraum', level: 'MAMA', collected: 4 });
+  await page.locator('.finish').getByRole('button', { name: 'Level wählen' }).click();
+  await page.getByRole('button', { name: 'Startseite' }).click();
+  await openMap(page, 'zuege');
+  await page.locator('[data-level="1"]').click();
+  await waitForFinish(page);
+  expect(await state(page)).toMatchObject({ world: 'zuege', level: 'LOK', collected: 3 });
+  expect(seen).toEqual({ errors: [], foreign: [] });
+});
+
 test('jedes Anlautwort kommt einmal vor dem Buchstaben, beim Einsammeln nur der Erfolgston', async ({ page }) => {
   await openGame(page);
   await autoplay(page, 12);

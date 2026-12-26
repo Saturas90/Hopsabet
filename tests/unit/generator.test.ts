@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { levelId, WORDS } from '../../src/core/catalog';
+import { levelId, WORDS, WORLD_IDS } from '../../src/core/catalog';
 import { buildLevel } from '../../src/core/generator';
 import { looksSimilar } from '../../src/core/letters';
 import { parseLevel } from '../../src/core/level';
@@ -7,13 +7,19 @@ import { checkLevel } from '../../src/core/solver';
 import { LEVELS } from '../../src/levels';
 
 describe('mitgelieferte Level', () => {
-  test('sind genau die elf Wörter in der richtigen Reihenfolge', () => {
-    expect(LEVELS.map((l) => l.word)).toEqual([...WORDS]);
-    expect(LEVELS.map((l) => l.id)).toEqual(WORDS.map(levelId));
+  test.each(WORLD_IDS)('%s: genau die elf Wörter in der richtigen Reihenfolge', (world) => {
+    expect(WORDS[world]).toHaveLength(11);
+    expect(LEVELS[world].map((l) => l.word)).toEqual([...WORDS[world]]);
+    expect(LEVELS[world].map((l) => l.id)).toEqual(WORDS[world].map(levelId));
   });
 
-  test('Level 1 bis 3 haben keine falschen Buchstaben, ab Level 4 hat jedes Segment welche auf anderer Höhe', () => {
-    LEVELS.forEach((level, i) => {
+  test('die Kennungen kommen ohne Umlaute aus', () => {
+    expect(levelId('GÜTERZUG')).toBe('gueterzug');
+    expect(levelId('STRAßE')).toBe('strasse');
+  });
+
+  test.each(WORLD_IDS)('%s: Level 1 bis 3 haben keine falschen Buchstaben, ab Level 4 hat jedes Segment welche auf anderer Höhe', (world) => {
+    LEVELS[world].forEach((level, i) => {
       for (const { normal, letter } of level.segments) {
         if (i < 3) {
           expect(normal.decoys).toEqual([]);
@@ -29,7 +35,7 @@ describe('mitgelieferte Level', () => {
   });
 
   test('die leichte Fassung hat keine Hindernisse und zeigt den Tipp-Hinweis', () => {
-    for (const { easy } of LEVELS.flatMap((l) => l.segments)) {
+    for (const { easy } of WORLD_IDS.flatMap((world) => LEVELS[world]).flatMap((l) => l.segments)) {
       expect(easy.hint).toBe(true);
       expect([...easy.gaps, ...easy.stones, ...easy.platforms, ...easy.decoys]).toEqual([]);
     }

@@ -1,0 +1,106 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "kran",
+  "word": "KRAN",
+  "segments": [
+    {
+      "letter": "K",
+      "normal": {
+        "length": 1036,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 404
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 706,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "O",
+            "x": 706,
+            "y": 137
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "R",
+      "normal": {
+        "length": 1140,
+        "gaps": [
+          {
+            "x": 395,
+            "w": 103
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 809,
+          "y": 132
+        },
+        "decoys": [
+          {
+            "letter": "N",
+            "x": 809,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 1152,
+        "gaps": [
+          {
+            "x": 406,
+            "w": 91
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 823,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "E",
+            "x": 823,
+            "y": 144
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "N",
+      "normal": {
+        "length": 852,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 524,
+          "y": 131
+        },
+        "decoys": [
+          {
+            "letter": "T",
+            "x": 524,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

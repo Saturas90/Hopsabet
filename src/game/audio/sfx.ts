@@ -73,6 +73,16 @@ export class Sfx {
     this.play({ from: 240, length: 0.1, volume: 0.12 }, { at: 0.13, from: 200, length: 0.14, volume: 0.12 });
   }
 
+  /** Dampfpfeife: einmal kurz, einmal lang. */
+  whistle(): void {
+    for (const { at, length } of [
+      { at: 0, length: 0.22 },
+      { at: 0.32, length: 0.75 },
+    ]) {
+      for (const from of [587, 740, 880]) this.play({ at, from: from * 0.97, to: from, length, type: 'triangle', volume: 0.09 });
+    }
+  }
+
   fanfare(): void {
     [523, 659, 784, 1047, 784, 1047].forEach((from, i) => {
       this.play({ at: i * 0.13, from, length: i === 5 ? 0.6 : 0.2, type: 'triangle', volume: 0.18 });

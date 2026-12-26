@@ -5,7 +5,8 @@ test('lädt ohne Fehler, ohne fremde Server und ohne Test-Zugang', async ({ page
   const seen = watch(page);
   await openGame(page, '');
   await expect(page).toHaveTitle('Hopsabet');
-  await expect(page.getByRole('button', { name: 'Spielen', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Spielen: Weltraum' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Spielen: Züge' })).toBeVisible();
   await expect(page.locator('#game canvas')).toHaveCount(1);
   await openMap(page);
   expect(await page.evaluate(() => window.hopsabetTest)).toBeUndefined();

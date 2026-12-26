@@ -182,45 +182,99 @@ svg {
   filter: drop-shadow(0 5px 0 rgb(0 0 0 / 30%));
 }
 
-.start-hero {
-  height: 100%;
-  min-height: 0;
-  width: 100%;
+/* Eine Bildkarte pro Welt: antippen und los. */
+.worlds {
+  /* Kartenhöhe: zwei Karten samt Startzeichen passen neben- oder untereinander. */
+  --card: min(
+    380px,
+    calc((100vw - var(--safe-l) - var(--safe-r) - 2 * var(--pad) - 60px) / 2.5),
+    calc(100vh - var(--safe-t) - var(--safe-b) - 2 * var(--pad) - min(24vh, 18vw) - 70px)
+  );
+  --play: calc(var(--card) * 0.36);
   display: grid;
-  place-items: center;
+  grid-auto-flow: column;
+  gap: min(5vw, 48px);
+  padding-bottom: calc(var(--play) * 0.3);
 }
 
-.start-hero svg {
-  height: 100%;
-  max-height: 340px;
-  max-width: 70vw;
+.world {
+  position: relative;
+  width: calc(var(--card) * 1.25);
+  height: var(--card);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.world:active {
+  transform: scale(0.97);
+}
+
+.world:focus {
+  outline: none;
+}
+
+.world-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: calc(var(--card) * 0.028) solid #fff;
+  border-radius: calc(var(--card) * 0.16);
+  box-shadow: 0 7px 0 rgb(0 0 0 / 30%);
+}
+
+.world:focus-visible .world-scene {
+  outline: 4px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.world-scene svg {
+  /* Durch den Rand ist der Kasten etwas breiter als das Bild: lieber unten abschneiden als seitlich Lücken. */
+  width: 100%;
+  height: auto;
+}
+
+.world-hero {
+  position: absolute;
+  left: 12%;
+  bottom: 14%;
+}
+
+.world-hero svg {
+  height: calc(var(--card) * 0.62);
   animation: hop 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-.start-play {
-  margin-bottom: 12px;
+.world:nth-child(2) .world-hero svg {
+  animation-delay: -0.8s;
+}
+
+.world-play {
+  position: absolute;
+  right: calc(var(--play) * -0.12);
+  bottom: calc(var(--play) * -0.22);
+  display: grid;
+  place-items: center;
+  width: var(--play);
+  height: var(--play);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--button-ink);
+  box-shadow: 0 6px 0 var(--accent-shade);
   animation: pulse 1.6s ease-in-out infinite;
 }
 
-@media (orientation: landscape) and (max-height: 560px) {
-  .start {
-    grid-template: auto 1fr / 1fr 1fr;
-  }
+.world-play svg {
+  width: 56%;
+  height: 56%;
+}
 
+@media (orientation: landscape) and (max-height: 560px) {
   .logo {
-    grid-column: 1 / -1;
     /* Der Schriftzug passt zwischen die beiden Eckknöpfe. */
     width: min(76vw, 760px, calc(100vw - var(--safe-l) - var(--safe-r) - 2 * var(--pad) - 176px));
-  }
-
-  .start-hero {
-    justify-items: end;
-    padding-right: 6vw;
-  }
-
-  .start-play {
-    justify-self: start;
-    margin-left: 4vw;
   }
 }
 
@@ -229,6 +283,16 @@ svg {
   .logo {
     width: min(90vw, 700px);
     padding-top: 92px;
+  }
+
+  .worlds {
+    --card: min(
+      340px,
+      calc((100vw - 2 * var(--pad) - 24px) / 1.25),
+      calc((100vh - var(--safe-t) - var(--safe-b) - 2 * var(--pad) - 92px - 20vw - 70px) / 2)
+    );
+    grid-auto-flow: row;
+    gap: calc(var(--play) * 0.4 + 6px);
   }
 }
 
@@ -351,7 +415,7 @@ svg {
   padding: 0;
   border: 0;
   background: none;
-  color: #fff;
+  color: var(--text);
   cursor: pointer;
   touch-action: none;
 }
@@ -518,7 +582,7 @@ svg {
   padding: 0 8px;
   border-radius: 24px;
   /* Dicht genug, dass keine Sterne zwischen den Buchstaben stehen. */
-  background: rgb(20 15 61 / 88%);
+  background: rgb(var(--shade) / 88%);
 }
 
 .tile {
@@ -587,7 +651,7 @@ svg {
 .overlay {
   display: grid;
   place-items: center;
-  background: rgb(20 15 61 / 55%);
+  background: rgb(var(--shade) / 55%);
 }
 
 .panel {
@@ -691,10 +755,6 @@ svg {
 
   .btn.mid {
     --size: 76px;
-  }
-
-  .start-play.btn.big {
-    --size: 124px;
   }
 }
 
@@ -955,8 +1015,8 @@ svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .start-hero svg,
-  .start-play,
+  .world-hero svg,
+  .world-play,
   .panel-hero svg,
   .sleep-hero svg,
   .planet.current .ball,

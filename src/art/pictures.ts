@@ -1,4 +1,5 @@
 import type { Art } from './svg';
+import { TRAIN_WORD_PICTURES } from './train-pictures';
 
 /**
  * Anlautbilder: Das Wort beginnt mit genau dem Laut des Buchstabens.
@@ -276,4 +277,5 @@ export const WORD_PICTURES: Readonly<Partial<Record<string, Art>>> = {
   tomate,
   nase,
   rose,
+  ...TRAIN_WORD_PICTURES,
 };

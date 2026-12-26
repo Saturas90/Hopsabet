@@ -1,0 +1,102 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "hupe",
+  "word": "HUPE",
+  "segments": [
+    {
+      "letter": "H",
+      "normal": {
+        "length": 1104,
+        "gaps": [
+          {
+            "x": 390,
+            "w": 86
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 776,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "P",
+            "x": 776,
+            "y": 141
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "U",
+      "normal": {
+        "length": 884,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 556,
+          "y": 145
+        },
+        "decoys": [
+          {
+            "letter": "P",
+            "x": 556,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "P",
+      "normal": {
+        "length": 880,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 551,
+          "y": 144
+        },
+        "decoys": [
+          {
+            "letter": "M",
+            "x": 551,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1140,
+        "gaps": [
+          {
+            "x": 402,
+            "w": 99
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 812,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "P",
+            "x": 812,
+            "y": 137
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

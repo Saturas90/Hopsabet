@@ -6,6 +6,8 @@ import { checkLevel, checkVariant, solve, solvesItself } from '../../src/core/so
 import { LEVELS } from '../../src/levels';
 import { variant } from './helpers';
 
+const ALL = Object.values(LEVELS).flat();
+
 /** Spielt eine Fassung mit Tipps an genau diesen Stellen, unabhängig vom Solver. */
 function replay(v: Variant, taps: readonly number[]): { outcome: Outcome; collected: boolean; grounded: boolean } {
   const body = startBody();
@@ -17,7 +19,7 @@ function replay(v: Variant, taps: readonly number[]): { outcome: Outcome; collec
 const WON = { outcome: 'end', collected: true, grounded: true };
 
 describe('mitgelieferte Level', () => {
-  test.each(LEVELS.map((level) => [level.word, level] as const))('%s ist aus jedem Anfangszustand sicher lösbar', (_, level) => {
+  test.each(ALL.map((level) => [level.word, level] as const))('%s ist aus jedem Anfangszustand sicher lösbar', (_, level) => {
     checkLevel(level);
     for (const segment of level.segments) {
       for (const v of [segment.normal, segment.easy]) {
@@ -35,7 +37,7 @@ describe('mitgelieferte Level', () => {
 
   test('jeder einzelne Tick eines gemeldeten Fensters gewinnt wirklich (Nachspielen ohne Solver)', () => {
     let checked = 0;
-    for (const level of LEVELS) {
+    for (const level of ALL) {
       for (const { normal } of level.segments) {
         const jumps = solve(normal)?.jumps ?? [];
         const last = jumps.at(-1);
@@ -104,7 +106,7 @@ describe('Gegenprobe: Unlösbares wird abgelehnt', () => {
   });
 
   test('ein Level mit einem unlösbaren Segment fällt als Ganzes durch', () => {
-    const level = LEVELS[0];
+    const level = ALL[0];
     if (!level) throw new Error('keine Level');
     const [first, ...rest] = level.segments;
     if (!first) throw new Error('keine Segmente');
