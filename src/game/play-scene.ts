@@ -31,6 +31,8 @@ export class PlayScene extends Phaser.Scene {
   tickHook: TickHook | null = null;
   /** Zeitraffer für automatische Tests, sonst immer 1. */
   speed = 1;
+  /** Angehalten wird nur noch gezeichnet, die Zeit steht. */
+  halted = false;
 
   private readonly pixelRatio: number;
   private readonly texel: number;
@@ -145,6 +147,10 @@ export class PlayScene extends Phaser.Scene {
   override update(time: number, delta: number): void {
     const run = this.run;
     if (!run) return;
+    if (this.halted) {
+      this.render(run, 0, time, 0);
+      return;
+    }
     this.accumulator = Math.min(this.accumulator + delta * this.speed, MAX_TICKS_PER_FRAME * this.speed * TICK_MS);
     while (this.accumulator >= TICK_MS) {
       this.accumulator -= TICK_MS;

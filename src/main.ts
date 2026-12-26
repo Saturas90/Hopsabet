@@ -29,4 +29,13 @@ async function main(): Promise<void> {
   }
 }
 
+/** Legt das ganze Spiel auf dem Gerät ab, danach startet es ohne Netz. */
+function enableOffline(): void {
+  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('./sw.js').catch(() => {
+    // Ohne Service Worker läuft das Spiel weiter, nur eben nicht offline.
+  });
+}
+
+enableOffline();
 void main();

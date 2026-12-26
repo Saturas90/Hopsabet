@@ -99,10 +99,17 @@ export class GameHost {
     this.setPaused(true);
   }
 
+  /** Angehalten steht auch die Zeichenschleife, das spart Strom. */
   setPaused(paused: boolean): void {
-    if (paused) this.game.pause();
-    else this.game.resume();
+    this.scene.halted = paused;
+    this.game.events.off(Phaser.Core.Events.POST_RENDER, this.sleep);
+    this.game.resume();
+    if (paused) this.game.events.once(Phaser.Core.Events.POST_RENDER, this.sleep);
   }
+
+  private readonly sleep = (): void => {
+    this.game.pause();
+  };
 
   relayout(): void {
     this.scene.layout();
@@ -114,5 +121,7 @@ export class GameHost {
     if (width < 1 || height < 1) return;
     if (width === this.game.scale.width && height === this.game.scale.height) return;
     this.game.scale.resize(width, height);
+    // Wird das Gerät in der Pause gedreht, muss das Bild trotzdem einmal neu entstehen.
+    if (this.scene.halted) this.setPaused(true);
   }
 }

@@ -94,3 +94,8 @@ export function openStore(): Store {
     return new Store(null);
   }
 }
+
+/** Bittet den Browser, Spielstand und Aufnahmen nicht von selbst zu löschen. */
+export function keepStorage(): void {
+  if ('storage' in navigator && 'persist' in navigator.storage) void navigator.storage.persist().catch(() => false);
+}

@@ -1,0 +1,143 @@
+import { expect, type Page, test } from '@playwright/test';
+import { autoplay, openGame, openMap, seedSave, state, waitForFinish, watch } from './helpers';
+
+async function startLevel(page: Page, number: number): Promise<void> {
+  await openMap(page);
+  await page.locator(`[data-level="${number}"]`).click();
+  await page.waitForFunction(() => (window.hopsabetTest?.state().ticks ?? 0) > 0);
+}
+
+/** Wartet, bis die Figur mitten im Zeitfenster des nächsten Sprungs läuft (mit gut 0,5 s Rest für die Eingabe). */
+async function untilJumpWindow(page: Page, letterIndex: number): Promise<void> {
+  await page.waitForFunction((index) => {
+    const s = window.hopsabetTest?.state();
+    if (!s?.window || s.letterIndex !== index) return false;
+    // Das Fenster gilt ab jetzt: Beginnt es genau hier, würde ein Tipp sofort zählen.
+    return s.window.from === s.x && s.window.to - s.x <= 200;
+  }, letterIndex);
+}
+
+test('echter Fingertipp und echte Leertaste sammeln Buchstaben', async ({ page }) => {
+  await openGame(page);
+  await startLevel(page, 1);
+  await untilJumpWindow(page, 0);
+  await page.touchscreen.tap(400, 250);
+  await expect.poll(async () => (await state(page)).collected).toBe(1);
+  await untilJumpWindow(page, 1);
+  await page.keyboard.press('Space');
+  await expect.poll(async () => (await state(page)).collected).toBe(2);
+  await expect(page.locator('.tile.got')).toHaveCount(2);
+  await expect(page.locator('.tile.next')).toHaveCount(1);
+});
+
+test('ohne Tippen: nach zwei Fehlversuchen leichter und mit Hand, nie zu Ende', async ({ page }) => {
+  await seedSave(page, { unlockAll: true });
+  await openGame(page);
+  // Level 2 enthält ein Loch, der Sturz gehört also dazu.
+  await page.evaluate(() => window.hopsabetTest?.setSpeed(4));
+  await startLevel(page, 2);
+  await expect.poll(async () => (await state(page)).fails, { timeout: 60_000 }).toBeGreaterThanOrEqual(3);
+  const s = await state(page);
+  expect(s).toMatchObject({ screen: 'play', easy: true, collected: 0, letterIndex: 0 });
+  // Und von hier aus geht es immer noch weiter.
+  await autoplay(page, 4);
+  await waitForFinish(page);
+});
+
+test('Pause: Knopf, Escape und App-Wechsel halten das Spiel an', async ({ page }) => {
+  await openGame(page);
+  await startLevel(page, 1);
+
+  const frozen = async (): Promise<void> => {
+    await expect(page.getByRole('region', { name: 'Pause', exact: true })).toBeVisible();
+    const before = (await state(page)).ticks;
+    await page.waitForTimeout(400);
+    expect((await state(page)).ticks).toBe(before);
+  };
+  const resume = async (): Promise<void> => {
+    const before = (await state(page)).ticks;
+    await page.getByRole('button', { name: 'Weiterspielen' }).click();
+    await expect.poll(async () => (await state(page)).ticks).toBeGreaterThan(before);
+  };
+
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await frozen();
+  await resume();
+
+  // Die Leertaste springt danach wieder und löst nicht den zuletzt gedrückten Knopf aus.
+  await page.keyboard.press('Space');
+  expect((await state(page)).screen).toBe('play');
+
+  await page.keyboard.press('Escape');
+  await frozen();
+  await resume();
+
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await frozen();
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await frozen();
+  await resume();
+});
+
+test('Fortschritt: der Reihe nach frei, nach drei Leveln Pause, nach dem Neuladen noch da', async ({ page }) => {
+  await openGame(page);
+  await openMap(page);
+  await expect(page.locator('.planet.locked')).toHaveCount(11);
+
+  // Ein gesperrtes Level startet nicht.
+  await page.locator('[data-level="5"]').click();
+  expect((await state(page)).screen).toBe('map');
+
+  await autoplay(page, 6);
+  await page.locator('[data-level="1"]').click();
+  for (let level = 1; level <= 3; level++) {
+    await expect.poll(async () => (await state(page)).screen, { timeout: 60_000 }).toBe('finish');
+    await page.getByRole('button', { name: 'Nächstes Level' }).click();
+    if (level < 3) await expect.poll(async () => (await state(page)).screen).toBe('play');
+  }
+  await expect(page.getByRole('region', { name: 'Pause machen?' })).toBeVisible();
+  await page.getByRole('button', { name: 'Pause machen' }).click();
+  await expect(page.locator('.sleep')).toBeVisible();
+  await page.locator('.sleep').getByRole('button', { name: 'Weiterspielen' }).click();
+  await expect.poll(async () => (await state(page)).level).toBe('LILA');
+
+  await page.reload();
+  await openMap(page);
+  await expect(page.locator('.planet.done')).toHaveCount(3);
+  await expect(page.locator('.planet.locked')).toHaveCount(8);
+  await expect(page.locator('.planet.current')).toHaveAttribute('data-level', '4');
+});
+
+test('gesprochen wird das Anlautwort, nie der Buchstabenname', async ({ page }) => {
+  await openGame(page);
+  await autoplay(page, 6);
+  await startLevel(page, 1);
+  await waitForFinish(page);
+  const { spoken } = await state(page);
+  expect(new Set(spoken.map((s) => s.text))).toEqual(new Set(['Maus', 'Affe', 'Mama']));
+});
+
+test('spielbar ohne Ton, ohne Stimme und ohne Speicher', async ({ page }) => {
+  await page.addInitScript(() => {
+    for (const name of ['AudioContext', 'webkitAudioContext', 'speechSynthesis', 'SpeechSynthesisUtterance', 'indexedDB', 'MediaRecorder']) {
+      Object.defineProperty(window, name, { configurable: true, get: () => undefined });
+    }
+    Object.defineProperty(window, 'localStorage', {
+      get: () => {
+        throw new DOMException('gesperrt', 'SecurityError');
+      },
+    });
+  });
+  const seen = watch(page);
+  await openGame(page);
+  await autoplay(page, 6);
+  await startLevel(page, 1);
+  await waitForFinish(page);
+  expect(seen.errors).toEqual([]);
+});

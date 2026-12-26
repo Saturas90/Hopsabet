@@ -1,8 +1,10 @@
 import { defineConfig } from 'vitest/config';
+import { offlinePlugin } from './scripts/pwa-plugin';
 
 export default defineConfig({
   // Relative Pfade: der Build läuft unter jeder Adresse, auch unter /Hopsabet/ auf GitHub Pages.
   base: './',
+  plugins: [offlinePlugin()],
   build: {
     target: ['es2022', 'safari16', 'chrome108'],
     assetsInlineLimit: 0,

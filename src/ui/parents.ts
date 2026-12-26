@@ -4,7 +4,7 @@ import { svgInline } from '../art/svg';
 import { LETTERS, MAX_WORD_LENGTH, normalizeWord } from '../core/letters';
 import { type ActiveRecording, recordingFormat, startRecording } from '../game/audio/recorder';
 import type { Voice } from '../game/audio/voice';
-import type { Store } from '../store';
+import { keepStorage, type Store } from '../store';
 import { el, iconButton } from './dom';
 
 export interface ParentsOptions {
@@ -171,6 +171,7 @@ export class ParentsScreen {
       this.starting = false;
       const { mimeType, data } = await recording.result;
       await this.options.voice.saveRecording({ letter, mimeType, data });
+      keepStorage();
       this.status.textContent = `Aufnahme für ${letter} gespeichert.`;
       void this.options.voice.sayLetter(letter);
     } catch (error) {

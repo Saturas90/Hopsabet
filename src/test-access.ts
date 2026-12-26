@@ -1,4 +1,4 @@
-import { type Bot, idleBot, perfectBot } from './core/bots';
+import { type Bot, idleBot, nextJump, perfectBot } from './core/bots';
 import type { RunPhase } from './core/run';
 import type { Spoken } from './game/audio/voice';
 import type { GameHost } from './game/host';
@@ -12,6 +12,9 @@ export interface TestState {
   readonly collected: number;
   readonly fails: number;
   readonly easy: boolean;
+  /** Ort der Figur im Segment und das Fenster des nächsten nötigen Sprungs. */
+  readonly x: number;
+  readonly window: { readonly from: number; readonly to: number } | null;
   readonly ticks: number;
   readonly jumps: number;
   readonly spoken: readonly Spoken[];
@@ -43,9 +46,7 @@ export function installTestAccess(app: App, host: GameHost): void {
   scene.tickHook = (run) => {
     if (freeze && run.stage.index === freeze.index && run.body.x >= freeze.x) {
       freeze = null;
-      // Erst nach dem Zeichnen anhalten, damit das Bild zum Zustand passt.
-      window.setTimeout(() => host.setPaused(true));
-      scene.speed = 0;
+      host.setPaused(true);
       return;
     }
     if (!bot.tap(run)) return;
@@ -66,6 +67,8 @@ export function installTestAccess(app: App, host: GameHost): void {
         collected: run?.collectedCount ?? 0,
         fails: run?.fails ?? 0,
         easy: run?.stage.easy ?? false,
+        x: run?.body.x ?? 0,
+        window: run?.phase === 'run' ? nextJump(run) : null,
         ticks: run?.ticks ?? 0,
         jumps: taps,
         spoken: app.voice.log,
@@ -81,7 +84,6 @@ export function installTestAccess(app: App, host: GameHost): void {
       freeze = { index, x };
     },
     release: () => {
-      scene.speed = 1;
       host.setPaused(false);
     },
   };

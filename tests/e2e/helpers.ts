@@ -51,7 +51,7 @@ export function watch(page: Page): { errors: string[]; foreign: string[] } {
 export async function openGame(page: Page, query = '?test=1'): Promise<void> {
   await page.goto(`./${query}`);
   await expect(page.locator('body')).toHaveClass(/ready/);
-  if (query.includes('test=1')) await page.waitForFunction(() => window.hopsabetTest !== undefined);
+  if (query === '?test=1') await page.waitForFunction(() => window.hopsabetTest !== undefined);
 }
 
 export function state(page: Page): Promise<TestState> {

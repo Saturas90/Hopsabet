@@ -33,6 +33,7 @@
     "test:watch": "vitest",
     "e2e": "playwright test --trace off",
     "verify": "npm run typecheck && npm run lint && npm run test && npm run build && npm run e2e",
-    "levels": "tsx scripts/build-levels.ts"
+    "levels": "tsx scripts/build-levels.ts",
+    "icons": "tsx scripts/build-icons.ts"
   }
 }
