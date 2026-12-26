@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { autoplay, openGame, openMap, seedSave, state, waitForFinish, watch } from './helpers';
+import { autoplay, LEVELS, openGame, openMap, seedSave, state, waitForFinish, watch } from './helpers';
 
 async function startLevel(page: Page, number: number): Promise<void> {
   await openMap(page);
@@ -171,6 +171,23 @@ test('jedes Anlautwort kommt einmal vor dem Buchstaben, beim Einsammeln nur der 
   await waitForFinish(page);
   const { spoken } = await state(page);
   expect(spoken.map((s) => s.text)).toEqual(['Maus', 'Affe', 'Maus', 'Affe', 'Mama']);
+});
+
+test('falscher Buchstabe: Signal, und das Spiel geht weiter', async ({ page }) => {
+  await seedSave(page, { unlockAll: true });
+  await openGame(page);
+  await page.evaluate(() => window.hopsabetTest?.setSpeed(6));
+  // Hier hängt der falsche Buchstabe gleich im ersten Segment unten: Wer nicht springt, läuft hinein.
+  const index = LEVELS.filter((l) => l.world === 'weltraum').findIndex(({ level: { segments: [first] } }) => {
+    if (!first) return false;
+    const { gaps, stones, decoys, target } = first.normal;
+    return gaps.length + stones.length === 0 && decoys.some((d) => d.y < 60 && d.x <= target.x);
+  });
+  expect(index).toBeGreaterThan(2);
+  await startLevel(page, index + 1);
+  await expect.poll(async () => (await state(page)).wrong, { timeout: 30_000 }).toBeGreaterThan(0);
+  await autoplay(page, 12);
+  await waitForFinish(page);
 });
 
 test('spielbar ohne Ton, ohne Stimme und ohne Speicher', async ({ page }) => {

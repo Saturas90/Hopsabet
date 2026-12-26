@@ -56,6 +56,31 @@ async function checkInside(page: Page, selector: string): Promise<void> {
   expect(outside).toEqual([]);
 }
 
+/**
+ * Alle Level sind groß genug, ragen seitlich nicht heraus und lassen sich in die
+ * Mitte holen, wo nichts sie verdeckt. Auf sehr kleinen Handys muss man dafür scrollen.
+ */
+async function checkPlanets(page: Page): Promise<void> {
+  const small = Object.entries(SIZES).some(([name, size]) => name.startsWith('klein') && size.height === page.viewportSize()?.height);
+  if (!small) await checkInside(page, '.planet, .planet-word svg');
+  const problems = await page.evaluate(() => {
+    const found = [...document.querySelectorAll<HTMLElement>('.planet')].flatMap((planet) => {
+      planet.scrollIntoView({ block: 'center' });
+      const box = planet.getBoundingClientRect();
+      const name = planet.getAttribute('aria-label') ?? '';
+      const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      const bad: string[] = [];
+      if (box.width < 64 || box.height < 64) bad.push(`${name}: zu klein`);
+      if (box.left < 0 || box.right > window.innerWidth || box.top < 0 || box.bottom > window.innerHeight) bad.push(`${name}: nicht ganz zu sehen`);
+      if (!planet.contains(hit)) bad.push(`${name}: verdeckt`);
+      return bad;
+    });
+    document.querySelector('.map')?.scrollTo(0, 0);
+    return found;
+  });
+  expect(problems).toEqual([]);
+}
+
 async function shots(page: Page, project: string, browserName: string, name: string, check?: () => Promise<void>): Promise<void> {
   for (const size of sizesFor(browserName, name)) {
     await page.setViewportSize(SIZES[size]);
@@ -87,7 +112,7 @@ test('Menüs in allen Größen', async ({ page, browserName }, info) => {
   });
   for (const world of WORLD_IDS) {
     await openMap(page, world);
-    await shots(page, project, browserName, `02-uebersicht-${world}`, () => checkInside(page, '.planet, .planet-word svg'));
+    await shots(page, project, browserName, `02-uebersicht-${world}`, () => checkPlanets(page));
     await page.getByRole('button', { name: 'Startseite' }).click();
   }
   await page.setViewportSize(SIZES['ipad-quer']);
@@ -107,7 +132,7 @@ test('Menüs in allen Größen', async ({ page, browserName }, info) => {
   );
   expect(small).toEqual([]);
   await page.locator('.letters').scrollIntoViewIfNeeded();
-  await page.evaluate(() => document.querySelector('.scroll')?.scrollBy(0, 420));
+  await page.evaluate(() => document.querySelector('.parents .scroll')?.scrollBy(0, 420));
   await shots(page, project, browserName, '31-eltern-laute', async () => {
     // Zu jeder Zeile ist der Buchstabe zu sehen.
     const widths = await page.locator('.letter-row .glyph svg').evaluateAll((all) => all.map((svg) => svg.getBoundingClientRect().width));

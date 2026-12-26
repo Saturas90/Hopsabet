@@ -21,7 +21,8 @@ Kurz notiert: was entschieden wurde und warum.
 - **„Im selben Zustand“ gilt für den Lösungsweg.** Tippt das Kind im letzten Augenblick, fliegt die Figur ohne Ruck ins nächste Segment, statt dass Tipps am Segmentende verpuffen. Der flache Anfang (240 Punkte, ein Sprung ist 220 weit) fängt das auf. Der Solver prüft jedes Segment aus allen fliegenden Anfangszuständen mit.
 - **Stolpern über Steine zählt wie ein Sturz.** So gibt es nur eine Regel: zurück an den Segmentanfang.
 - **Nach einem Sturz ist auch der Buchstabe dieses Segments wieder offen.** Im Generator kommt der Buchstabe immer nach dem letzten Hindernis, der Fall tritt also nur in fremden Leveln auf.
-- **Falsche Buchstaben ändern die Flugbahn nicht.** Sie federn selbst weg. Ein Fehler kostet nichts außer der Gelegenheit.
+- **Falsche Buchstaben ändern die Flugbahn nicht.** Sie federn selbst weg. Ein Fehler kostet nichts außer der Gelegenheit, ist aber deutlich zu merken: zwei tiefe Töne, rotes Kreuz, die Figur schüttelt sich, Android vibriert.
+- **Richtig und falsch hängen so weit auseinander, dass man eines davon wählt.** Der Solver verlangt einen Weg, der keinen falschen Buchstaben berührt, und falsche haben eine kleinere Trefferfläche. Ist der richtige gesammelt, verschwinden die falschen.
 - **Ähnliche Buchstaben (O/Q, M/N, E/F ...) stehen nie als richtig und falsch nebeneinander.**
 - **Die leichte Fassung ist immer gleich:** flacher Boden, ein niedriger Buchstabe, Tipp-Hinweis.
 - **Der allererste Sprung in Level 1 zeigt den Tipp-Hinweis sofort.** Das Kind kann keine Anleitung lesen.
@@ -47,7 +48,8 @@ Kurz notiert: was entschieden wurde und warum.
 - **In der Zug-Welt pfeift am Ende die Lok**, statt der Fanfare und nicht zusätzlich. So klingt nie zweierlei gleichzeitig.
 - **Keine Hintergrundmusik.** Die Laute sollen gut zu hören sein.
 - **Der Buchstabe wird nur am Segmentanfang angesagt („das suchst du“).** Beim Einsammeln kommt allein der Erfolgston. Anfangs wurde das Anlautwort dabei wiederholt, das hat beim Spielen verwirrt.
-- **Nur Stimmen, die auf dem Gerät liegen (`localService`).** Netzstimmen, etwa „Google Deutsch“ in Chrome am PC, schicken den Text an fremde Server. Gibt es keine lokale deutsche Stimme, bleibt es bei Effekten und eigenen Aufnahmen.
+- **Die Ansagen sind mitgelieferte Tondateien, nicht mehr die Sprachausgabe des Geräts.** Auf Apple-Geräten blieb sie stumm, obwohl die Effekte zu hören waren, und eine männliche deutsche Stimme bieten die wenigsten Geräte. Die Dateien klingen überall gleich und laufen über denselben Ausgang wie die Effekte. Stimme: „Thorsten“ (CC0), erzeugt mit `scripts/voice`. Eine Spracherkennung prüft jede Datei auf Verständlichkeit.
+- **Den Namen des Kindes spricht das Gerät,** weil er nie ins Repository darf. Dafür kommen nur Stimmen infrage, die auf dem Gerät liegen, am liebsten männliche. Netzstimmen, etwa „Google Deutsch“ in Chrome am PC, schicken den Text an fremde Server.
 - **Anlautwörter mit kurzem und langem Vokal sind gemischt** (Affe, Ohr, Igel ...), weil ein Bild pro Buchstabe reichen muss. Für O, E, I passt der lange Laut zu OMA, ESEL und LILA.
 - **Hochformat und Querformat funktionieren beide.** Ein Hinweis „bitte drehen“ wäre für das Kind nicht verständlich.
 - **Level werden der Reihe nach frei.** Im Elternbereich lassen sich alle auf einmal freischalten.

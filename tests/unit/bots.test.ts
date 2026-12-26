@@ -15,6 +15,8 @@ describe('perfekter Bot', () => {
     expect(run.phase).toBe('done');
     expect(events.filter((e) => e.type === 'collect').map((e) => e.letter).join('')).toBe(level.word);
     expect(events.filter((e) => e.type === 'miss' || e.type === 'fall' || e.type === 'stumble')).toEqual([]);
+    // Der richtige Buchstabe lässt sich nehmen, ohne einen falschen zu berühren.
+    expect(events.filter((e) => e.type === 'decoy')).toEqual([]);
     expect(events.filter((e) => e.type === 'segment')).toHaveLength(level.segments.length);
   });
 
@@ -94,6 +96,47 @@ describe('wilder Bot', () => {
       const bot = perfectBot();
       for (let i = 0; i < 60_000 && run.phase !== 'done'; i++) run.step(bot.tap(run));
       expect(run.phase).toBe('done');
+    }
+  });
+});
+
+describe('falsche Buchstaben', () => {
+  const withDecoys = ALL.filter((l) => l.segments.some((s) => s.normal.decoys.length > 0));
+
+  test('jeder berührte falsche gibt pro Versuch genau ein Signal', () => {
+    const signals = new Map<string, number>();
+    withDecoys.forEach((level, i) => {
+      for (let seed = 1; seed <= 10; seed++) {
+        const run = new LevelRun(level);
+        const wild = chaosBot(seed);
+        for (let tick = 0; tick < 4000 && run.phase !== 'done'; tick++) {
+          run.step(wild.tap(run));
+          for (const e of run.drainEvents()) {
+            if (e.type !== 'decoy') continue;
+            const key = `${i} ${seed} ${run.stage.id} ${e.decoy}`;
+            signals.set(key, (signals.get(key) ?? 0) + 1);
+          }
+        }
+      }
+    });
+    expect(signals.size).toBeGreaterThan(50);
+    expect(new Set(signals.values())).toEqual(new Set([1]));
+  });
+
+  test('ist der richtige gesammelt, zählt kein falscher mehr', () => {
+    for (const level of withDecoys) {
+      for (let seed = 1; seed <= 30; seed++) {
+        const run = new LevelRun(level);
+        const wild = chaosBot(seed);
+        for (let i = 0; i < 4000 && run.phase !== 'done'; i++) {
+          run.step(wild.tap(run));
+          let collected = false;
+          for (const e of run.drainEvents()) {
+            if (e.type === 'collect') collected = true;
+            if (e.type === 'decoy') expect(collected || run.body.collected).toBe(false);
+          }
+        }
+      }
     }
   });
 });

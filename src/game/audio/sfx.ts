@@ -52,8 +52,17 @@ export class Sfx {
     );
   }
 
+  /**
+   * Falscher Buchstabe: zwei Töne abwärts, „nö-nö“. Deutlich anders als der
+   * Erfolgston, aber nicht streng. Hoch genug für die kleinen Lautsprecher von Handys.
+   */
   decoy(): void {
-    this.play({ from: 300, to: 170, length: 0.16, volume: 0.13 }, { at: 0.12, from: 190, to: 260, length: 0.16, volume: 0.1 });
+    this.play(
+      { from: 440, to: 415, length: 0.2, type: 'square', volume: 0.1 },
+      { from: 440, to: 415, length: 0.2, type: 'triangle', volume: 0.22 },
+      { at: 0.24, from: 311, to: 277, length: 0.36, type: 'square', volume: 0.1 },
+      { at: 0.24, from: 311, to: 277, length: 0.36, type: 'triangle', volume: 0.22 },
+    );
   }
 
   fall(): void {

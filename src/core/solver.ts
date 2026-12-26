@@ -1,6 +1,6 @@
 import { AIR_TICKS, HERO_HEIGHT, MIN_WINDOW_TICKS, RUN_SPEED } from './constants';
 import { type Level, LevelError, type Variant } from './level';
-import { type Body, canJump, type Outcome, startBody, stepBody } from './physics';
+import { type Body, canJump, type Outcome, startBody, stepBody, takesDecoy } from './physics';
 
 /**
  * Zeitfenster eines nötigen Sprungs. Weil die Figur immer gleich schnell läuft,
@@ -36,6 +36,15 @@ interface Node {
   verdict?: Verdict;
 }
 
+/**
+ * Ein Tick wie im Spiel, nur strenger: Wer einen falschen Buchstaben nimmt, ist
+ * vom sicheren Weg abgekommen. Im Spiel selbst darf er danach weiterlaufen.
+ */
+function stepCleanly(variant: Variant, body: Body, tap: boolean): Outcome {
+  const outcome = stepBody(variant, body, tap);
+  return variant.decoys.some((decoy) => takesDecoy(body, decoy)) ? 'stumble' : outcome;
+}
+
 /** Eindeutiger Schlüssel eines Zustands. Alle Teile sind ganz und begrenzt, das Ergebnis bleibt unter 2^53. */
 function keyOf(b: Body): number {
   let key = b.x / RUN_SPEED;
@@ -50,7 +59,8 @@ function keyOf(b: Body): number {
  * Sucht vollständig, ob eine Fassung sicher zu schaffen ist. "Sicher" heißt:
  * Für den nächsten nötigen Sprung gibt es ein zusammenhängendes Fenster von
  * mindestens `minWindow` Ticks, und zwar so, dass nach JEDEM Tipp in diesem
- * Fenster auch der Rest wieder sicher zu schaffen ist. Von allen sicheren
+ * Fenster auch der Rest wieder sicher zu schaffen ist, ohne einen falschen
+ * Buchstaben zu nehmen. Von allen sicheren
  * Wegen zählt der mit den wenigsten Sprüngen, damit nur nötige übrig bleiben.
  */
 export class SegmentSolver {
@@ -79,7 +89,7 @@ export class SegmentSolver {
   private idle(node: Node): Node | null {
     if (node.idle === undefined) {
       const next = { ...node.body };
-      node.outcome = stepBody(this.variant, next, false);
+      node.outcome = stepCleanly(this.variant, next, false);
       node.wins = node.outcome === 'end' && next.collected && next.grounded && next.y === 0;
       node.idle = node.outcome === 'run' ? this.nodeFor(next) : null;
     }
@@ -92,7 +102,7 @@ export class SegmentSolver {
       node.tapCount = Number.POSITIVE_INFINITY;
       if (canJump(node.body)) {
         const next = { ...node.body };
-        if (stepBody(this.variant, next, true) === 'run') node.tapCount = this.judge(this.nodeFor(next)).count;
+        if (stepCleanly(this.variant, next, true) === 'run') node.tapCount = this.judge(this.nodeFor(next)).count;
       }
     }
     return node.tapCount;
@@ -158,7 +168,7 @@ function follow(solver: SegmentSolver): Solution | null {
     // Den Weg wirklich nachlaufen, statt dem Ergebnis nur zu glauben.
     for (;;) {
       const tapped = jump !== null && body.x === jump.tap;
-      const outcome = stepBody(variant, body, tapped);
+      const outcome = stepCleanly(variant, body, tapped);
       if (outcome === 'end') {
         if (!body.collected || !body.grounded || body.y !== 0) return null;
         return { jumps, minTicks: Math.min(...jumps.map((j) => j.ticks), Number.MAX_SAFE_INTEGER) };

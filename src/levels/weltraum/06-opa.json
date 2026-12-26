@@ -45,11 +45,11 @@
         "platforms": [],
         "target": {
           "x": 530,
-          "y": 146
+          "y": 164
         },
         "decoys": [
           {
-            "letter": "E",
+            "letter": "A",
             "x": 530,
             "y": 34
           }
@@ -60,24 +60,24 @@
     {
       "letter": "A",
       "normal": {
-        "length": 1104,
+        "length": 1120,
         "gaps": [],
         "stones": [],
         "platforms": [
           {
-            "x": 527,
-            "w": 277,
+            "x": 529,
+            "w": 290,
             "y": 92
           }
         ],
         "target": {
-          "x": 665,
+          "x": 674,
           "y": 126
         },
         "decoys": [
           {
-            "letter": "I",
-            "x": 665,
+            "letter": "P",
+            "x": 674,
             "y": 34
           }
         ],

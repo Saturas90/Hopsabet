@@ -19,6 +19,8 @@ export interface TestState {
   readonly window: { readonly from: number; readonly to: number } | null;
   readonly ticks: number;
   readonly jumps: number;
+  /** So viele falsche Buchstaben wurden im laufenden Spiel berührt. */
+  readonly wrong: number;
   readonly spoken: readonly Spoken[];
 }
 
@@ -74,6 +76,7 @@ export function installTestAccess(app: App, host: GameHost): void {
         window: run?.phase === 'run' ? nextJump(run) : null,
         ticks: run?.ticks ?? 0,
         jumps: taps,
+        wrong: scene.wrongCount,
         spoken: app.voice.log,
       };
     },

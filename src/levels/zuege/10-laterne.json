@@ -85,7 +85,7 @@
         "platforms": [],
         "target": {
           "x": 1164,
-          "y": 144
+          "y": 160
         },
         "decoys": [
           {
@@ -100,28 +100,28 @@
     {
       "letter": "E",
       "normal": {
-        "length": 1620,
+        "length": 1600,
         "gaps": [
           {
-            "x": 403,
-            "w": 111
+            "x": 392,
+            "w": 102
           },
           {
-            "x": 854,
-            "w": 123
+            "x": 814,
+            "w": 117
           }
         ],
         "stones": [],
         "platforms": [],
         "target": {
-          "x": 1290,
+          "x": 1269,
           "y": 34
         },
         "decoys": [
           {
-            "letter": "N",
-            "x": 1290,
-            "y": 145
+            "letter": "T",
+            "x": 1269,
+            "y": 163
           }
         ],
         "hint": false
@@ -130,30 +130,28 @@
     {
       "letter": "R",
       "normal": {
-        "length": 1644,
+        "length": 1616,
         "gaps": [
           {
-            "x": 399,
-            "w": 115
+            "x": 404,
+            "w": 119
+          },
+          {
+            "x": 862,
+            "w": 121
           }
         ],
         "stones": [],
-        "platforms": [
-          {
-            "x": 843,
-            "w": 499,
-            "y": 56
-          }
-        ],
+        "platforms": [],
         "target": {
-          "x": 1212,
-          "y": 212
+          "x": 1285,
+          "y": 34
         },
         "decoys": [
           {
-            "letter": "U",
-            "x": 1212,
-            "y": 90
+            "letter": "E",
+            "x": 1285,
+            "y": 166
           }
         ],
         "hint": false
@@ -162,28 +160,29 @@
     {
       "letter": "N",
       "normal": {
-        "length": 1568,
-        "gaps": [
+        "length": 1288,
+        "gaps": [],
+        "stones": [
           {
-            "x": 382,
-            "w": 104
-          },
-          {
-            "x": 807,
-            "w": 123
+            "x": 401
           }
         ],
-        "stones": [],
-        "platforms": [],
+        "platforms": [
+          {
+            "x": 720,
+            "w": 265,
+            "y": 92
+          }
+        ],
         "target": {
-          "x": 1240,
-          "y": 34
+          "x": 852,
+          "y": 126
         },
         "decoys": [
           {
-            "letter": "L",
-            "x": 1240,
-            "y": 129
+            "letter": "G",
+            "x": 852,
+            "y": 34
           }
         ],
         "hint": false
@@ -192,28 +191,30 @@
     {
       "letter": "E",
       "normal": {
-        "length": 1484,
+        "length": 1672,
         "gaps": [
           {
-            "x": 721,
-            "w": 101
+            "x": 397,
+            "w": 123
           }
         ],
-        "stones": [
+        "stones": [],
+        "platforms": [
           {
-            "x": 404
+            "x": 860,
+            "w": 509,
+            "y": 56
           }
         ],
-        "platforms": [],
         "target": {
-          "x": 1155,
-          "y": 142
+          "x": 1239,
+          "y": 212
         },
         "decoys": [
           {
             "letter": "A",
-            "x": 1155,
-            "y": 34
+            "x": 1239,
+            "y": 90
           }
         ],
         "hint": false

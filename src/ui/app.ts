@@ -9,7 +9,7 @@ import { AudioEngine } from '../game/audio/engine';
 import { RecordingStore } from '../game/audio/recordings';
 import { Sfx } from '../game/audio/sfx';
 import { Speech } from '../game/audio/speech';
-import { Voice } from '../game/audio/voice';
+import { BREAK_QUESTION, Voice } from '../game/audio/voice';
 import type { GameHost } from '../game/host';
 import type { PlayListener } from '../game/play-scene';
 import type { Store } from '../store';
@@ -136,7 +136,7 @@ export class App implements PlayListener {
   }
 
   private buildMap(): HTMLElement {
-    return el('section', { class: 'screen map', attrs: { 'aria-label': 'Level wählen' } }, [
+    return el('section', { class: 'screen map scroll', attrs: { 'aria-label': 'Level wählen' } }, [
       el('div', { class: 'corner left' }, [
         iconButton('home', 'Startseite', 'round', () => {
           this.sfx.tap();
@@ -207,6 +207,8 @@ export class App implements PlayListener {
     document.body.dataset.screen = name;
     this.hud.root.hidden = !inGame;
     for (const [key, node] of Object.entries(this.screens)) node.hidden = key !== name;
+    // Passt die Übersicht nicht ganz ins Bild, ist wenigstens das nächste Level zu sehen.
+    if (name === 'map') (this.map.querySelector('.current') ?? this.map.lastElementChild)?.scrollIntoView({ block: 'nearest' });
   }
 
   private openParents(): void {
@@ -288,6 +290,7 @@ export class App implements PlayListener {
     this.current = index;
     this.lastSegment = -1;
     this.voice.stop();
+    this.voice.prepare(level.word);
     this.hud.setWord(level.word);
     this.hud.setProgress(0, level.segments[0]?.letter ?? null);
     this.show('play');
@@ -323,7 +326,7 @@ export class App implements PlayListener {
     if (this.levelsSinceBreak >= LEVELS_UNTIL_BREAK) {
       this.levelsSinceBreak = 0;
       this.show('break');
-      this.voice.sayText('Puh! Wollen wir eine kleine Pause machen?');
+      void this.voice.sayText(BREAK_QUESTION);
       return;
     }
     this.goOn();
@@ -367,6 +370,8 @@ export class App implements PlayListener {
         break;
       case 'decoy':
         this.sfx.decoy();
+        // Spürbar, wo es das Gerät kann (Android). Safari kennt vibrate() nicht.
+        if ('vibrate' in navigator && !this.store.muted) navigator.vibrate([60, 50, 60]);
         break;
       case 'fall':
         this.sfx.fall();
@@ -391,8 +396,7 @@ export class App implements PlayListener {
     this.finishWord.setAttribute('aria-label', word);
     this.host.setPaused(true);
     this.show('finish');
-    // "Mama" statt "MAMA", sonst buchstabieren manche Stimmen.
-    this.voice.sayText(word.charAt(0) + word.slice(1).toLowerCase());
+    void this.voice.sayWord(word);
   }
 
   letterSlot(index: number): { x: number; y: number } | null {
@@ -425,7 +429,8 @@ export class App implements PlayListener {
       this.engine.unlock();
       this.speech.unlock();
     };
-    for (const type of ['pointerdown', 'pointerup', 'touchend', 'keydown'] as const) {
+    // pointerdown fehlt mit Absicht: Safari zählt erst das Ende der Berührung als Bedienung.
+    for (const type of ['pointerup', 'touchend', 'click', 'keydown'] as const) {
       window.addEventListener(type, unlock, { capture: true, passive: true });
     }
 
