@@ -323,7 +323,8 @@ export class App implements PlayListener {
       case 'collect':
         this.sfx.collect(event.index);
         this.hud.setProgress(run.collectedCount, run.level.segments[event.index + 1]?.letter ?? null);
-        void this.voice.sayLetter(event.letter);
+        // Nur der Erfolgston: Das Anlautwort noch einmal zu hören, verwirrt.
+        this.voice.stop();
         break;
       case 'decoy':
         this.sfx.decoy();

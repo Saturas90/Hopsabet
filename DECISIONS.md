@@ -35,7 +35,7 @@ Kurz notiert: was entschieden wurde und warum.
 - **Richtige und falsche Buchstaben sehen gleich aus.** Nur die Form des Buchstabens entscheidet.
 - **Sternenstaub zeigt die Flugbahn nur, wo es keine falschen Buchstaben gibt.** Sonst würde er die Lösung verraten.
 - **Keine Hintergrundmusik.** Die Laute sollen gut zu hören sein.
-- **Der Buchstabe wird zweimal angesagt:** am Segmentanfang („das suchst du“) und beim Einsammeln.
+- **Der Buchstabe wird nur am Segmentanfang angesagt („das suchst du“).** Beim Einsammeln kommt allein der Erfolgston. Anfangs wurde das Anlautwort dabei wiederholt, das hat beim Spielen verwirrt.
 - **Nur Stimmen, die auf dem Gerät liegen (`localService`).** Netzstimmen, etwa „Google Deutsch“ in Chrome am PC, schicken den Text an fremde Server. Gibt es keine lokale deutsche Stimme, bleibt es bei Effekten und eigenen Aufnahmen.
 - **Anlautwörter mit kurzem und langem Vokal sind gemischt** (Affe, Ohr, Igel ...), weil ein Bild pro Buchstabe reichen muss. Für O, E, I passt der lange Laut zu OMA, ESEL und LILA.
 - **Hochformat und Querformat funktionieren beide.** Ein Hinweis „bitte drehen“ wäre für das Kind nicht verständlich.

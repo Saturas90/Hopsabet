@@ -114,13 +114,13 @@ test('Fortschritt: der Reihe nach frei, nach drei Leveln Pause, nach dem Neulade
   await expect(page.locator('.planet.current')).toHaveAttribute('data-level', '4');
 });
 
-test('gesprochen wird das Anlautwort, nie der Buchstabenname', async ({ page }) => {
+test('jedes Anlautwort kommt einmal vor dem Buchstaben, beim Einsammeln nur der Erfolgston', async ({ page }) => {
   await openGame(page);
   await autoplay(page, 12);
   await startLevel(page, 1);
   await waitForFinish(page);
   const { spoken } = await state(page);
-  expect(new Set(spoken.map((s) => s.text))).toEqual(new Set(['Maus', 'Affe', 'Mama']));
+  expect(spoken.map((s) => s.text)).toEqual(['Maus', 'Affe', 'Maus', 'Affe', 'Mama']);
 });
 
 test('spielbar ohne Ton, ohne Stimme und ohne Speicher', async ({ page }) => {
