@@ -46,13 +46,15 @@ test('Name eingeben schaltet in jeder Welt Level 12 frei, bleibt lokal und läss
 
   await page.reload();
   await autoplay(page, 12);
-  for (const world of WORLD_IDS) {
+  for (const [i, world] of WORLD_IDS.entries()) {
     await openMap(page, world);
     await expect(page.locator('[data-level="12"]')).not.toHaveClass(/locked/);
     await page.locator('[data-level="12"]').click();
     await waitForFinish(page);
     expect(await state(page)).toMatchObject({ world, level: 'JÖRß' });
     await page.locator('.finish').getByRole('button', { name: 'Level wählen' }).click();
+    // Nach jedem dritten Level schlägt die Figur eine Pause vor.
+    if ((i + 1) % 3 === 0) await page.getByRole('region', { name: 'Pause machen?' }).getByRole('button', { name: 'Weiterspielen' }).click();
     await page.getByRole('button', { name: 'Startseite' }).click();
   }
   expect(await page.evaluate(() => window.localStorage.getItem('hopsabet'))).toContain('JÖRß');
