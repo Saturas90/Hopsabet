@@ -83,6 +83,14 @@ export class Sfx {
     }
   }
 
+  /** Gong wie vor einer Durchsage am Flughafen: drei Töne, die ineinander ausklingen. */
+  gong(): void {
+    [659, 523, 784].forEach((from, i) => {
+      const at = i * 0.3;
+      this.play({ at, from, length: 0.8, volume: 0.2 }, { at, from: from * 2, length: 0.4, volume: 0.05 });
+    });
+  }
+
   fanfare(): void {
     [523, 659, 784, 1047, 784, 1047].forEach((from, i) => {
       this.play({ at: i * 0.13, from, length: i === 5 ? 0.6 : 0.2, type: 'triangle', volume: 0.18 });

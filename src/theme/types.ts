@@ -14,6 +14,16 @@ export type GroundStyle =
       readonly pebbles: readonly [number, number];
       readonly earth: number;
       readonly earthSpot: number;
+    }
+  /** Startbahn mit weißer Mittellinie, darunter Kies und Erde. */
+  | {
+      readonly kind: 'runway';
+      readonly edge: number;
+      readonly asphalt: number;
+      readonly mark: number;
+      readonly gravel: number;
+      readonly earth: number;
+      readonly earthSpot: number;
     };
 
 /** So sieht aus, worauf man springen kann. Gezeichnet in src/game/platforms.ts. */
@@ -28,7 +38,9 @@ export type PlatformStyle =
       readonly frame: number;
       readonly wheel: number;
       readonly hub: number;
-    };
+    }
+  /** Schwebende Wolke mit flacher Oberseite. Der Rand hebt sie von den Wolken am Himmel ab. */
+  | { readonly kind: 'cloud'; readonly top: number; readonly side: number; readonly outline: number };
 
 /**
  * Alles, was eine Spielwelt ausmacht: Farben und Zeichnungen. Regeln,
@@ -63,12 +75,14 @@ export interface Theme {
       readonly shade: string;
     };
   };
-  /** Die Figur läuft auf zwei Stiefeln oder rollt auf zwei Rädern. */
-  readonly gait: 'legs' | 'wheels';
+  /** Die Figur läuft auf zwei Stiefeln, rollt auf zwei Rädern mit Kuppelstange oder auf einem Fahrwerk, das sie im Flug einzieht. */
+  readonly gait: 'legs' | 'wheels' | 'gear';
   /** Hier steigt Rauch auf, gemessen ab der Mitte der Füße. */
   readonly chimney: { readonly x: number; readonly y: number } | null;
+  /** Propeller von der Seite. Seine Mitte wird gemessen wie der Schornstein. */
+  readonly propeller: { readonly art: Art; readonly x: number; readonly y: number } | null;
   /** Klang, wenn das Wort fertig ist. */
-  readonly cheer: 'fanfare' | 'whistle';
+  readonly cheer: 'fanfare' | 'whistle' | 'gong';
   /** Deckkraft der Dinge am Himmel. */
   readonly floaterAlpha: number;
   readonly art: {

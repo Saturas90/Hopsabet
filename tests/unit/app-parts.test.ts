@@ -51,14 +51,14 @@ describe('Welten', () => {
     }
     // Der Spielstand merkt sich nur Kennungen: Zwei Level mit derselben würden zusammen als geschafft gelten.
     const ids = [...WORLDS.flatMap((w) => w.levels.map((l) => l.id)), ...Object.values(NAME_LEVEL_IDS)];
-    expect(ids).toHaveLength(24);
+    expect(ids).toHaveLength(36);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
   test('jedes Thema bringt gültige Zeichnungen mit', () => {
     for (const { theme } of WORLDS) {
       const { levelTile, floaters, ...single } = theme.art;
-      const arts = [...Object.values(single), ...floaters, ...Array.from({ length: 12 }, (_, n) => levelTile(n))];
+      const arts = [...Object.values(single), ...(theme.propeller ? [theme.propeller.art] : []), ...floaters, ...Array.from({ length: 12 }, (_, n) => levelTile(n))];
       expect(floaters).toHaveLength(3);
       for (const { w, h, body } of arts) {
         expect(w).toBeGreaterThan(0);
@@ -149,9 +149,9 @@ describe('Spielstand', () => {
     store.setName('MIA', NAME_IDS);
     for (const id of [...NAME_IDS, 'lok']) store.markDone(id);
     store.setName('MIA', NAME_IDS);
-    expect(NAME_IDS.map((id) => store.isDone(id))).toEqual([true, true]);
+    expect(NAME_IDS.map((id) => store.isDone(id))).toEqual([true, true, true]);
     store.setName('LEO', NAME_IDS);
-    expect(NAME_IDS.map((id) => store.isDone(id))).toEqual([false, false]);
+    expect(NAME_IDS.map((id) => store.isDone(id))).toEqual([false, false, false]);
     expect(store.isDone('lok')).toBe(true);
   });
 

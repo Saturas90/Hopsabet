@@ -122,6 +122,7 @@ export const spaceTheme: Theme = {
   },
   gait: 'legs',
   chimney: null,
+  propeller: null,
   cheer: 'fanfare',
   floaterAlpha: 0.5,
   art: {

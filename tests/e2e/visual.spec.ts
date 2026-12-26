@@ -67,7 +67,7 @@ async function shots(page: Page, project: string, browserName: string, name: str
 }
 
 test('Menüs in allen Größen', async ({ page, browserName }, info) => {
-  await seedSave(page, { done: ['mama', 'oma', 'lama', 'lok'], name: TEST_NAME });
+  await seedSave(page, { done: ['mama', 'oma', 'lama', 'lok', 'bus', 'wind'], name: TEST_NAME });
   await openGame(page);
   const project = info.project.name;
   await shots(page, project, browserName, '01-start', async () => {

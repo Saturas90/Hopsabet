@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { autoplay, LEVELS, openGame, openMap, plannedJumps, seedSave, state, TEST_NAME, waitForFinish, watch } from './helpers';
 
-test.describe('alle Level beider Welten, gespielt mit den Eingaben des Solvers', () => {
+test.describe('alle Level aller Welten, gespielt mit den Eingaben des Solvers', () => {
   LEVELS.forEach(({ world, number, level }) => {
     test(`${world} ${number}: ${level.word}`, async ({ page }) => {
       const seen = watch(page);

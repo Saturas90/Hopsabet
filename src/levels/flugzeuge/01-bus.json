@@ -1,0 +1,53 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "bus",
+  "word": "BUS",
+  "segments": [
+    {
+      "letter": "B",
+      "normal": {
+        "length": 876,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 546,
+          "y": 121
+        },
+        "decoys": [],
+        "hint": true
+      }
+    },
+    {
+      "letter": "U",
+      "normal": {
+        "length": 872,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 544,
+          "y": 135
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "S",
+      "normal": {
+        "length": 856,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 526,
+          "y": 133
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

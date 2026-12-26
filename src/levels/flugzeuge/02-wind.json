@@ -1,0 +1,78 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "wind",
+  "word": "WIND",
+  "segments": [
+    {
+      "letter": "W",
+      "normal": {
+        "length": 1120,
+        "gaps": [
+          {
+            "x": 414,
+            "w": 84
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 456,
+          "y": 134
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "I",
+      "normal": {
+        "length": 852,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 523,
+          "y": 127
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "N",
+      "normal": {
+        "length": 1116,
+        "gaps": [
+          {
+            "x": 396,
+            "w": 87
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 439,
+          "y": 143
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "D",
+      "normal": {
+        "length": 876,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 546,
+          "y": 135
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "moewe",
+  "word": "MÖWE",
+  "segments": [
+    {
+      "letter": "M",
+      "normal": {
+        "length": 1128,
+        "gaps": [
+          {
+            "x": 403,
+            "w": 85
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 800,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "L",
+            "x": 800,
+            "y": 141
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "Ö",
+      "normal": {
+        "length": 888,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 560,
+          "y": 130
+        },
+        "decoys": [
+          {
+            "letter": "W",
+            "x": 560,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "W",
+      "normal": {
+        "length": 876,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 546,
+          "y": 136
+        },
+        "decoys": [
+          {
+            "letter": "Ö",
+            "x": 546,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1172,
+        "gaps": [
+          {
+            "x": 414,
+            "w": 97
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 842,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "W",
+            "x": 842,
+            "y": 146
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

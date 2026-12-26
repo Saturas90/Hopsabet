@@ -30,11 +30,16 @@ Kurz notiert: was entschieden wurde und warum.
 ## Welten
 
 - **„Züge“ ist eine zweite Welt neben dem Weltraum, kein Ersatz.** Die Level und der Spielstand vom Weltraum bleiben, wie sie waren. Jede Welt hat ihren eigenen Fortschritt, ihr erstes Level ist immer offen.
-- **Zwei Bildkarten auf dem Startbild ersetzen den Startknopf.** So wählt das Kind ohne Lesen und ohne zusätzlichen Schritt.
+- **Eine Bildkarte pro Welt auf dem Startbild ersetzt den Startknopf.** So wählt das Kind ohne Lesen und ohne zusätzlichen Schritt.
 - **Elf Zug-Wörter plus Name, also zwölf Level wie im Weltraum.** Die Schwierigkeit steigt genauso, falsche Buchstaben gibt es ab Level 4.
 - **Wortwahl:** nur Wörter, deren Buchstaben alle ein Anlautbild haben, und möglichst so geschrieben, wie man sie spricht. Deshalb LOK statt LOKOMOTIVE (V) und keine BRÜCKE oder SCHIENE (C).
 - **Figur: Pfiff**, eine kleine lila Dampflok. Frei erfunden, und bewusst nicht blau, grün oder rot wie bekannte Lok-Figuren.
 - **Waggons sind Plattformen.** Sie stehen auf dem Nebengleis: Die Lok fährt davor vorbei oder springt aufs Dach. Die Regeln im Kern sind dieselben.
+- **„Flugzeuge“ ist die dritte Welt**, im selben Umfang: elf Wörter plus Name, falsche Buchstaben ab Level 4, eigener Fortschritt.
+- **Wortwahl bei den Flugzeugen:** wieder nur Buchstaben mit Anlautbild und Wörter, die man schreibt, wie man sie spricht. Deshalb kein JET (klingt wie „Dschet“), kein HUBSCHRAUBER und kein COCKPIT (C). BUS ist der Flughafenbus, WIND der Windsack, TREPPE die Fluggasttreppe.
+- **Figur: Surri**, ein kleines türkises Propellerflugzeug mit gelben Flügeln. Frei erfunden, und bewusst nicht rot-weiß oder orange wie bekannte Flugzeug-Figuren.
+- **Morgenhimmel statt Tageslicht**, damit sich die Flugzeug-Welt auf den ersten Blick von der Zug-Welt unterscheidet.
+- **Wolken sind Plattformen.** Sie haben eine Umrisslinie, die Wolken am Himmel nicht. So ist klar, worauf man landen kann.
 - **Das Namenslevel sieht in jeder Welt anders aus**, gebaut wird es weiter auf dem Gerät.
 
 ## Darstellung und Ton
@@ -44,7 +49,7 @@ Kurz notiert: was entschieden wurde und warum.
 - **Figur: Lumi**, ein kleines rundes, oranges Wesen im Glashelm. Frei erfunden.
 - **Richtige und falsche Buchstaben sehen gleich aus.** Nur die Form des Buchstabens entscheidet.
 - **Sternenstaub zeigt die Flugbahn nur, wo es keine falschen Buchstaben gibt.** Sonst würde er die Lösung verraten.
-- **In der Zug-Welt pfeift am Ende die Lok**, statt der Fanfare und nicht zusätzlich. So klingt nie zweierlei gleichzeitig.
+- **In der Zug-Welt pfeift am Ende die Lok, in der Flugzeug-Welt klingt der Flughafen-Gong**, statt der Fanfare und nicht zusätzlich. So klingt nie zweierlei gleichzeitig.
 - **Keine Hintergrundmusik.** Die Laute sollen gut zu hören sein.
 - **Der Buchstabe wird nur am Segmentanfang angesagt („das suchst du“).** Beim Einsammeln kommt allein der Erfolgston. Anfangs wurde das Anlautwort dabei wiederholt, das hat beim Spielen verwirrt.
 - **Nur Stimmen, die auf dem Gerät liegen (`localService`).** Netzstimmen, etwa „Google Deutsch“ in Chrome am PC, schicken den Text an fremde Server. Gibt es keine lokale deutsche Stimme, bleibt es bei Effekten und eigenen Aufnahmen.

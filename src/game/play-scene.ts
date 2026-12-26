@@ -272,8 +272,8 @@ export class PlayScene extends Phaser.Scene {
     const upcoming = run.upcoming();
     if (!upcoming || upcoming === 'finish') return;
     this.nextStage = new StageView(this, this.stageLayer, upcoming, this.theme, this.texel);
-    this.nextStage.fadeIn(220);
-    this.continueGround(upcoming.origin + upcoming.variant.length);
+    // Erst wenn das Segment ganz da ist, weicht ihm der glatte Boden. Sonst blitzt kurz der Himmel durch.
+    this.nextStage.fadeIn(220, () => this.continueGround(upcoming.origin + upcoming.variant.length));
   }
 
   /**

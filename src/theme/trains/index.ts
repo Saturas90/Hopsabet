@@ -1,18 +1,7 @@
 import type { Art } from '../../art/svg';
-import { scatter } from '../scatter';
+import { cloud, clouds } from '../clouds';
 import type { Theme } from '../types';
 import { foot, hero, heroBlink, heroFull, heroSleeping, thrust } from './engine';
-
-/** Rundliche Wolke mit flachem Bauch, w breit und etwa halb so hoch. */
-const cloud = (x: number, y: number, w: number, opacity = 1): string =>
-  `<g transform="translate(${x} ${y}) scale(${(w / 100).toFixed(3)})" opacity="${opacity}"><path d="M16 50C4 50 0 41 3 34C6 27 13 25 18 27C20 13 33 6 45 10C52 1 71 2 76 16C88 13 98 22 97 34C96 45 88 50 80 50Z" fill="#fff"/>` +
-  '<path d="M16 50C4 50 0 41 3 34C10 43 22 42 30 39C42 46 58 45 68 39C80 44 92 41 97 32C97 44 88 50 80 50Z" fill="#d7e9f7"/></g>';
-
-function clouds(seed: number, spots: readonly (readonly [number, number])[], min: number, max: number, opacity: number): Art {
-  const rnd = scatter(seed);
-  const body = spots.map(([x, y]) => cloud(x, y, Math.round(min + rnd() * (max - min)), opacity)).join('');
-  return { w: 640, h: 640, body };
-}
 
 const tree = (x: number, y: number, s: number, color: string, shade: string): string =>
   `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-14" width="6" height="16" fill="#7a5236"/><circle cx="0" cy="-28" r="17" fill="${color}"/><path d="M-16 -23A17 17 0 0 0 17 -26C10 -16 -6 -14 -16 -23Z" fill="${shade}"/></g>`;
@@ -176,6 +165,7 @@ export const trainTheme: Theme = {
   },
   gait: 'wheels',
   chimney: { x: 20, y: 104 },
+  propeller: null,
   cheer: 'whistle',
   floaterAlpha: 0.9,
   art: {
@@ -191,8 +181,8 @@ export const trainTheme: Theme = {
       h: 18,
       body: '<path d="M9 1.500C9.800 6.500 11.500 8.200 16.500 9C11.500 9.800 9.800 11.500 9 16.500C8.200 11.500 6.500 9.800 1.500 9C6.500 8.200 8.200 6.500 9 1.500Z" fill="#fff" stroke="#f07800" stroke-width="2" stroke-linejoin="round"/>',
     },
-    skyFar: clouds(11, [[40, 90], [330, 40], [500, 250], [180, 330], [420, 470], [20, 560]], 44, 70, 0.6),
-    skyNear: clouds(23, [[210, 150], [470, 380], [60, 440]], 96, 130, 0.85),
+    skyFar: clouds(11, [[40, 90], [330, 40], [500, 250], [180, 330], [420, 470], [20, 560]], { min: 44, max: 70, opacity: 0.6 }),
+    skyNear: clouds(23, [[210, 150], [470, 380], [60, 440]], { min: 96, max: 130, opacity: 0.85 }),
     hills,
     floaters: [sun, balloon, bigCloud],
     card,

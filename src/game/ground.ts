@@ -4,10 +4,13 @@ import type { GroundStyle } from '../theme/types';
 export const GROUND_DEPTH = 1400;
 /** Abstand der Schwellen. */
 const SLEEPER_STEP = 56;
+/** Abstand der Striche auf der Startbahn. */
+const MARK_STEP = 140;
 
 type Graphics = Phaser.GameObjects.Graphics;
 type Moon = Extract<GroundStyle, { kind: 'moon' }>;
 type Track = Extract<GroundStyle, { kind: 'track' }>;
+type Runway = Extract<GroundStyle, { kind: 'runway' }>;
 
 /** Ein Stück Boden von x0 bis x1. An Lochkanten ist er abgerundet. */
 interface Stretch {
@@ -20,12 +23,14 @@ interface Stretch {
 /** Zeichnet festen Boden. Muster liegen immer am selben Weltort, damit an den Nähten nichts springt. */
 export function drawGround(g: Graphics, style: GroundStyle, stretch: Stretch): void {
   if (style.kind === 'moon') drawMoon(g, style, stretch);
-  else drawTrack(g, style, stretch);
+  else if (style.kind === 'track') drawTrack(g, style, stretch);
+  else drawRunway(g, style, stretch);
 }
 
 /** Um so viele Weltpunkte lässt sich ein Stück Boden verschieben, ohne dass sein Muster verrutscht. */
 export function groundPeriod(style: GroundStyle): number {
-  return style.kind === 'track' ? SLEEPER_STEP : 1;
+  if (style.kind === 'track') return SLEEPER_STEP;
+  return style.kind === 'runway' ? MARK_STEP : 1;
 }
 
 /** Fester Zufall von 0 bis 1 für die Stelle i. */
@@ -89,6 +94,30 @@ function drawTrack(g: Graphics, style: Track, stretch: Stretch): void {
   // Die Schiene liegt zuoberst, ihre Oberkante ist die Lauffläche.
   layer(g, stretch, style.railShade, 0, 12, 5, 4);
   layer(g, stretch, style.rail, 0, 7, 5, 4);
+}
+
+function drawRunway(g: Graphics, style: Runway, stretch: Stretch): void {
+  const { x0, x1, roundLeft, roundRight } = stretch;
+  layer(g, stretch, style.earth, 74, GROUND_DEPTH, 8, 0);
+  layer(g, stretch, style.gravel, 50, 26, 8, 0);
+  layer(g, stretch, style.edge, 0, 40, 2, 10);
+  layer(g, stretch, style.asphalt, 6, 44, 5, 8);
+
+  for (let i = Math.floor(x0 / MARK_STEP); i * MARK_STEP < x1; i++) {
+    const x = i * MARK_STEP;
+    // Vor einer Lochkante endet der Strich, an einer Naht zeichnet das Nachbarstück den Rest.
+    const from = Math.max(x + 30, roundLeft ? x0 + 12 : x0 - 2);
+    const to = Math.min(x + 110, roundRight ? x1 - 12 : x1 + 2);
+    if (to - from > 10 || (to > from && !roundLeft && !roundRight)) g.fillStyle(style.mark).fillRect(from, 24, to - from, 8);
+    for (const [dx, y, size] of [
+      [18, 98, 15],
+      [84, 128, 12],
+      [118, 92, 10],
+      [52, 170, 14],
+    ] as const) {
+      if (x + dx > x0 + 8 && x + dx + size < x1 - 8) pebble(g, style.earthSpot, x + dx, y, size);
+    }
+  }
 }
 
 /** Kantiger Kiesel aus zwei Dreiecken: billiger als eine Ellipse, denn davon gibt es viele. */

@@ -1,0 +1,294 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "flugzeug",
+  "word": "FLUGZEUG",
+  "segments": [
+    {
+      "letter": "F",
+      "normal": {
+        "length": 1912,
+        "gaps": [
+          {
+            "x": 696,
+            "w": 116
+          },
+          {
+            "x": 1149,
+            "w": 114
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 1582,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "N",
+            "x": 396,
+            "y": 143
+          },
+          {
+            "letter": "I",
+            "x": 1582,
+            "y": 135
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "L",
+      "normal": {
+        "length": 1792,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 694
+          }
+        ],
+        "platforms": [
+          {
+            "x": 997,
+            "w": 494,
+            "y": 56
+          }
+        ],
+        "target": {
+          "x": 1361,
+          "y": 212
+        },
+        "decoys": [
+          {
+            "letter": "W",
+            "x": 394,
+            "y": 152
+          },
+          {
+            "letter": "O",
+            "x": 1361,
+            "y": 90
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "U",
+      "normal": {
+        "length": 1800,
+        "gaps": [
+          {
+            "x": 719,
+            "w": 125
+          }
+        ],
+        "stones": [
+          {
+            "x": 1156
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 1469,
+          "y": 137
+        },
+        "decoys": [
+          {
+            "letter": "P",
+            "x": 419,
+            "y": 145
+          },
+          {
+            "letter": "Z",
+            "x": 1469,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "G",
+      "normal": {
+        "length": 1740,
+        "gaps": [
+          {
+            "x": 719,
+            "w": 109
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 1159,
+            "w": 280,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 1299,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "L",
+            "x": 419,
+            "y": 146
+          },
+          {
+            "letter": "R",
+            "x": 1299,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "Z",
+      "normal": {
+        "length": 1812,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 699
+          }
+        ],
+        "platforms": [
+          {
+            "x": 1000,
+            "w": 509,
+            "y": 56
+          }
+        ],
+        "target": {
+          "x": 1379,
+          "y": 212
+        },
+        "decoys": [
+          {
+            "letter": "F",
+            "x": 399,
+            "y": 151
+          },
+          {
+            "letter": "O",
+            "x": 1379,
+            "y": 90
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1684,
+        "gaps": [
+          {
+            "x": 696,
+            "w": 114
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 1121,
+            "w": 262,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 1252,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "Z",
+            "x": 396,
+            "y": 147
+          },
+          {
+            "letter": "J",
+            "x": 1252,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "U",
+      "normal": {
+        "length": 1916,
+        "gaps": [
+          {
+            "x": 699,
+            "w": 110
+          },
+          {
+            "x": 1148,
+            "w": 114
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 1585,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "F",
+            "x": 399,
+            "y": 152
+          },
+          {
+            "letter": "Z",
+            "x": 1585,
+            "y": 144
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "G",
+      "normal": {
+        "length": 1820,
+        "gaps": [
+          {
+            "x": 716,
+            "w": 105
+          }
+        ],
+        "stones": [
+          {
+            "x": 1156
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 1492,
+          "y": 146
+        },
+        "decoys": [
+          {
+            "letter": "L",
+            "x": 416,
+            "y": 154
+          },
+          {
+            "letter": "S",
+            "x": 1492,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

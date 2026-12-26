@@ -65,3 +65,27 @@ export function wheels(scene: Phaser.Scene, foot: () => Phaser.GameObjects.Image
     },
   };
 }
+
+const GEAR_RADIUS = 11;
+const GEAR_X = [-24, 16] as const;
+
+/** Fahrwerk eines Flugzeugs: zwei kleine Räder an Streben. Im Flug verschwinden sie halb im Rumpf. */
+export function gear(scene: Phaser.Scene, foot: () => Phaser.GameObjects.Image): Gait {
+  const pair = GEAR_X.map((x) => foot().setOrigin(0.5).setPosition(x, -GEAR_RADIUS));
+  const struts = scene.add.graphics();
+  for (const x of GEAR_X) struts.fillStyle(0x46536e).fillRect(x - 3, -34, 6, 24);
+  let raised = 0;
+  let lastMs = 0;
+  return {
+    behind: [struts, ...pair],
+    front: [],
+    lean: 0,
+    bob: (timeMs) => Math.abs(Math.sin(timeMs / 80)) * 1.4,
+    update(pose, timeMs) {
+      raised += ((pose.mode === 'air' ? 9 : 0) - raised) * Math.min(1, Math.max(0, timeMs - lastMs) / 80);
+      lastMs = timeMs;
+      struts.setY(-raised);
+      for (const wheel of pair) wheel.setRotation(pose.x / GEAR_RADIUS).setY(-GEAR_RADIUS - raised);
+    },
+  };
+}

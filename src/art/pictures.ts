@@ -1,3 +1,5 @@
+import { curve, eye, face, INK, pic } from './pic';
+import { PLANE_WORD_PICTURES } from './plane-pictures';
 import type { Art } from './svg';
 import { TRAIN_WORD_PICTURES } from './train-pictures';
 
@@ -10,14 +12,6 @@ export interface Anlaut {
   readonly word: string;
   readonly art: Art;
 }
-
-const pic = (body: string): Art => ({ w: 100, h: 100, body });
-
-const INK = '#2a2146';
-const eye = (x: number, y: number, r = 4): string =>
-  `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/><circle cx="${x + r * 0.35}" cy="${y - r * 0.35}" r="${r * 0.35}" fill="#fff"/>`;
-const curve = (d: string, color = INK, width = 3.5): string =>
-  `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 const affe = pic(
   '<circle cx="15" cy="48" r="13" fill="#8a5434"/><circle cx="85" cy="48" r="13" fill="#8a5434"/><circle cx="15" cy="48" r="7" fill="#f2c49b"/><circle cx="85" cy="48" r="7" fill="#f2c49b"/>' +
@@ -130,7 +124,7 @@ const uhr = pic(
 );
 
 const wolke = pic(
-  '<path d="M26 78C12 78 4 68 6 57C8 47 16 42 24 43C26 28 38 20 51 22C61 23 69 30 72 39C84 37 95 46 94 59C93 71 84 78 73 78Z" fill="#fff"/><path d="M26 78C12 78 4 68 6 57C10 66 20 69 30 67C40 73 58 73 66 67C78 70 90 66 94 56C95 70 85 78 73 78Z" fill="#c3d5f5"/>',
+  '<path d="M26 78C12 78 4 68 6 57C8 47 16 42 24 43C26 28 38 20 51 22C61 23 69 30 72 39C84 37 95 46 94 59C93 71 84 78 73 78Z" fill="#fff" stroke="#8fb4ea" stroke-width="6"/><path d="M26 78C12 78 4 68 6 57C10 66 20 69 30 67C40 73 58 73 66 67C78 70 90 66 94 56C95 70 85 78 73 78Z" fill="#c3d5f5"/>',
 );
 
 const zahn = pic(
@@ -184,16 +178,6 @@ export const ANLAUTE: Readonly<Partial<Record<string, Anlaut>>> = {
   Ö: { word: 'Öl', art: oel },
   Ü: { word: 'Überraschung', art: ueberraschung },
 };
-
-/** Gesicht für MAMA, PAPA, OMA und OPA. */
-function face(options: { skin: string; back: string; front: string; extra: string; shirt: string }): Art {
-  const { skin, back, front, extra, shirt } = options;
-  return pic(
-    `<path d="M16 100C16 84 32 78 50 78S84 84 84 100Z" fill="${shirt}"/>${back}<rect x="42" y="68" width="16" height="16" fill="${skin}"/><circle cx="50" cy="48" r="27" fill="${skin}"/>` +
-      `<circle cx="23" cy="50" r="5" fill="${skin}"/><circle cx="77" cy="50" r="5" fill="${skin}"/>${front}` +
-      `${eye(40, 49, 4)}${eye(60, 49, 4)}<circle cx="33" cy="59" r="4.500" fill="#f08a7a" opacity=".6"/><circle cx="67" cy="59" r="4.500" fill="#f08a7a" opacity=".6"/>${curve('M41 62C45 68 55 68 59 62')}${extra}`,
-  );
-}
 
 const glasses = '<g fill="none" stroke="#5b4b9a" stroke-width="3"><circle cx="39" cy="49" r="9"/><circle cx="61" cy="49" r="9"/><path d="M48 48H52"/></g>';
 
@@ -278,4 +262,6 @@ export const WORD_PICTURES: Readonly<Partial<Record<string, Art>>> = {
   nase,
   rose,
   ...TRAIN_WORD_PICTURES,
+  wolke,
+  ...PLANE_WORD_PICTURES,
 };

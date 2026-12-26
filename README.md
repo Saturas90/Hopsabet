@@ -8,6 +8,7 @@ Auf dem Startbild wählt das Kind mit einer Bildkarte seine Welt. Jede hat zwöl
 
 - **Weltraum** mit Lumi: MAMA, OMA, LAMA, LILA, PAPA, OPA, SALAMI, ESEL, TOMATE, NASE, ROSE und der Name des Kindes.
 - **Züge** mit der kleinen Lok Pfiff: LOK, ZUG, RAD, HUPE, KRAN, AMPEL, WAGEN, TUNNEL, KOFFER, LATERNE, GÜTERZUG und der Name des Kindes.
+- **Flugzeuge** mit dem Propellerflugzeug Surri: BUS, WIND, HELM, MÖWE, WOLKE, PILOT, MOTOR, FLÜGEL, TREPPE, TURBINE, FLUGZEUG und der Name des Kindes.
 
 Kein Game Over, keine Leben, keine Zeit. Kein Konto, keine Werbung, kein Tracking.
 
@@ -32,7 +33,7 @@ Auf dem iPad haben Safari und das Symbol auf dem Home-Bildschirm getrennte Speic
 
 Auf dem Startbild den Knopf mit den zwei Figuren oben rechts **drei Sekunden gedrückt halten**.
 
-- **Name des Kindes:** wird in beiden Welten zu Level 12. Möglich sind A bis Z, Ä, Ö, Ü und ß, höchstens 16 Buchstaben.
+- **Name des Kindes:** wird in jeder Welt zu Level 12. Möglich sind A bis Z, Ä, Ö, Ü und ß, höchstens 16 Buchstaben.
 - **Eigene Laute aufnehmen:** Mikrofon antippen, den Laut sprechen („mmm“, nicht „Em“), noch einmal antippen. Die Aufnahme ersetzt die Sprachausgabe für diesen Buchstaben, der Papierkorb löscht sie wieder.
 - **Alle Level freischalten** oder den **Fortschritt zurücksetzen**.
 
@@ -68,20 +69,20 @@ Jeder Push auf `main` startet die CI. Ist sie grün, veröffentlicht der Workflo
 
 ### Level ändern
 
-Das Format steht in [docs/LEVELFORMAT.md](docs/LEVELFORMAT.md). Die Wortlisten stehen in `WORDS` in `src/core/catalog.ts`, `npm run levels` erzeugt daraus die Dateien in `src/levels/`. Zu jedem Wort gehört ein Bild in `src/art/pictures.ts` oder `src/art/train-pictures.ts`. `npm test` prüft, ob jedes Segment lösbar ist.
+Das Format steht in [docs/LEVELFORMAT.md](docs/LEVELFORMAT.md). Die Wortlisten stehen in `WORDS` in `src/core/catalog.ts`, `npm run levels` erzeugt daraus die Dateien in `src/levels/`. Zu jedem Wort gehört ein Bild in `src/art/pictures.ts`, `train-pictures.ts` oder `plane-pictures.ts`. `npm test` prüft, ob jedes Segment lösbar ist.
 
 ### Thema wechseln oder ergänzen
 
 Ein Thema besteht aus Farben und Zeichnungen: Figur, Boden, Himmel, Hindernisse, Plattformen und Levelbilder. Regeln und Anlautbilder bleiben gleich. Was ein Thema liefern muss, steht in `src/theme/types.ts`; fehlt etwas, meldet es `npm run typecheck`.
 
-**Aussehen einer Welt ändern:** Farben und Zeichnungen in `src/theme/space/` oder `src/theme/trains/` anpassen.
+**Aussehen einer Welt ändern:** Farben und Zeichnungen in `src/theme/space/`, `src/theme/trains/` oder `src/theme/planes/` anpassen.
 
 **Neue Welt hinzufügen:**
 
-1. `src/theme/space/` oder `src/theme/trains/` kopieren, zum Beispiel nach `src/theme/ocean/`, und anpassen.
+1. Einen Ordner aus `src/theme/` kopieren, zum Beispiel nach `src/theme/ocean/`, und anpassen.
 2. In `src/core/catalog.ts` elf Wörter unter einer neuen Kennung in `WORDS` eintragen, dazu eine Kennung für das Namenslevel.
 3. Wortbilder zeichnen, dann `npm run levels` ausführen.
-4. Die Welt in `src/worlds.ts` anhängen. Das Startbild zeigt dann eine weitere Karte; wie viele nebeneinander passen, regelt `.worlds` in `src/style.css`.
+4. Die Welt in `src/worlds.ts` anhängen. Das Startbild zeigt dann eine weitere Karte, und alle Karten werden so klein, dass sie nebeneinander passen (im Hochformat untereinander).
 
 Die erste Welt in `src/worlds.ts` gibt Startbild und Elternbereich die Farben. `npm run icons` erzeugt die App-Symbole aus dem Weltraum-Thema neu. Die Hintergrundfarbe beim Start steht in `public/manifest.webmanifest` und `index.html`.
 

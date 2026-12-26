@@ -140,6 +140,7 @@ function themeTextures(theme: Theme): Record<string, Art> {
       '<rect width="8" height="512" fill="url(#s)"/>',
   };
   const parts: Record<string, Art> = { sky, hero, heroBlink, foot, thrust, stone, spark, skyFar, skyNear, hills };
+  if (theme.propeller) parts.propeller = theme.propeller.art;
   art.floaters.forEach((floater, i) => (parts[`floater-${i}`] = floater));
   return Object.fromEntries(Object.entries(parts).map(([part, drawing]) => [textureKey(theme, part), drawing]));
 }

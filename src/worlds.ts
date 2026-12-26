@@ -1,6 +1,7 @@
 import type { WorldId } from './core/catalog';
 import type { Level } from './core/level';
 import { LEVELS } from './levels';
+import { planeTheme } from './theme/planes';
 import { spaceTheme } from './theme/space';
 import { trainTheme } from './theme/trains';
 import type { Theme } from './theme/types';
@@ -19,4 +20,5 @@ export interface World {
 export const WORLDS: readonly [World, ...World[]] = [
   { id: 'weltraum', title: 'Weltraum', theme: spaceTheme, levels: LEVELS.weltraum },
   { id: 'zuege', title: 'Züge', theme: trainTheme, levels: LEVELS.zuege },
+  { id: 'flugzeuge', title: 'Flugzeuge', theme: planeTheme, levels: LEVELS.flugzeuge },
 ];

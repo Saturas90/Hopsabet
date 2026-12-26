@@ -97,11 +97,13 @@ export class App implements PlayListener {
       attrs: { type: 'button', 'aria-label': 'Elternbereich: drei Sekunden halten' },
     });
     holdButton(parents, PARENTS_HOLD_MS, () => this.openParents());
+    const worlds = el('div', { class: 'worlds' }, this.worlds.map((world) => this.worldCard(world)));
+    worlds.style.setProperty('--count', String(this.worlds.length));
     return el('section', { class: 'screen start', attrs: { 'aria-label': 'Start' } }, [
       el('div', { class: 'corner left' }, [this.soundButton]),
       el('div', { class: 'corner right' }, [parents]),
       el('h1', { class: 'logo', svg: svgInline(wordArt('HOPSABET', LOGO_COLORS)), attrs: { 'aria-label': 'Hopsabet' } }),
-      el('div', { class: 'worlds' }, this.worlds.map((world) => this.worldCard(world))),
+      worlds,
     ]);
   }
 

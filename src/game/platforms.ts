@@ -5,11 +5,13 @@ import type { PlatformStyle } from '../theme/types';
 type Graphics = Phaser.GameObjects.Graphics;
 type Hover = Extract<PlatformStyle, { kind: 'hover' }>;
 type Wagon = Extract<PlatformStyle, { kind: 'wagon' }>;
+type Cloud = Extract<PlatformStyle, { kind: 'cloud' }>;
 
 /** Zeichnet, worauf man springen kann. `variety` wählt unter mehreren Farben. */
 export function drawPlatform(g: Graphics, style: PlatformStyle, platform: Platform, variety: number): void {
   if (style.kind === 'hover') drawHover(g, style, platform);
-  else drawWagon(g, style, platform, variety);
+  else if (style.kind === 'wagon') drawWagon(g, style, platform, variety);
+  else drawCloud(g, style, platform);
 }
 
 function drawHover(g: Graphics, style: Hover, { x, y, w }: Platform): void {
@@ -45,4 +47,28 @@ function drawWagon(g: Graphics, style: Wagon, { x, y, w }: Platform, variety: nu
   // Das helle Dach sagt: Hier kann man drauf.
   g.fillStyle(shade).fillRoundedRect(left - 3, -y, width + 6, 13, 6);
   g.fillStyle(style.roof).fillRoundedRect(left - 3, -y, width + 6, 9, 4.5);
+}
+
+/** Unten und an den Enden bauscht sich die Wolke, oben ist sie flach: Hier kann man landen. */
+function drawCloud(g: Graphics, style: Cloud, { x, y, w }: Platform): void {
+  const left = x - 6;
+  const width = w + 12;
+  const count = Math.round(width / 52);
+  const step = (width - 44) / count;
+  // Abwechselnd große und kleine Bäusche, alle bleiben über den Buchstaben unter der Wolke.
+  const puffs = Array.from({ length: count + 1 }, (_, i) => {
+    const large = i % 3 !== 1;
+    return { x: left + 22 + i * step, y: -y + 14, w: large ? 66 : 46, h: large ? 28 : 21 };
+  });
+  const ends = [left + 9, left + width - 9];
+  const shape = (color: number, grow: number): void => {
+    g.fillStyle(color).fillRoundedRect(left - grow, -y - grow, width + 2 * grow, 18 + 2 * grow, 9 + grow);
+    for (const end of ends) g.fillCircle(end, -y + 9, 14 + grow);
+    for (const puff of puffs) g.fillEllipse(puff.x, puff.y, puff.w + 2 * grow, puff.h + 2 * grow);
+  };
+  shape(style.outline, 2);
+  shape(style.side, 0);
+  g.fillStyle(style.top).fillRoundedRect(left, -y, width, 13, 6.5);
+  for (const end of ends) g.fillCircle(end, -y + 6, 11);
+  for (const puff of puffs) g.fillEllipse(puff.x, puff.y - 4, puff.w - 12, puff.h - 9);
 }

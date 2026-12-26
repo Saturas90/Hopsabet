@@ -1,0 +1,127 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "wolke",
+  "word": "WOLKE",
+  "segments": [
+    {
+      "letter": "W",
+      "normal": {
+        "length": 1148,
+        "gaps": [
+          {
+            "x": 412,
+            "w": 93
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 818,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "P",
+            "x": 818,
+            "y": 142
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "O",
+      "normal": {
+        "length": 1140,
+        "gaps": [
+          {
+            "x": 413,
+            "w": 87
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 811,
+          "y": 140
+        },
+        "decoys": [
+          {
+            "letter": "K",
+            "x": 811,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "L",
+      "normal": {
+        "length": 1076,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 416
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 745,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "K",
+            "x": 745,
+            "y": 137
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "K",
+      "normal": {
+        "length": 868,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 539,
+          "y": 141
+        },
+        "decoys": [
+          {
+            "letter": "E",
+            "x": 539,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 884,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 554,
+          "y": 144
+        },
+        "decoys": [
+          {
+            "letter": "O",
+            "x": 554,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

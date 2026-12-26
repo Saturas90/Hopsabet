@@ -1,0 +1,176 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "fluegel",
+  "word": "FLÜGEL",
+  "segments": [
+    {
+      "letter": "F",
+      "normal": {
+        "length": 1356,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 556,
+            "w": 500,
+            "y": 56
+          }
+        ],
+        "target": {
+          "x": 926,
+          "y": 212
+        },
+        "decoys": [
+          {
+            "letter": "M",
+            "x": 926,
+            "y": 90
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "L",
+      "normal": {
+        "length": 1440,
+        "gaps": [
+          {
+            "x": 416,
+            "w": 114
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 864,
+            "w": 275,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 1001,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "M",
+            "x": 1001,
+            "y": 126
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "Ü",
+      "normal": {
+        "length": 1056,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 409
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 728,
+          "y": 135
+        },
+        "decoys": [
+          {
+            "letter": "M",
+            "x": 728,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "G",
+      "normal": {
+        "length": 1092,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 528,
+            "w": 261,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 658,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "E",
+            "x": 658,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1048,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 409
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 718,
+          "y": 142
+        },
+        "decoys": [
+          {
+            "letter": "G",
+            "x": 718,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "L",
+      "normal": {
+        "length": 1368,
+        "gaps": [
+          {
+            "x": 384,
+            "w": 104
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 793,
+            "w": 273,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 929,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "H",
+            "x": 929,
+            "y": 126
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

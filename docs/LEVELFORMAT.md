@@ -1,6 +1,6 @@
 # Levelformat (Version 1)
 
-Ein Level ist eine JSON-Datei in `src/levels/<welt>/`, also `weltraum` oder `zuege`. Der Dateiname beginnt mit einer Nummer, sie bestimmt die Reihenfolge (`01-mama.json`). Das Spiel liest jede Datei mit `parseLevel()` aus `src/core/level.ts`. Ein externer Generator braucht nur dieses Format zu schreiben.
+Ein Level ist eine JSON-Datei in `src/levels/<welt>/`, also `weltraum`, `zuege` oder `flugzeuge`. Der Dateiname beginnt mit einer Nummer, sie bestimmt die Reihenfolge (`01-mama.json`). Das Spiel liest jede Datei mit `parseLevel()` aus `src/core/level.ts`. Ein externer Generator braucht nur dieses Format zu schreiben.
 
 ## Beispiel
 

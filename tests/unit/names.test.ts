@@ -28,8 +28,8 @@ describe('Namen', () => {
   });
 
   test('derselbe Name ergibt in jeder Welt ein anderes Level', () => {
-    const [first, second] = WORLD_IDS.map((world) => buildNameLevel(world, 'MUSTERKIND').segments);
-    expect(first).not.toEqual(second);
+    const levels = WORLD_IDS.map((world) => JSON.stringify(buildNameLevel(world, 'MUSTERKIND').segments));
+    expect(new Set(levels).size).toBe(WORLD_IDS.length);
   });
 
   test.each([

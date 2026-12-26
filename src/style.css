@@ -184,16 +184,17 @@ svg {
 
 /* Eine Bildkarte pro Welt: antippen und los. */
 .worlds {
-  /* Kartenhöhe: zwei Karten samt Startzeichen passen neben- oder untereinander. */
+  /* Kartenhöhe: Alle Karten samt Startzeichen passen neben- oder untereinander. --count setzt src/ui/app.ts. */
+  --between: min(5vw, 48px);
   --card: min(
     380px,
-    calc((100vw - var(--safe-l) - var(--safe-r) - 2 * var(--pad) - 60px) / 2.5),
+    calc((100vw - var(--safe-l) - var(--safe-r) - 2 * var(--pad) - 36px - (var(--count) - 1) * var(--between)) / (1.25 * var(--count))),
     calc(100vh - var(--safe-t) - var(--safe-b) - 2 * var(--pad) - min(24vh, 18vw) - 70px)
   );
   --play: calc(var(--card) * 0.36);
   display: grid;
   grid-auto-flow: column;
-  gap: min(5vw, 48px);
+  gap: var(--between);
   padding-bottom: calc(var(--play) * 0.3);
 }
 
@@ -251,6 +252,10 @@ svg {
   animation-delay: -0.8s;
 }
 
+.world:nth-child(3) .world-hero svg {
+  animation-delay: -0.4s;
+}
+
 .world-play {
   position: absolute;
   right: calc(var(--play) * -0.12);
@@ -289,9 +294,13 @@ svg {
     --card: min(
       340px,
       calc((100vw - 2 * var(--pad) - 24px) / 1.25),
-      calc((100vh - var(--safe-t) - var(--safe-b) - 2 * var(--pad) - 92px - 20vw - 70px) / 2)
+      calc(
+        (100vh - var(--safe-t) - var(--safe-b) - 2 * var(--pad) - 92px - 20vw - 30px - (var(--count) - 1) * 6px) /
+          (1.144 * var(--count) - 0.036)
+      )
     );
     grid-auto-flow: row;
+    /* Jeder Abstand ist 0,144 Karten + 6px hoch, unten bleiben 0,108 Karten frei. */
     gap: calc(var(--play) * 0.4 + 6px);
   }
 }

@@ -101,9 +101,9 @@ export class StageView {
     return this.stage.origin + this.stage.variant.length;
   }
 
-  fadeIn(ms: number): void {
+  fadeIn(ms: number, onComplete: () => void): void {
     this.root.setAlpha(0);
-    this.scene.tweens.add({ targets: this.root, alpha: 1, duration: ms });
+    this.scene.tweens.add({ targets: this.root, alpha: 1, duration: ms, onComplete });
   }
 
   update(timeMs: number, heroX: number, heroMiddleY: number): void {

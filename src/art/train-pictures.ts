@@ -1,11 +1,7 @@
+import { curve, INK, pic } from './pic';
 import type { Art } from './svg';
 
 /** Bilder zu den Wörtern der Zug-Welt. Jedes Ding soll auch in Daumengröße eindeutig sein. */
-const pic = (body: string): Art => ({ w: 100, h: 100, body });
-
-const INK = '#2a2146';
-const curve = (d: string, color = INK, width = 3.5): string =>
-  `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 const spoked = (x: number, y: number, r: number, color: string): string =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/><circle cx="${x}" cy="${y}" r="${r * 0.72}" fill="${color}"/>` +

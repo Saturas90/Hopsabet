@@ -1,0 +1,82 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "helm",
+  "word": "HELM",
+  "segments": [
+    {
+      "letter": "H",
+      "normal": {
+        "length": 1016,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 389
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 389,
+          "y": 133
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 880,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 550,
+          "y": 127
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "L",
+      "normal": {
+        "length": 1088,
+        "gaps": [
+          {
+            "x": 390,
+            "w": 92
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 436,
+          "y": 134
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "M",
+      "normal": {
+        "length": 1080,
+        "gaps": [
+          {
+            "x": 382,
+            "w": 89
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 426,
+          "y": 129
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}
