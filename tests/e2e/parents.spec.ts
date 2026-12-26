@@ -71,14 +71,16 @@ test('Fortschritt zurücksetzen fragt nach', async ({ page }) => {
  */
 async function simulateMicrophone(page: Page): Promise<void> {
   await page.addInitScript(() => {
-    navigator.mediaDevices.getUserMedia = async () => {
+    // Am Prototyp, weil WebKit das Objekt navigator.mediaDevices zwischendurch neu anlegen kann.
+    MediaDevices.prototype.getUserMedia = () => {
       const context = new AudioContext();
-      await context.resume();
+      // Ohne Tonausgabe, wie in der CI, meldet resume() nie Vollzug. Darauf zu warten hält den Test auf.
+      void context.resume();
       const tone = context.createOscillator();
       const out = context.createMediaStreamDestination();
       tone.connect(out);
       tone.start();
-      return out.stream;
+      return Promise.resolve(out.stream);
     };
   });
   await page.addInitScript(() => {
@@ -180,10 +182,23 @@ test('ein Gerät ohne Aufnahmefunktion bekommt eine Erklärung', async ({ page }
   await expect(record).toHaveAttribute('aria-pressed', 'false');
 });
 
+for (const name of ['NotFoundError', 'OverconstrainedError']) {
+  test(`ein fehlendes Mikrofon wird erklärt (${name})`, async ({ page, browserName }) => {
+    if (browserName === 'webkit') await simulateMicrophone(page);
+    await page.addInitScript((errorName) => {
+      MediaDevices.prototype.getUserMedia = () => Promise.reject(new DOMException('nein', errorName));
+    }, name);
+    await openGame(page);
+    await openParents(page);
+    await page.locator('[data-letter="A"]').getByRole('button', { name: 'A aufnehmen' }).click();
+    await expect(area(page).getByRole('status')).toHaveText('Es wurde kein Mikrofon gefunden.');
+  });
+}
+
 test('ein verbotenes Mikrofon wird erklärt', async ({ page, browserName }) => {
   if (browserName === 'webkit') await simulateMicrophone(page);
   await page.addInitScript(() => {
-    navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('nein', 'NotAllowedError'));
+    MediaDevices.prototype.getUserMedia = () => Promise.reject(new DOMException('nein', 'NotAllowedError'));
   });
   await openGame(page);
   await openParents(page);

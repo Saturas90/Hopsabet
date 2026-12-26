@@ -205,10 +205,11 @@ export class ParentsScreen {
 }
 
 function explain(error: unknown): string {
-  const name = error instanceof Error ? error.name : '';
+  // Safaris OverconstrainedError ist nicht überall ein Error, hat aber immer einen Namen.
+  const name = typeof error === 'object' && error !== null && 'name' in error ? String(error.name) : '';
   if (name === 'NotAllowedError' || name === 'SecurityError') {
     return 'Das Mikrofon ist nicht erlaubt. Bitte in den Einstellungen des Browsers für diese Seite freigeben.';
   }
-  if (name === 'NotFoundError') return 'Es wurde kein Mikrofon gefunden.';
+  if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'Es wurde kein Mikrofon gefunden.';
   return `Die Aufnahme hat nicht geklappt. ${error instanceof Error ? error.message : ''}`.trim();
 }

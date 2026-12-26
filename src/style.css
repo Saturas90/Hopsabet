@@ -243,6 +243,12 @@ svg {
   }
 }
 
+@keyframes pulse-soft {
+  50% {
+    scale: 1.03;
+  }
+}
+
 @keyframes pulse {
   50% {
     scale: 1.07;
@@ -341,7 +347,7 @@ svg {
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 8px;
+  gap: 12px;
   padding: 0;
   border: 0;
   background: none;
@@ -393,8 +399,9 @@ svg {
   max-width: calc(var(--ball) + 4px);
 }
 
+/* Nur sanft: Der Ring darf das Wort darunter nicht berühren. */
 .planet.current .ball {
-  animation: pulse 1.3s ease-in-out infinite;
+  animation: pulse-soft 1.3s ease-in-out infinite;
 }
 
 .planet.current .ball::before {

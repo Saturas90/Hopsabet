@@ -49,3 +49,4 @@ Kurz notiert: was entschieden wurde und warum.
 - **Der Test-Zugang (`?test=1`) steuert nur Bot, Zeitraffer und Standbild.** Er geht über denselben Weg wie ein Tipp. Ein eigener Test spielt zusätzlich mit echten Tipps auf den Bildschirm.
 - **Die Browsertests laufen im Zeitraffer.** Jeder Tick wird gerechnet, nur gezeichnet wird seltener. Sonst dauert ein Durchlauf ohne Grafikkarte zu lange.
 - **Die CI verteilt `npm run verify` auf mehrere Jobs.** In einem einzigen Job brauchten beide Browser zusammen über eine halbe Stunde.
+- **Aufnahme in WebKit wird mit einem nachgebildeten MediaRecorder getestet.** Das WebKit von Playwright hat unter Linux weder Mikrofon noch MediaRecorder. Formatwahl, Speichern, Laden und Abspielen laufen dort echt, die Aufnahme selbst nur in Chromium. Das echte iPad-Mikrofon muss ein Mensch prüfen.
