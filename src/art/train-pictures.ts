@@ -113,7 +113,7 @@ const gueterzug = pic(
     `<g transform="translate(57 28.500) scale(.43)">${steamEngine}</g>`,
 );
 
-export const TRAIN_WORD_PICTURES: Readonly<Record<string, Art>> = {
+export const TRAIN_WORD_PICTURES = {
   lok,
   zug,
   rad,
@@ -125,4 +125,4 @@ export const TRAIN_WORD_PICTURES: Readonly<Record<string, Art>> = {
   koffer,
   laterne,
   gueterzug,
-};
+} satisfies Readonly<Record<string, Art>>;

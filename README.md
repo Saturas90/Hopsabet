@@ -39,7 +39,7 @@ Auf dem Startbild den Knopf mit den zwei Figuren oben rechts **drei Sekunden ged
 
 Name, Fortschritt und Aufnahmen bleiben auf dem Gerät und werden nirgendwohin geschickt. Werden im Browser die Webseitendaten gelöscht, sind sie weg.
 
-**Zur Stimme:** Das Spiel sagt den Laut mit seinem Anlautwort an („Mmm wie Maus“), nie den Buchstabennamen („Em“). Die Ansagen spricht eine computergenerierte Frauenstimme. Sie werden mitgeliefert und brauchen keine Stimme auf dem Gerät. Nur den Namen des Kindes spricht das Gerät selbst, und zwar mit einer deutschen Stimme, die darauf installiert ist. Fehlt sie, steht im Elternbereich ein Hinweis. Das Spiel funktioniert auch ganz ohne Ton.
+**Zur Stimme:** Das Spiel sagt den Laut mit seinem Anlautwort an („Mmm wie Maus“), nie den Buchstabennamen („Em“). Die Wörter wechseln zufällig: Maus, Mond, Möwe ... Die Ansagen spricht eine computergenerierte Frauenstimme. Sie werden mitgeliefert und brauchen keine Stimme auf dem Gerät. Nur den Namen des Kindes spricht das Gerät selbst, und zwar mit einer deutschen Stimme, die darauf installiert ist. Fehlt sie, steht im Elternbereich ein Hinweis. Das Spiel funktioniert auch ganz ohne Ton.
 
 ## Entwickeln
 

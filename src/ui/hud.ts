@@ -1,5 +1,5 @@
 import { letterArt } from '../art/glyphs';
-import { ANLAUTE } from '../art/pictures';
+import type { Anlaut } from '../art/pictures';
 import { svgInline } from '../art/svg';
 import { ICONS } from '../art/icons';
 import { el, iconButton } from './dom';
@@ -29,18 +29,18 @@ export class Hud {
     this.bar.replaceChildren(...this.tiles);
   }
 
-  /** `collected` Buchstaben sind geschafft, der nächste leuchtet. */
-  setProgress(collected: number, nextLetter: string | null): void {
+  /** `collected` Buchstaben sind geschafft, der nächste leuchtet. `anlaut` ist das Wort, mit dem er angesagt wird. */
+  setProgress(collected: number, nextLetter: string | null, anlaut?: Anlaut | null): void {
     this.tiles.forEach((tile, i) => {
       tile.classList.toggle('got', i < collected);
       tile.classList.toggle('next', i === collected);
     });
     if (nextLetter === null) return;
-    const anlaut = ANLAUTE[nextLetter];
     // Ohne Anlautbild zeigt der Knopf den Buchstaben selbst.
     this.picture.innerHTML =
       svgInline(anlaut?.art ?? letterArt(nextLetter, 'currentColor'), 'art') + svgInline(ICONS.sound, 'badge');
     this.picture.dataset.letter = nextLetter;
+    this.picture.dataset.word = anlaut?.word ?? '';
   }
 
   slotCenter(index: number): { x: number; y: number } | null {

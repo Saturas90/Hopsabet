@@ -98,8 +98,8 @@ export class ParentsScreen {
     this.unlock.checked = store.unlockAll;
     this.status.textContent = recordingFormat() === null ? 'Dieser Browser kann nicht aufnehmen. Die mitgelieferten Ansagen funktionieren trotzdem.' : '';
     this.speechInfo.textContent = this.options.speechAvailable()
-      ? 'Ohne Aufnahme ist der Laut mit seinem Anlautwort zu hören, zum Beispiel „Mmm wie Maus“. Die Stimme ist computergeneriert. Den Namen des Kindes spricht die Stimme des Geräts.'
-      : 'Ohne Aufnahme ist der Laut mit seinem Anlautwort zu hören, zum Beispiel „Mmm wie Maus“. Die Stimme ist computergeneriert. Nur der Name des Kindes bleibt stumm, weil auf diesem Gerät keine deutsche Stimme installiert ist.';
+      ? 'Ohne Aufnahme ist der Laut mit seinem Anlautwort zu hören, zum Beispiel „Mmm wie Maus“. Im Spiel wechseln die Wörter. Die Stimme ist computergeneriert. Den Namen des Kindes spricht die Stimme des Geräts.'
+      : 'Ohne Aufnahme ist der Laut mit seinem Anlautwort zu hören, zum Beispiel „Mmm wie Maus“. Im Spiel wechseln die Wörter. Die Stimme ist computergeneriert. Nur der Name des Kindes bleibt stumm, weil auf diesem Gerät keine deutsche Stimme installiert ist.';
     for (const letter of LETTERS) this.refreshRow(letter);
   }
 
@@ -121,7 +121,7 @@ export class ParentsScreen {
 
   private letterRow(letter: string): HTMLElement {
     const { voice } = this.options;
-    const anlaut = ANLAUTE[letter];
+    const anlaut = ANLAUTE[letter]?.[0];
     const record = iconButton('mic', `${letter} aufnehmen`, 'round record', () => void this.toggleRecording(letter));
     const play = iconButton('play', `${letter} anhören`, 'round', () => void voice.sayLetter(letter));
     const remove = iconButton('trash', `Aufnahme für ${letter} löschen`, 'round', () => {

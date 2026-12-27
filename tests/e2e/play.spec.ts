@@ -183,7 +183,26 @@ test('jede Ansage „Laut wie Wort“ kommt einmal vor dem Buchstaben, beim Eins
   await startLevel(page, 1);
   await waitForFinish(page);
   const { spoken } = await state(page);
-  expect(spoken.map((s) => s.text)).toEqual(['M wie Maus', 'A wie Affe', 'M wie Maus', 'A wie Affe', 'Mama']);
+  const texts = spoken.map((s) => s.text);
+  expect(texts).toHaveLength(5);
+  texts.slice(0, 4).forEach((text, i) => expect(text).toMatch(i % 2 === 0 ? /^M wie M/ : /^A wie A/));
+  expect(texts[4]).toBe('Mama');
+  // Kommt ein Buchstabe zweimal vor, wechselt das Wort. Das gesuchte Wort selbst verrät die Ansage nicht.
+  expect(texts[2]).not.toBe(texts[0]);
+  expect(texts[3]).not.toBe(texts[1]);
+  expect(texts).not.toContain('M wie Mama');
+  expect(spoken.every((s) => s.source === 'clip')).toBe(true);
+});
+
+test('das Bild oben passt zur Ansage und wiederholt sie beim Antippen', async ({ page }) => {
+  await openGame(page);
+  await startLevel(page, 1);
+  await expect.poll(async () => (await state(page)).spoken.length).toBe(1);
+  const said = (await state(page)).spoken[0]?.text;
+  const picture = page.getByRole('button', { name: 'Anhören' });
+  await expect(picture).toHaveAttribute('data-word', said?.replace('M wie ', '') ?? '');
+  await picture.click();
+  await expect.poll(async () => (await state(page)).spoken.map((s) => s.text)).toEqual([said, said]);
 });
 
 test('falscher Buchstabe: Signal, und das Spiel geht weiter', async ({ page }) => {
@@ -202,6 +221,9 @@ test('falscher Buchstabe: Signal, und das Spiel geht weiter', async ({ page }) =
   await expect.poll(async () => (await state(page)).wrong, { timeout: 90_000 }).toBeGreaterThan(0);
   await autoplay(page, 12);
   await waitForFinish(page);
+  // Ein neuer Versuch sucht denselben Buchstaben mit demselben Wort.
+  const [first, again] = (await state(page)).spoken;
+  expect(again).toEqual(first);
   expect(seen.errors).toEqual([]);
 });
 

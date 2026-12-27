@@ -27,7 +27,23 @@ STEPS = 12
 SPEEDS = (0.75, 0.82, 0.9)  # größer = schneller
 MAX_SEEDS = 8
 # Klingt genauso, die Spracherkennung schreibt es nur anders.
-SOUNDS_LIKE = {"Rad": {"rat"}, "Lok": {"log"}}
+SOUNDS_LIKE = {
+    "Rad": {"rat"},
+    "Lok": {"log"},
+    "wie Rad": {"wie rat"},
+    "wie Wal": {"wie wahl"},
+    "wie Iglu": {"wie iglo"},
+    "wie Sofa": {"wieso fa"},
+}
+# So geschrieben spricht die Stimme den Vokal nach "wie" richtig.
+SPELLED = {
+    "wie Hase": "wie Haase",
+    "wie Mond": "wie Moohnd",
+    "wie Uhu": "wie Uuhu",
+    "wie Wal": "wie Wahl",
+    "wie Zelt": "wie Zellt",
+    "wie Zug": "wie Zuug",
+}
 # Bilder des Mel-Spektrogramms, in denen "von", "bis" und "lang" in laute.json zählen.
 MEL_RATE, FRAME, WINDOW = 22050, 256, 1024
 LAUT_SPEED, LAUT_SEED = 0.7, 1  # Dazu passen "von" und "bis" in laute.json.
@@ -151,7 +167,7 @@ def best_version(speaker: Speaker, model: Model, text: str) -> tuple[np.ndarray,
     good, count = [], 0
     for seed in range(1, MAX_SEEDS + 1):
         for speed in SPEEDS:
-            audio = speaker.say(text, speed, seed)
+            audio = speaker.say(SPELLED.get(text, text), speed, seed)
             heard, confidence = listen(model, audio)
             count += 1
             if heard in wanted:
@@ -193,8 +209,10 @@ def main() -> None:
         if not only or text in only:
             record(text, text)
     for letter, recipe in json.loads((HERE / "laute.json").read_text(encoding="utf-8")).items():
-        if not only or letter in only:
-            record(f"{letter} wie {recipe['Wort']}", f"wie {recipe['Wort']}", speaker.laut(recipe))
+        for word in recipe["Wörter"]:
+            text = f"{letter} wie {word}"
+            if not only or letter in only or text in only:
+                record(text, f"wie {word}", speaker.laut(recipe))
     if failed:
         sys.exit(f"Ohne brauchbare Fassung: {', '.join(failed)}")
 

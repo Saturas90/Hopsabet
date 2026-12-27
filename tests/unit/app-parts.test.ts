@@ -8,6 +8,7 @@ import { clipName, clipUrl } from '../../src/game/audio/clips';
 import { pickFormat } from '../../src/game/audio/recorder';
 import { RecordingStore } from '../../src/game/audio/recordings';
 import { pickVoice } from '../../src/game/audio/speech';
+import { AnlautPicker } from '../../src/game/anlaut-picker';
 import { BREAK_QUESTION, letterText } from '../../src/game/audio/voice';
 import { PLAY_HEIGHT, viewLayout } from '../../src/game/view-layout';
 import { readSaved, Store } from '../../src/store';
@@ -28,8 +29,7 @@ describe('Buchstaben und Bilder', () => {
   });
 
   test('jedes Anlautwort beginnt mit seinem Buchstaben und nicht mit einem anderen Laut', () => {
-    for (const [letter, anlaut] of Object.entries(ANLAUTE)) {
-      const word = anlaut?.word ?? '';
+    for (const [letter, word] of Object.entries(ANLAUTE).flatMap(([l, words]) => (words ?? []).map((w) => [l, w.word] as const))) {
       expect(word.startsWith(letter)).toBe(true);
       // Zwielaute und Sch/St/Sp/Ch/Pf/Ph/Qu klingen am Wortanfang anders als der Buchstabe.
       expect(word).not.toMatch(/^(Ei|Eu|Au|Äu|Ai|Sch|St|Sp|Ch|Pf|Ph|Qu|Th|Ps)/);
@@ -41,6 +41,51 @@ describe('Buchstaben und Bilder', () => {
       expect(WORD_PICTURES[levelId(word)]).toBeDefined();
       for (const letter of word) expect(ANLAUTE[letter]).toBeDefined();
     }
+  });
+});
+
+describe('Wechselnde Anlautwörter', () => {
+  const words = (letter: string): string[] => (ANLAUTE[letter] ?? []).map(({ word }) => word);
+  const picks = (count: number, letter: string, level = '', random?: () => number): (string | undefined)[] => {
+    const picker = new AnlautPicker(random);
+    return Array.from({ length: count }, () => picker.pick(letter, level)?.word);
+  };
+
+  test('jeder Buchstabe mit Anlautbild hat mehrere verschiedene Wörter', () => {
+    for (const letter of Object.keys(ANLAUTE)) {
+      expect(words(letter).length).toBeGreaterThanOrEqual(2);
+      expect(new Set(words(letter)).size).toBe(words(letter).length);
+    }
+  });
+
+  test('alle Wörter kommen dran, bevor sich eines wiederholt, und nie zweimal nacheinander', () => {
+    for (const letter of Object.keys(ANLAUTE)) {
+      const all = words(letter);
+      const heard = picks(all.length * 20, letter);
+      for (let i = 0; i < heard.length; i += all.length) {
+        expect(heard.slice(i, i + all.length).sort()).toEqual([...all].sort());
+      }
+      expect(heard.filter((word, i) => word === heard[i - 1])).toEqual([]);
+    }
+  });
+
+  test('die Reihenfolge ist zufällig', () => {
+    expect(picks(4, 'A', '', () => 0)).not.toEqual(picks(4, 'A', '', () => 0.99));
+    expect(new Set(Array.from({ length: 200 }, () => picks(1, 'A')[0]))).toEqual(new Set(words('A')));
+  });
+
+  test('das Wort des Levels wird nicht verraten', () => {
+    for (const level of Object.values(WORDS).flat()) {
+      for (const letter of level) {
+        const heard = picks(30, letter, level);
+        expect(heard.map((word) => word?.toUpperCase())).not.toContain(level);
+        expect(heard.filter((word, i) => word === heard[i - 1])).toEqual([]);
+      }
+    }
+  });
+
+  test('ohne Anlautbild gibt es kein Wort', () => {
+    expect(new AnlautPicker().pick('ß', '')).toBeNull();
   });
 });
 
@@ -119,9 +164,8 @@ describe('Ton', () => {
     expect(clipName('Güterzug')).toBe('gueterzug');
     expect(clipName('Straße, bitte!')).toBe('strasse-bitte');
     const words = Object.values(WORDS).flat().map((word) => word.charAt(0) + word.slice(1).toLowerCase());
-    expect(letterText('Ö')).toBe('Ö wie Öl');
-    expect(letterText('ß')).toBeNull();
-    const letters = Object.keys(ANLAUTE).map((letter) => letterText(letter) ?? '');
+    expect(letterText('Ö', 'Öl')).toBe('Ö wie Öl');
+    const letters = Object.entries(ANLAUTE).flatMap(([letter, words]) => (words ?? []).map(({ word }) => letterText(letter, word)));
     const texts = [...letters, ...words, BREAK_QUESTION];
     expect(texts.filter((text) => !clipUrl(text))).toEqual([]);
     expect(clipUrl('Name')).toBeNull();

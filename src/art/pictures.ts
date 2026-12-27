@@ -1,7 +1,8 @@
+import { MORE_ANLAUT_PICTURES as more } from './anlaut-pictures';
 import { curve, eye, face, INK, pic } from './pic';
-import { PLANE_WORD_PICTURES } from './plane-pictures';
+import { PLANE_WORD_PICTURES as plane } from './plane-pictures';
 import type { Art } from './svg';
-import { TRAIN_WORD_PICTURES } from './train-pictures';
+import { TRAIN_WORD_PICTURES as train } from './train-pictures';
 
 /**
  * Anlautbilder: Das Wort beginnt mit genau dem Laut des Buchstabens.
@@ -152,33 +153,6 @@ const ueberraschung = pic(
     '<g fill="#ffe27a"><path d="M10 6L13 13L20 14L15 19L16 26L10 22L4 26L5 19L0 14L7 13Z"/><path d="M88 54L90 58L95 59L91 62L92 67L88 65L84 67L85 62L81 59L86 58Z" opacity="0"/></g><circle cx="90" cy="10" r="4" fill="#5fd0c5"/><circle cx="30" cy="4" r="3" fill="#ff8fb1"/>',
 );
 
-export const ANLAUTE: Readonly<Partial<Record<string, Anlaut>>> = {
-  A: { word: 'Affe', art: affe },
-  B: { word: 'Ball', art: ball },
-  D: { word: 'Dino', art: dino },
-  E: { word: 'Esel', art: esel },
-  F: { word: 'Fisch', art: fisch },
-  G: { word: 'Gabel', art: gabel },
-  H: { word: 'Haus', art: haus },
-  I: { word: 'Igel', art: igel },
-  J: { word: 'Jojo', art: jojo },
-  K: { word: 'Katze', art: katze },
-  L: { word: 'Lampe', art: lampe },
-  M: { word: 'Maus', art: maus },
-  N: { word: 'Nest', art: nest },
-  O: { word: 'Ohr', art: ohr },
-  P: { word: 'Pinguin', art: pinguin },
-  R: { word: 'Rakete', art: rakete },
-  S: { word: 'Sonne', art: sonne },
-  T: { word: 'Tasse', art: tasse },
-  U: { word: 'Uhr', art: uhr },
-  W: { word: 'Wolke', art: wolke },
-  Z: { word: 'Zahn', art: zahn },
-  Ä: { word: 'Äpfel', art: aepfel },
-  Ö: { word: 'Öl', art: oel },
-  Ü: { word: 'Überraschung', art: ueberraschung },
-};
-
 const glasses = '<g fill="none" stroke="#5b4b9a" stroke-width="3"><circle cx="39" cy="49" r="9"/><circle cx="61" cy="49" r="9"/><path d="M48 48H52"/></g>';
 
 const mama = face({
@@ -248,6 +222,147 @@ const rose = pic(
     '<path d="M34 22C36 12 62 10 66 22C68 32 60 38 50 38S32 32 34 22Z" fill="#c01f45"/><path d="M42 24C44 18 56 18 58 24C59 30 54 32 50 30C48 29 49 26 52 26" fill="none" stroke="#ff9db5" stroke-width="4" stroke-linecap="round"/>',
 );
 
+/**
+ * Zu jedem Buchstaben mehrere Wörter, im Spiel wechseln sie sich ab. Das erste
+ * steht auch im Elternbereich. Jedes braucht eine Ansage, siehe scripts/voice.
+ */
+export const ANLAUTE: Readonly<Partial<Record<string, readonly [Anlaut, ...Anlaut[]]>>> = {
+  A: [
+    { word: 'Affe', art: affe },
+    { word: 'Ampel', art: train.ampel },
+    { word: 'Ameise', art: more.ameise },
+    { word: 'Ananas', art: more.ananas },
+  ],
+  B: [
+    { word: 'Ball', art: ball },
+    { word: 'Bus', art: plane.bus },
+    { word: 'Banane', art: more.banane },
+    { word: 'Baum', art: more.baum },
+  ],
+  D: [
+    { word: 'Dino', art: dino },
+    { word: 'Dose', art: more.dose },
+    { word: 'Delfin', art: more.delfin },
+  ],
+  E: [
+    { word: 'Esel', art: esel },
+    { word: 'Elefant', art: more.elefant },
+    { word: 'Erdbeere', art: more.erdbeere },
+    { word: 'Erde', art: more.erde },
+  ],
+  F: [
+    { word: 'Fisch', art: fisch },
+    { word: 'Fahne', art: more.fahne },
+    { word: 'Feuer', art: more.feuer },
+    { word: 'Fuchs', art: more.fuchs },
+  ],
+  G: [
+    { word: 'Gabel', art: gabel },
+    { word: 'Gurke', art: more.gurke },
+    { word: 'Geist', art: more.geist },
+    { word: 'Gitarre', art: more.gitarre },
+  ],
+  H: [
+    { word: 'Haus', art: haus },
+    { word: 'Hase', art: more.hase },
+    { word: 'Hut', art: more.hut },
+    { word: 'Helm', art: plane.helm },
+    { word: 'Hupe', art: train.hupe },
+  ],
+  I: [
+    { word: 'Igel', art: igel },
+    { word: 'Iglu', art: more.iglu },
+    { word: 'Idee', art: more.idee },
+  ],
+  J: [
+    { word: 'Jojo', art: jojo },
+    { word: 'Jacke', art: more.jacke },
+    { word: 'Junge', art: more.junge },
+  ],
+  K: [
+    { word: 'Katze', art: katze },
+    { word: 'Koffer', art: train.koffer },
+    { word: 'Kuchen', art: more.kuchen },
+  ],
+  L: [
+    { word: 'Lampe', art: lampe },
+    { word: 'Löwe', art: more.loewe },
+    { word: 'Lama', art: lama },
+    { word: 'Laterne', art: train.laterne },
+  ],
+  M: [
+    { word: 'Maus', art: maus },
+    { word: 'Mond', art: more.mond },
+    { word: 'Mama', art: mama },
+    { word: 'Möwe', art: plane.moewe },
+    { word: 'Motor', art: plane.motor },
+  ],
+  N: [
+    { word: 'Nest', art: nest },
+    { word: 'Nase', art: nase },
+    { word: 'Nadel', art: more.nadel },
+  ],
+  O: [
+    { word: 'Ohr', art: ohr },
+    { word: 'Oma', art: oma },
+    { word: 'Opa', art: opa },
+    { word: 'Ofen', art: more.ofen },
+  ],
+  P: [
+    { word: 'Pinguin', art: pinguin },
+    { word: 'Papa', art: papa },
+    { word: 'Pilot', art: plane.pilot },
+    { word: 'Pilz', art: more.pilz },
+  ],
+  R: [
+    { word: 'Rakete', art: rakete },
+    { word: 'Rad', art: train.rad },
+    { word: 'Rose', art: rose },
+    { word: 'Regenbogen', art: more.regenbogen },
+  ],
+  S: [
+    { word: 'Sonne', art: sonne },
+    { word: 'Salami', art: salami },
+    { word: 'Sofa', art: more.sofa },
+    { word: 'Säge', art: more.saege },
+  ],
+  T: [
+    { word: 'Tasse', art: tasse },
+    { word: 'Tomate', art: tomate },
+    { word: 'Tunnel', art: train.tunnel },
+    { word: 'Tisch', art: more.tisch },
+  ],
+  U: [
+    { word: 'Uhr', art: uhr },
+    { word: 'Uhu', art: more.uhu },
+    { word: 'Ufo', art: more.ufo },
+  ],
+  W: [
+    { word: 'Wolke', art: wolke },
+    { word: 'Wagen', art: train.wagen },
+    { word: 'Wind', art: plane.wind },
+    { word: 'Wal', art: more.wal },
+  ],
+  Z: [
+    { word: 'Zahn', art: zahn },
+    { word: 'Zug', art: train.zug },
+    { word: 'Zitrone', art: more.zitrone },
+    { word: 'Zelt', art: more.zelt },
+  ],
+  Ä: [
+    { word: 'Äpfel', art: aepfel },
+    { word: 'Äste', art: more.aeste },
+  ],
+  Ö: [
+    { word: 'Öl', art: oel },
+    { word: 'Öfen', art: more.oefen },
+  ],
+  Ü: [
+    { word: 'Überraschung', art: ueberraschung },
+    { word: 'Überholen', art: more.ueberholen },
+  ],
+};
+
 /** Bild zum ganzen Wort eines Levels, nach Levelkennung. */
 export const WORD_PICTURES: Readonly<Partial<Record<string, Art>>> = {
   mama,
@@ -261,7 +376,7 @@ export const WORD_PICTURES: Readonly<Partial<Record<string, Art>>> = {
   tomate,
   nase,
   rose,
-  ...TRAIN_WORD_PICTURES,
+  ...train,
   wolke,
-  ...PLANE_WORD_PICTURES,
+  ...plane,
 };

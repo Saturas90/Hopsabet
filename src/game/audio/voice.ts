@@ -58,13 +58,13 @@ export class Voice {
   }
 
   /** Lädt die Ansagen eines Levels, damit sie später ohne Verzögerung kommen. */
-  prepare(word: string): void {
-    const texts = [spokenWord(word), ...[...word].map((letter) => letterText(letter) ?? '')];
+  prepare(word: string, letterTexts: readonly string[]): void {
+    const texts = [spokenWord(word), ...letterTexts];
     for (const text of new Set(texts)) void this.clip(text).catch(() => null);
   }
 
   /** Spielt die eigene Aufnahme, sonst „Mmm wie Maus“. Den Buchstabennamen gibt es nie zu hören. */
-  async sayLetter(letter: string): Promise<void> {
+  async sayLetter(letter: string, word = ANLAUTE[letter]?.[0].word): Promise<void> {
     const turn = this.begin();
     const recording = this.recordings.get(letter);
     if (recording) {
@@ -74,15 +74,15 @@ export class Voice {
       );
       if (played || turn !== this.turn) return;
     }
-    const text = letterText(letter);
-    if (!text) {
+    if (!word) {
       this.note({ source: 'none', text: '' });
       return;
     }
+    const text = letterText(letter, word);
     const played = await this.play(turn, { source: 'clip', text }, () => this.clip(text));
     if (played || turn !== this.turn) return;
     // Aus „M wie Maus“ würde die Stimme des Geräts „Em wie Maus“ machen, deshalb nur das Wort.
-    await this.sayText(ANLAUTE[letter]?.word ?? '');
+    await this.sayText(word);
   }
 
   /** Spricht das fertige Wort eines Levels. */
@@ -163,9 +163,8 @@ export class Voice {
 const recordingKey = (letter: string): string => `aufnahme ${letter}`;
 
 /** Text und Dateiname der Ansage für einen Buchstaben. Zu hören ist darin sein Laut: „Mmm wie Maus“. */
-export function letterText(letter: string): string | null {
-  const word = ANLAUTE[letter]?.word;
-  return word ? `${letter} wie ${word}` : null;
+export function letterText(letter: string, word: string): string {
+  return `${letter} wie ${word}`;
 }
 
 /** "Mama" statt "MAMA", sonst buchstabieren manche Stimmen. */

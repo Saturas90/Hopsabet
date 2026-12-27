@@ -95,7 +95,7 @@ const flugzeug = pic(
     '<rect x="50" y="70" width="22" height="12" rx="6" fill="#4a7de0"/><path d="M66 70A6 6 0 0 1 66 82C70 80 70 72 66 70Z" fill="#26365c"/><path d="M42 60H70L36 90H25Z" fill="#e4362f"/><path d="M56 60H70L36 90H30Z" fill="#c43f2a"/></g>',
 );
 
-export const PLANE_WORD_PICTURES: Readonly<Record<string, Art>> = {
+export const PLANE_WORD_PICTURES = {
   bus,
   wind,
   helm,
@@ -106,4 +106,4 @@ export const PLANE_WORD_PICTURES: Readonly<Record<string, Art>> = {
   treppe,
   turbine,
   flugzeug,
-};
+} satisfies Readonly<Record<string, Art>>;

@@ -1,15 +1,16 @@
 import { wordArt } from '../art/glyphs';
-import { WORD_PICTURES } from '../art/pictures';
+import { type Anlaut, ANLAUTE, WORD_PICTURES } from '../art/pictures';
 import { svgInline } from '../art/svg';
 import { ICONS } from '../art/icons';
 import { buildNameLevel, NAME_LEVEL_IDS } from '../core/catalog';
 import type { Level } from '../core/level';
 import type { LevelRun, RunEvent } from '../core/run';
+import { AnlautPicker } from '../game/anlaut-picker';
 import { AudioEngine } from '../game/audio/engine';
 import { RecordingStore } from '../game/audio/recordings';
 import { Sfx } from '../game/audio/sfx';
 import { Speech } from '../game/audio/speech';
-import { BREAK_QUESTION, Voice } from '../game/audio/voice';
+import { BREAK_QUESTION, letterText, Voice } from '../game/audio/voice';
 import type { GameHost } from '../game/host';
 import type { PlayListener } from '../game/play-scene';
 import type { Store } from '../store';
@@ -49,6 +50,9 @@ export class App implements PlayListener {
   private readonly heroSlots: { readonly node: HTMLElement; readonly pose: 'heroFull' | 'heroSleeping' }[] = [];
   private levelsSinceBreak = 0;
   private lastSegment = -1;
+  private readonly picker = new AnlautPicker();
+  /** Wort und Bild zu jedem Buchstaben des laufenden Levels. Ein neuer Versuch behält sie. */
+  private anlaute: readonly (Anlaut | null)[] = [];
 
   constructor(
     private readonly host: GameHost,
@@ -292,9 +296,16 @@ export class App implements PlayListener {
     this.current = index;
     this.lastSegment = -1;
     this.voice.stop();
-    this.voice.prepare(level.word);
+    this.anlaute = level.segments.map(({ letter }) =>
+      // Eine eigene Aufnahme gehört zu dem Bild, das im Elternbereich daneben steht.
+      this.voice.hasRecording(letter) ? (ANLAUTE[letter]?.[0] ?? null) : this.picker.pick(letter, level.word),
+    );
+    this.voice.prepare(
+      level.word,
+      level.segments.flatMap(({ letter }, i) => (this.anlaute[i] ? [letterText(letter, this.anlaute[i].word)] : [])),
+    );
     this.hud.setWord(level.word);
-    this.hud.setProgress(0, level.segments[0]?.letter ?? null);
+    this.showNext(level, 0, 0);
     this.show('play');
     await this.host.play(level, this.world.theme, this);
     // Während die Buchstaben geladen wurden, kann schon wieder pausiert worden sein.
@@ -344,8 +355,17 @@ export class App implements PlayListener {
   }
 
   private sayNext(): void {
-    const letter = this.host.scene.run?.stage.letter;
-    if (letter) void this.voice.sayLetter(letter);
+    const stage = this.host.scene.run?.stage;
+    if (stage) this.sayLetter(stage.index, stage.letter);
+  }
+
+  private sayLetter(index: number, letter: string): void {
+    void this.voice.sayLetter(letter, this.anlaute[index]?.word);
+  }
+
+  /** `index` ist der nächste Buchstabe. Am Ende des Worts gibt es keinen mehr. */
+  private showNext(level: Level, collected: number, index: number): void {
+    this.hud.setProgress(collected, level.segments[index]?.letter ?? null, this.anlaute[index]);
   }
 
   // --- Ereignisse aus dem Spiel ---------------------------------------------
@@ -353,9 +373,9 @@ export class App implements PlayListener {
   onEvent(event: RunEvent, run: LevelRun): void {
     switch (event.type) {
       case 'segment':
-        this.hud.setProgress(run.collectedCount, event.stage.letter);
+        this.showNext(run.level, run.collectedCount, event.stage.index);
         // Neuer Buchstabe oder neuer Versuch: noch einmal ansagen.
-        if (event.stage.id !== this.lastSegment) void this.voice.sayLetter(event.stage.letter);
+        if (event.stage.id !== this.lastSegment) this.sayLetter(event.stage.index, event.stage.letter);
         this.lastSegment = event.stage.id;
         break;
       case 'jump':
@@ -366,7 +386,7 @@ export class App implements PlayListener {
         break;
       case 'collect':
         this.sfx.collect(event.index);
-        this.hud.setProgress(run.collectedCount, run.level.segments[event.index + 1]?.letter ?? null);
+        this.showNext(run.level, run.collectedCount, event.index + 1);
         // Nur der Erfolgston: Die Ansage noch einmal zu hören, verwirrt.
         this.voice.stop();
         break;

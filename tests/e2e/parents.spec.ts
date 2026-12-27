@@ -167,8 +167,8 @@ test('eigene Aufnahme hat Vorrang, übersteht das Neuladen und lässt sich lösc
   await waitForFinish(page);
   const { spoken } = await state(page);
   expect(spoken.filter((s) => s.text === 'M' && s.source === 'recording').length).toBeGreaterThan(0);
-  expect(spoken.some((s) => s.text === 'M wie Maus')).toBe(false);
-  expect(spoken.some((s) => s.text === 'A wie Affe' && s.source === 'clip')).toBe(true);
+  expect(spoken.some((s) => s.text.startsWith('M wie'))).toBe(false);
+  expect(spoken.some((s) => s.text.startsWith('A wie A') && s.source === 'clip')).toBe(true);
 
   await page.reload();
   await page.waitForFunction(() => window.hopsabetTest !== undefined);
