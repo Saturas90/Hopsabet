@@ -1,0 +1,127 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "pilot",
+  "word": "PILOT",
+  "segments": [
+    {
+      "letter": "P",
+      "normal": {
+        "length": 1032,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 401
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 704,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "O",
+            "x": 704,
+            "y": 165
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "I",
+      "normal": {
+        "length": 1124,
+        "gaps": [
+          {
+            "x": 387,
+            "w": 100
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 796,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "G",
+            "x": 796,
+            "y": 164
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "L",
+      "normal": {
+        "length": 856,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 525,
+          "y": 165
+        },
+        "decoys": [
+          {
+            "letter": "O",
+            "x": 525,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "O",
+      "normal": {
+        "length": 1140,
+        "gaps": [
+          {
+            "x": 388,
+            "w": 92
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 811,
+          "y": 163
+        },
+        "decoys": [
+          {
+            "letter": "P",
+            "x": 811,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "T",
+      "normal": {
+        "length": 856,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 525,
+          "y": 161
+        },
+        "decoys": [
+          {
+            "letter": "O",
+            "x": 525,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@ export const LETTERS = Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß');
 
 const LETTER_SET = new Set(LETTERS);
 
-/** Längster Name für Level 12. */
+/** Längster Name für das Namenslevel. */
 export const MAX_WORD_LENGTH = 16;
 
 export function isLetter(char: string): boolean {

@@ -393,42 +393,77 @@ svg {
   position: fixed;
 }
 
-.planets {
+.stages {
   --cols: 6;
-  --rows: 2;
-  --gap: min(2.4vw, 20px);
-  /* So groß, dass alle zwölf neben den Zurück-Knopf passen, aber nie zu klein zum Tippen. Dann wird gescrollt. */
+  --gap: min(2vw, 20px);
+  /* So breit, dass eine Stufe neben den Zurück-Knopf passt, und auf dem iPad so hoch, dass alle drei Stufen zu sehen sind. */
   --ball: min(
-    170px,
+    150px,
     calc((100vw - var(--safe-l) - var(--safe-r) - 2 * var(--pad) - 84px - (var(--cols) - 1) * var(--gap)) / var(--cols)),
-    max(72px, calc((100 * var(--vh) - var(--safe-t) - var(--safe-b) - 2 * var(--pad) - (var(--rows) - 1) * var(--gap)) / var(--rows) - 44px))
+    max(80px, calc((100 * var(--vh) - var(--safe-t) - var(--safe-b) - 2 * var(--pad)) / 3 - 120px))
   );
   display: grid;
-  grid-template-columns: repeat(var(--cols), var(--ball));
-  gap: var(--gap);
+  gap: 26px;
   margin-left: 84px;
 }
 
-/* iPad quer: drei Reihen nutzen den Platz besser als zwei. */
-@media (orientation: landscape) and (max-aspect-ratio: 3 / 2) {
-  .planets {
-    --cols: 4;
-    --rows: 3;
+@media (orientation: portrait) {
+  .stages {
+    --cols: 3;
+    --gap: min(4vw, 26px);
+    --ball: min(150px, calc((100vw - 2 * var(--pad) - (var(--cols) - 1) * var(--gap)) / var(--cols)));
+    margin: 84px 0 0;
   }
 }
 
-@media (orientation: portrait) {
-  .planets {
-    --cols: 3;
-    --rows: 4;
-    --gap: min(4vw, 26px);
-    --ball: min(
-      190px,
-      calc((100vw - 2 * var(--pad) - (var(--cols) - 1) * var(--gap)) / var(--cols)),
-      max(72px, calc((100 * var(--vh) - var(--safe-t) - var(--safe-b) - 2 * var(--pad) - 84px - (var(--rows) - 1) * var(--gap)) / var(--rows) - 44px))
-    );
-    margin: 84px 0 0;
+/* Tablet hoch: Sechs nebeneinander, dann passen alle Stufen ins Bild. */
+@media (orientation: portrait) and (min-width: 700px) {
+  .stages {
+    --cols: 6;
+    --gap: min(2vw, 20px);
   }
+}
+
+/* Schild über jeder Stufe. Die Farbe sagt dasselbe wie die Treppe im Zeichen. */
+.stage-sign {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 5px 16px 5px 10px;
+  border-radius: 999px;
+  background: var(--stage);
+  color: #1d1650;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.stage-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.stage.einfach {
+  --stage: #8fe08a;
+}
+
+.stage.mittel {
+  --stage: #ffd23d;
+}
+
+.stage.schwer {
+  --stage: #ff9f7a;
+}
+
+.stage.name {
+  --stage: #fff;
+}
+
+.planets {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--ball));
+  gap: var(--gap);
 }
 
 .planet {

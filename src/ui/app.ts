@@ -1,8 +1,8 @@
 import { wordArt } from '../art/glyphs';
 import { type Anlaut, ANLAUTE, WORD_PICTURES } from '../art/pictures';
-import { svgInline } from '../art/svg';
+import { type Art, svgInline } from '../art/svg';
 import { ICONS } from '../art/icons';
-import { buildNameLevel, NAME_LEVEL_IDS } from '../core/catalog';
+import { buildNameLevel, LEVELS_PER_STAGE, NAME_LEVEL_IDS, STAGES } from '../core/catalog';
 import type { Level } from '../core/level';
 import type { LevelRun, RunEvent } from '../core/run';
 import { AnlautPicker } from '../game/anlaut-picker';
@@ -37,12 +37,12 @@ export class App implements PlayListener {
   screen: ScreenName = 'start';
   /** Die Welt, in der gerade gespielt wird. */
   world: World;
-  /** Platz des Levels in seiner Welt, 0 bis 11. */
+  /** Platz des Levels in seiner Welt, ab 0. Der letzte gehört dem Namen. */
   current = 0;
 
   private readonly screens: Record<Exclude<ScreenName, 'play'>, HTMLElement>;
   private readonly parents: ParentsScreen;
-  private readonly map = el('div', { class: 'planets' });
+  private readonly map = el('div', { class: 'stages' });
   private readonly finishWord = el('div', { class: 'finish-word' });
   private readonly finishPicture = el('div', { class: 'finish-picture' });
   private readonly soundButton: HTMLButtonElement;
@@ -129,6 +129,7 @@ export class App implements PlayListener {
 
   private enterWorld(world: World): void {
     this.world = world;
+    this.current = 0;
     for (const { node, pose } of this.heroSlots) node.innerHTML = svgInline(world.theme.art[pose]);
     // Schon jetzt laden: Bis ein Level gewählt ist, steht die Landschaft.
     void this.host.useTheme(world.theme);
@@ -214,7 +215,7 @@ export class App implements PlayListener {
     this.hud.root.hidden = !inGame;
     for (const [key, node] of Object.entries(this.screens)) node.hidden = key !== name;
     // Passt die Übersicht nicht ganz ins Bild, ist wenigstens das nächste Level zu sehen.
-    if (name === 'map') (this.map.querySelector('.current') ?? this.map.lastElementChild)?.scrollIntoView({ block: 'nearest' });
+    if (name === 'map') (this.map.querySelector('.current') ?? this.map.querySelector('.planet'))?.scrollIntoView({ block: 'nearest' });
   }
 
   private openParents(): void {
@@ -230,7 +231,7 @@ export class App implements PlayListener {
     return this.world.levels.length + 1;
   }
 
-  /** Level für einen Platz, oder null, wenn Level 12 noch keinen Namen hat. */
+  /** Level für einen Platz, oder null, wenn es noch keinen Namen gibt. */
   private levelAt(index: number): Level | null {
     const { id, levels } = this.world;
     if (index < levels.length) return levels[index] ?? null;
@@ -241,48 +242,56 @@ export class App implements PlayListener {
     return this.world.levels[index]?.id ?? NAME_LEVEL_IDS[this.world.id];
   }
 
+  /** Jede Stufe beginnt mit einem offenen Level, danach geht es der Reihe nach. Das Namenslevel braucht nur einen Namen. */
   private isOpen(index: number): boolean {
-    if (index === this.levelCount - 1 && !this.store.name) return false;
-    return this.store.unlockAll || index === 0 || this.store.isDone(this.idAt(index)) || this.store.isDone(this.idAt(index - 1));
+    if (index === this.levelCount - 1) return this.store.name !== '';
+    return this.store.unlockAll || index % LEVELS_PER_STAGE === 0 || this.store.isDone(this.idAt(index)) || this.store.isDone(this.idAt(index - 1));
   }
 
   private fillMap(): void {
-    const { theme, levels } = this.world;
-    const nextIndex = Array.from({ length: this.levelCount }, (_, i) => i).find((i) => this.isOpen(i) && !this.store.isDone(this.idAt(i)));
+    const all = Array.from({ length: this.levelCount }, (_, index) => index);
+    // Hervorgehoben wird, was in der zuletzt gespielten Stufe als Nächstes dran ist, sonst das Nächste danach.
+    const stageStart = this.current - (this.current % LEVELS_PER_STAGE);
+    const next = [...all.slice(stageStart), ...all.slice(0, stageStart)].find((index) => this.isOpen(index) && !this.store.isDone(this.idAt(index)));
+    const buttons = all.map((index) => this.levelButton(index, index === next));
     this.map.replaceChildren(
-      ...Array.from({ length: this.levelCount }, (_, index) => {
-        const id = this.idAt(index);
-        const word = levels[index]?.word ?? this.store.name;
-        const open = this.isOpen(index);
-        const done = this.store.isDone(id);
-        const picture = WORD_PICTURES[id] ?? theme.art.heroFull;
-        const button = el(
-          'button',
-          {
-            class: `planet${open ? '' : ' locked'}${done ? ' done' : ''}${index === nextIndex ? ' current' : ''}`,
-            attrs: { type: 'button', 'aria-label': `Level ${index + 1}${word ? `: ${word}` : ''}${open ? '' : ' (noch zu)'}`, 'data-level': String(index + 1) },
-          },
-          [
-            el('span', { class: 'ball', svg: svgInline(theme.art.levelTile(index), 'tile-bg') + svgInline(picture, 'tile-art') }),
-            el('span', { class: 'planet-word', svg: word ? svgInline(wordArt(word, ['currentColor'])) : '' }),
-            ...(done ? [el('span', { class: 'mark star', svg: svgInline(ICONS.star) })] : []),
-            ...(open ? [] : [el('span', { class: 'mark lock', svg: svgInline(ICONS.lock) })]),
-          ],
-        );
-        button.addEventListener('click', () => {
-          if (this.isOpen(index)) {
-            this.sfx.tap();
-            void this.startLevel(index);
-            return;
-          }
-          this.sfx.nope();
-          button.classList.remove('shake');
-          button.getBoundingClientRect(); // erzwingt den Neustart der Animation
-          button.classList.add('shake');
-        });
-        return button;
-      }),
+      ...STAGES.map(({ id, title }, i) => stageGroup(id, title, ICONS[id], buttons.slice(i * LEVELS_PER_STAGE, (i + 1) * LEVELS_PER_STAGE))),
+      stageGroup('name', 'Name', ICONS.child, buttons.slice(STAGES.length * LEVELS_PER_STAGE)),
     );
+  }
+
+  private levelButton(index: number, current: boolean): HTMLElement {
+    const { theme, levels } = this.world;
+    const id = this.idAt(index);
+    const word = levels[index]?.word ?? this.store.name;
+    const open = this.isOpen(index);
+    const done = this.store.isDone(id);
+    const picture = WORD_PICTURES[id] ?? theme.art.heroFull;
+    const button = el(
+      'button',
+      {
+        class: `planet${open ? '' : ' locked'}${done ? ' done' : ''}${current ? ' current' : ''}`,
+        attrs: { type: 'button', 'aria-label': `Level ${index + 1}${word ? `: ${word}` : ''}${open ? '' : ' (noch zu)'}`, 'data-level': String(index + 1) },
+      },
+      [
+        el('span', { class: 'ball', svg: svgInline(theme.art.levelTile(index), 'tile-bg') + svgInline(picture, 'tile-art') }),
+        el('span', { class: 'planet-word', svg: word ? svgInline(wordArt(word, ['currentColor'])) : '' }),
+        ...(done ? [el('span', { class: 'mark star', svg: svgInline(ICONS.star) })] : []),
+        ...(open ? [] : [el('span', { class: 'mark lock', svg: svgInline(ICONS.lock) })]),
+      ],
+    );
+    button.addEventListener('click', () => {
+      if (this.isOpen(index)) {
+        this.sfx.tap();
+        void this.startLevel(index);
+        return;
+      }
+      this.sfx.nope();
+      button.classList.remove('shake');
+      button.getBoundingClientRect(); // erzwingt den Neustart der Animation
+      button.classList.add('shake');
+    });
+    return button;
   }
 
   // --- Spielablauf ---------------------------------------------------------
@@ -484,4 +493,12 @@ export class App implements PlayListener {
     );
     document.addEventListener('contextmenu', (event) => event.preventDefault());
   }
+}
+
+/** Eine Stufe in der Übersicht: Schild mit Zeichen und Wort, darunter ihre Level. */
+function stageGroup(id: string, title: string, icon: Art, buttons: readonly HTMLElement[]): HTMLElement {
+  return el('section', { class: `stage ${id}`, attrs: { 'aria-label': title } }, [
+    el('h2', { class: 'stage-sign' }, [el('span', { class: 'stage-icon', svg: svgInline(icon) }), el('span', { text: title })]),
+    el('div', { class: 'planets' }, [...buttons]),
+  ]);
 }

@@ -1,0 +1,216 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "turbine",
+  "word": "TURBINE",
+  "segments": [
+    {
+      "letter": "T",
+      "normal": {
+        "length": 1300,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 413
+          }
+        ],
+        "platforms": [
+          {
+            "x": 727,
+            "w": 270,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 862,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "N",
+            "x": 862,
+            "y": 126
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "U",
+      "normal": {
+        "length": 1332,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 530,
+            "w": 499,
+            "y": 56
+          }
+        ],
+        "target": {
+          "x": 899,
+          "y": 212
+        },
+        "decoys": [
+          {
+            "letter": "E",
+            "x": 899,
+            "y": 90
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "R",
+      "normal": {
+        "length": 1188,
+        "gaps": [
+          {
+            "x": 420,
+            "w": 115
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 857,
+          "y": 165
+        },
+        "decoys": [
+          {
+            "letter": "U",
+            "x": 857,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "B",
+      "normal": {
+        "length": 1428,
+        "gaps": [
+          {
+            "x": 412,
+            "w": 106
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 843,
+            "w": 285,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 985,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "T",
+            "x": 985,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "I",
+      "normal": {
+        "length": 1460,
+        "gaps": [
+          {
+            "x": 697,
+            "w": 95
+          }
+        ],
+        "stones": [
+          {
+            "x": 383
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 1130,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "N",
+            "x": 1130,
+            "y": 168
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "N",
+      "normal": {
+        "length": 1452,
+        "gaps": [
+          {
+            "x": 413,
+            "w": 95
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 834,
+            "w": 318,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 993,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "B",
+            "x": 993,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1492,
+        "gaps": [
+          {
+            "x": 729,
+            "w": 94
+          }
+        ],
+        "stones": [
+          {
+            "x": 400
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 1161,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "P",
+            "x": 1161,
+            "y": 160
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

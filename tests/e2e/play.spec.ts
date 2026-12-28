@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { autoplay, LEVELS, openGame, openMap, seedSave, state, waitForFinish, watch } from './helpers';
+import { autoplay, LEVELS, openGame, openMap, seedSave, state, TEST_NAME, waitForFinish, watch } from './helpers';
 
 async function startLevel(page: Page, number: number): Promise<void> {
   await openMap(page);
@@ -88,7 +88,7 @@ test('Pause: Knopf, Escape und App-Wechsel halten das Spiel an', async ({ page }
 test('Fortschritt: der Reihe nach frei, nach drei Leveln Pause, nach dem Neuladen noch da', async ({ page }) => {
   await openGame(page);
   await openMap(page);
-  await expect(page.locator('.planet.locked')).toHaveCount(11);
+  await expect(page.locator('.planet.locked')).toHaveCount(16);
 
   // Ein gesperrtes Level startet nicht.
   await page.locator('[data-level="5"]').click();
@@ -105,22 +105,44 @@ test('Fortschritt: der Reihe nach frei, nach drei Leveln Pause, nach dem Neulade
   await page.getByRole('button', { name: 'Pause machen' }).click();
   await expect(page.locator('.sleep')).toBeVisible();
   await page.locator('.sleep').getByRole('button', { name: 'Weiterspielen' }).click();
-  await expect.poll(async () => (await state(page)).level).toBe('LILA');
+  await expect.poll(async () => (await state(page)).level).toBe('UFO');
 
   await page.reload();
   await openMap(page);
   await expect(page.locator('.planet.done')).toHaveCount(3);
-  await expect(page.locator('.planet.locked')).toHaveCount(8);
+  await expect(page.locator('.planet.locked')).toHaveCount(13);
   await expect(page.locator('.planet.current')).toHaveAttribute('data-level', '4');
+});
+
+test('drei Stufen mit Schild: Jede fängt offen an, das nächste Level bleibt in der gespielten Stufe', async ({ page }) => {
+  await seedSave(page, { name: TEST_NAME });
+  await openGame(page);
+  await autoplay(page, 12);
+  await openMap(page);
+  for (const [name, levels] of [['Einfach', 6], ['Mittel', 6], ['Schwer', 6], ['Name', 1]] as const) {
+    const stage = page.getByRole('region', { name, exact: true });
+    await expect(stage.getByRole('heading', { name })).toBeVisible();
+    await expect(stage.locator('.planet')).toHaveCount(levels);
+    await expect(stage.locator('.planet').first()).not.toHaveClass(/locked/);
+    await expect(stage.locator('.planet.locked')).toHaveCount(levels - 1);
+  }
+  await expect(page.locator('.planet.current')).toHaveAttribute('data-level', '1');
+
+  await page.locator('[data-level="7"]').click();
+  await waitForFinish(page);
+  expect(await state(page)).toMatchObject({ level: 'LILA' });
+  await page.locator('.finish').getByRole('button', { name: 'Level wählen' }).click();
+  await expect(page.locator('.planet.current')).toHaveAttribute('data-level', '8');
+  await expect(page.locator('.planet.current')).toBeInViewport();
 });
 
 test('jede Welt hat ihren eigenen Fortschritt, er übersteht das Neuladen', async ({ page }) => {
   await seedSave(page, { done: ['mama', 'oma'] });
   await openGame(page);
   await autoplay(page, 12);
-  // In der Zug-Welt ist noch alles neu: Nur das erste Level ist offen.
+  // In der Zug-Welt ist noch alles neu: Offen ist nur das erste Level jeder Stufe.
   await openMap(page, 'zuege');
-  await expect(page.locator('.planet.locked')).toHaveCount(11);
+  await expect(page.locator('.planet.locked')).toHaveCount(16);
   await expect(page.locator('.planet.current')).toHaveAttribute('data-level', '1');
   await page.locator('[data-level="1"]').click();
   await waitForFinish(page);
@@ -132,7 +154,7 @@ test('jede Welt hat ihren eigenen Fortschritt, er übersteht das Neuladen', asyn
   await page.locator('.overlay:not([hidden])').getByRole('button', { name: 'Level wählen' }).click();
   await page.getByRole('button', { name: 'Startseite' }).click();
   await openMap(page, 'flugzeuge');
-  await expect(page.locator('.planet.locked')).toHaveCount(11);
+  await expect(page.locator('.planet.locked')).toHaveCount(16);
   await page.locator('[data-level="1"]').click();
   await waitForFinish(page);
   expect(await state(page)).toMatchObject({ world: 'flugzeuge', level: 'BUS' });

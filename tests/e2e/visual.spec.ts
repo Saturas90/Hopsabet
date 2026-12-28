@@ -58,11 +58,15 @@ async function checkInside(page: Page, selector: string): Promise<void> {
 
 /**
  * Alle Level sind groß genug, ragen seitlich nicht heraus und lassen sich in die
- * Mitte holen, wo nichts sie verdeckt. Auf sehr kleinen Handys muss man dafür scrollen.
+ * Mitte holen, wo nichts sie verdeckt. Außer auf dem iPad im Hochformat muss man dafür scrollen.
  */
 async function checkPlanets(page: Page): Promise<void> {
-  const small = Object.entries(SIZES).some(([name, size]) => name.startsWith('klein') && size.height === page.viewportSize()?.height);
-  if (!small) await checkInside(page, '.planet, .planet-word svg');
+  // Auf dem iPad sind alle drei Stufen auf einmal zu sehen, im Hochformat auch das Namenslevel.
+  const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
+  if (Math.min(width, height) >= 768) {
+    await page.locator('.map').evaluate((node) => node.scrollTo(0, 0));
+    await checkInside(page, height > width ? '.planet, .planet-word svg, .stage-sign' : '.stage:not(.name) :is(.planet, .planet-word svg, .stage-sign)');
+  }
   const problems = await page.evaluate(() => {
     const found = [...document.querySelectorAll<HTMLElement>('.planet')].flatMap((planet) => {
       planet.scrollIntoView({ block: 'center' });
@@ -73,6 +77,8 @@ async function checkPlanets(page: Page): Promise<void> {
       if (box.width < 64 || box.height < 64) bad.push(`${name}: zu klein`);
       if (box.left < 0 || box.right > window.innerWidth || box.top < 0 || box.bottom > window.innerHeight) bad.push(`${name}: nicht ganz zu sehen`);
       if (!planet.contains(hit)) bad.push(`${name}: verdeckt`);
+      const word = planet.querySelector('.planet-word svg')?.getBoundingClientRect();
+      if (word && (word.left < 0 || word.right > window.innerWidth)) bad.push(`${name}: Wort ragt heraus`);
       return bad;
     });
     document.querySelector('.map')?.scrollTo(0, 0);

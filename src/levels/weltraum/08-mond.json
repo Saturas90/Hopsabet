@@ -1,0 +1,106 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "mond",
+  "word": "MOND",
+  "segments": [
+    {
+      "letter": "M",
+      "normal": {
+        "length": 1156,
+        "gaps": [
+          {
+            "x": 407,
+            "w": 96
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 826,
+          "y": 166
+        },
+        "decoys": [
+          {
+            "letter": "D",
+            "x": 826,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "O",
+      "normal": {
+        "length": 876,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 545,
+          "y": 168
+        },
+        "decoys": [
+          {
+            "letter": "N",
+            "x": 545,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "N",
+      "normal": {
+        "length": 1152,
+        "gaps": [
+          {
+            "x": 396,
+            "w": 97
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 824,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "O",
+            "x": 824,
+            "y": 162
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "D",
+      "normal": {
+        "length": 1028,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 391
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 700,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "M",
+            "x": 700,
+            "y": 167
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

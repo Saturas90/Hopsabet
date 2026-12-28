@@ -1,0 +1,62 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "ufo",
+  "word": "UFO",
+  "segments": [
+    {
+      "letter": "U",
+      "normal": {
+        "length": 1024,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 393
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 393,
+          "y": 135
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "F",
+      "normal": {
+        "length": 1120,
+        "gaps": [
+          {
+            "x": 384,
+            "w": 96
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 432,
+          "y": 144
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "O",
+      "normal": {
+        "length": 884,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 553,
+          "y": 134
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

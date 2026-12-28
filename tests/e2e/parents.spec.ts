@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { WORLD_IDS } from '../../src/core/catalog';
-import { autoplay, openGame, openMap, seedSave, state, waitForFinish } from './helpers';
+import { autoplay, NAME_LEVEL, openGame, openMap, seedSave, state, waitForFinish } from './helpers';
 
 const gate = (page: Page) => page.getByRole('button', { name: 'Elternbereich: drei Sekunden halten' });
 const area = (page: Page) => page.getByRole('region', { name: 'Elternbereich' });
@@ -30,12 +30,12 @@ test('öffnet erst nach drei Sekunden Halten', async ({ page }) => {
   await expect(area(page)).toBeHidden();
 });
 
-test('Name eingeben schaltet in jeder Welt Level 12 frei, bleibt lokal und lässt sich spielen', async ({ page }) => {
+test('Name eingeben schaltet in jeder Welt das Namenslevel frei, bleibt lokal und lässt sich spielen', async ({ page }) => {
   await seedSave(page, { unlockAll: true });
   await openGame(page);
   for (const world of WORLD_IDS) {
     await openMap(page, world);
-    await expect(page.locator('[data-level="12"]')).toHaveClass(/locked/);
+    await expect(page.locator(`[data-level="${NAME_LEVEL}"]`)).toHaveClass(/locked/);
     await page.getByRole('button', { name: 'Startseite' }).click();
   }
 
@@ -48,8 +48,8 @@ test('Name eingeben schaltet in jeder Welt Level 12 frei, bleibt lokal und läss
   await autoplay(page, 12);
   for (const [i, world] of WORLD_IDS.entries()) {
     await openMap(page, world);
-    await expect(page.locator('[data-level="12"]')).not.toHaveClass(/locked/);
-    await page.locator('[data-level="12"]').click();
+    await expect(page.locator(`[data-level="${NAME_LEVEL}"]`)).not.toHaveClass(/locked/);
+    await page.locator(`[data-level="${NAME_LEVEL}"]`).click();
     await waitForFinish(page);
     expect(await state(page)).toMatchObject({ world, level: 'JÖRß' });
     await page.locator('.finish').getByRole('button', { name: 'Level wählen' }).click();

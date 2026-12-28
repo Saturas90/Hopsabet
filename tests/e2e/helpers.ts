@@ -5,8 +5,11 @@ import { type Level, parseLevel } from '../../src/core/level';
 import { solve } from '../../src/core/solver';
 import type { TestState } from '../../src/test-access';
 
-/** Erfundener Name für Level 12, mit Umlaut und ß. */
+/** Erfundener Name für das Namenslevel, mit Umlaut und ß. */
 export const TEST_NAME = 'JÖßI';
+
+/** Platz des Namenslevels: hinter den drei Stufen mit je sechs Leveln. */
+export const NAME_LEVEL = 19;
 
 const dir = new URL('../../src/levels/', import.meta.url);
 

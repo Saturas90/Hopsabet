@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openGame, openMap, seedSave, state, TEST_NAME, watch } from './helpers';
+import { NAME_LEVEL, openGame, openMap, seedSave, state, TEST_NAME, watch } from './helpers';
 
 test('lädt ohne Fehler, ohne fremde Server und ohne Test-Zugang', async ({ page }) => {
   const seen = watch(page);
@@ -42,23 +42,28 @@ test('niedriges Handy: Die Übersicht lässt sich mit dem Finger scrollen, das l
   await seedSave(page, { unlockAll: true, name: TEST_NAME });
   await openGame(page);
   await openMap(page);
-  const last = page.locator('[data-level="12"]');
+  const last = page.locator(`[data-level="${NAME_LEVEL}"]`);
   const map = page.locator('.map');
   await map.evaluate((node) => node.scrollTo(0, 0));
   const bottom = async (): Promise<number> => (await last.boundingBox().then((box) => (box ? box.y + box.height : Infinity)));
   expect(await bottom()).toBeGreaterThan(210);
 
   if (browserName === 'chromium') {
-    // Eine echte Wischgeste. Sie beginnt auf einem Level, wie bei einem Kind.
+    // Echte Wischgesten. Sie beginnen auf einem Level, wie bei einem Kind.
     const session = await page.context().newCDPSession(page);
-    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 300, y: 180 }] });
-    for (let y = 170; y >= 20; y -= 10) {
-      await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 300, y }] });
+    // Bei 19 Leveln reicht einmal Wischen nicht, jedes Mal muss es aber weitergehen.
+    for (let swipe = 0; swipe < 8 && (await bottom()) > 210; swipe++) {
+      const before = await bottom();
+      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 300, y: 180 }] });
+      for (let y = 170; y >= 20; y -= 10) {
+        await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 300, y }] });
+      }
+      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await expect.poll(bottom).toBeLessThan(before);
     }
-    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   } else {
     // Playwright kann im mobilen WebKit weder wischen noch das Mausrad drehen. Hier zählt, dass die Liste nachgibt.
-    await map.evaluate((node) => node.scrollBy(0, 140));
+    await map.evaluate((node) => node.scrollBy(0, node.scrollHeight));
   }
   await expect.poll(bottom).toBeLessThanOrEqual(210);
   // Kein Handgriff im Spiel hält die Wischbewegung auf.

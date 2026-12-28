@@ -1,0 +1,58 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "tuer",
+  "word": "TÜR",
+  "segments": [
+    {
+      "letter": "T",
+      "normal": {
+        "length": 1100,
+        "gaps": [
+          {
+            "x": 399,
+            "w": 89
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 443,
+          "y": 133
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "Ü",
+      "normal": {
+        "length": 888,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 558,
+          "y": 130
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "R",
+      "normal": {
+        "length": 864,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 534,
+          "y": 130
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

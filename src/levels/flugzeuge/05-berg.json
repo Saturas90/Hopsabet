@@ -1,0 +1,81 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "berg",
+  "word": "BERG",
+  "segments": [
+    {
+      "letter": "B",
+      "normal": {
+        "length": 868,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 539,
+          "y": 123
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1108,
+        "gaps": [
+          {
+            "x": 393,
+            "w": 85
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 435,
+          "y": 128
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "R",
+      "normal": {
+        "length": 1008,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 384
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 384,
+          "y": 146
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "G",
+      "normal": {
+        "length": 1036,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 411
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 411,
+          "y": 144
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

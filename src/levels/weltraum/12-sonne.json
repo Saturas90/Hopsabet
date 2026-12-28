@@ -1,0 +1,137 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "sonne",
+  "word": "SONNE",
+  "segments": [
+    {
+      "letter": "S",
+      "normal": {
+        "length": 1128,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 527,
+            "w": 298,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 676,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "N",
+            "x": 676,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "O",
+      "normal": {
+        "length": 1132,
+        "gaps": [
+          {
+            "x": 413,
+            "w": 91
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 804,
+          "y": 160
+        },
+        "decoys": [
+          {
+            "letter": "S",
+            "x": 804,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "N",
+      "normal": {
+        "length": 1184,
+        "gaps": [
+          {
+            "x": 417,
+            "w": 110
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 853,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "O",
+            "x": 853,
+            "y": 158
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "N",
+      "normal": {
+        "length": 1056,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 401
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 727,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "S",
+            "x": 727,
+            "y": 162
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1064,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 414
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 735,
+          "y": 168
+        },
+        "decoys": [
+          {
+            "letter": "N",
+            "x": 735,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

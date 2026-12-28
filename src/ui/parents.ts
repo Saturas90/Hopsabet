@@ -63,12 +63,12 @@ export class ParentsScreen {
       el('header', {}, [el('h1', { text: 'Elternbereich' }), iconButton('close', 'Schließen', 'round', () => this.close())]),
       el('div', { class: 'scroll' }, [
         el('div', { class: 'card' }, [
-          el('label', { text: 'Name des Kindes (Level 12)', attrs: { for: 'child-name' } }),
+          el('label', { text: 'Name des Kindes (letztes Level)', attrs: { for: 'child-name' } }),
           this.nameInput,
           this.namePreview,
           el('p', {
             class: 'note',
-            text: `Der Name ist in jeder Welt das letzte Level. A bis Z, Ä, Ö, Ü und ß, höchstens ${MAX_WORD_LENGTH} Buchstaben. Er bleibt auf diesem Gerät.`,
+            text: `Der Name ist in jeder Welt das letzte Level und sofort offen. A bis Z, Ä, Ö, Ü und ß, höchstens ${MAX_WORD_LENGTH} Buchstaben. Er bleibt auf diesem Gerät.`,
           }),
         ]),
         el('div', { class: 'card' }, [

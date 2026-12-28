@@ -2,7 +2,7 @@ import { IDBFactory } from 'fake-indexeddb';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { letterArt, letterBubbleArt, wordArt } from '../../src/art/glyphs';
 import { ANLAUTE, WORD_PICTURES } from '../../src/art/pictures';
-import { buildNameLevel, levelId, NAME_LEVEL_IDS, WORDS, WORLD_IDS } from '../../src/core/catalog';
+import { buildNameLevel, levelId, LEVELS_PER_STAGE, NAME_LEVEL_IDS, STAGES, WORDS, WORLD_IDS } from '../../src/core/catalog';
 import { LETTERS } from '../../src/core/letters';
 import { clipName, clipUrl } from '../../src/game/audio/clips';
 import { pickFormat } from '../../src/game/audio/recorder';
@@ -90,22 +90,23 @@ describe('Wechselnde Anlautwörter', () => {
 });
 
 describe('Welten', () => {
-  test('jede hat ihre Karte, elf Level und eigene Kennungen', () => {
+  test('jede hat ihre Karte, sechs Level pro Stufe und eigene Kennungen', () => {
     expect(WORLDS.map((w) => w.id)).toEqual(WORLD_IDS);
     for (const { id, theme, levels } of WORLDS) {
       expect(theme.id).toBe(id);
       expect(levels.map((l) => l.word)).toEqual(WORDS[id]);
+      expect(levels).toHaveLength(STAGES.length * LEVELS_PER_STAGE);
     }
     // Der Spielstand merkt sich nur Kennungen: Zwei Level mit derselben würden zusammen als geschafft gelten.
     const ids = [...WORLDS.flatMap((w) => w.levels.map((l) => l.id)), ...Object.values(NAME_LEVEL_IDS)];
-    expect(ids).toHaveLength(36);
+    expect(ids).toHaveLength(57);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
   test('jedes Thema bringt gültige Zeichnungen mit', () => {
     for (const { theme } of WORLDS) {
       const { levelTile, floaters, ...single } = theme.art;
-      const arts = [...Object.values(single), ...(theme.propeller ? [theme.propeller.art] : []), ...floaters, ...Array.from({ length: 12 }, (_, n) => levelTile(n))];
+      const arts = [...Object.values(single), ...(theme.propeller ? [theme.propeller.art] : []), ...floaters, ...Array.from({ length: 19 }, (_, n) => levelTile(n))];
       expect(floaters).toHaveLength(3);
       for (const { w, h, body } of arts) {
         expect(w).toBeGreaterThan(0);

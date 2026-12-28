@@ -1,0 +1,109 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "esel",
+  "word": "ESEL",
+  "segments": [
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1392,
+        "gaps": [
+          {
+            "x": 405,
+            "w": 92
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 830,
+            "w": 260,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 960,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "S",
+            "x": 960,
+            "y": 126
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "S",
+      "normal": {
+        "length": 864,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 535,
+          "y": 168
+        },
+        "decoys": [
+          {
+            "letter": "G",
+            "x": 535,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1160,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 548,
+            "w": 312,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 704,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "A",
+            "x": 704,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "L",
+      "normal": {
+        "length": 888,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 558,
+          "y": 164
+        },
+        "decoys": [
+          {
+            "letter": "S",
+            "x": 558,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

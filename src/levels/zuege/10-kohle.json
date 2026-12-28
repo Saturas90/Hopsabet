@@ -1,0 +1,136 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "kohle",
+  "word": "KOHLE",
+  "segments": [
+    {
+      "letter": "K",
+      "normal": {
+        "length": 860,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 529,
+          "y": 158
+        },
+        "decoys": [
+          {
+            "letter": "O",
+            "x": 529,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "O",
+      "normal": {
+        "length": 1124,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 557,
+            "w": 265,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 689,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "H",
+            "x": 689,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "H",
+      "normal": {
+        "length": 1420,
+        "gaps": [
+          {
+            "x": 417,
+            "w": 107
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 828,
+            "w": 292,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 974,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "E",
+            "x": 974,
+            "y": 126
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "L",
+      "normal": {
+        "length": 856,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 527,
+          "y": 164
+        },
+        "decoys": [
+          {
+            "letter": "K",
+            "x": 527,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1152,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 552,
+            "w": 297,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 700,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "U",
+            "x": 700,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

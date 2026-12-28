@@ -32,16 +32,26 @@ Kurz notiert: was entschieden wurde und warum.
 
 - **„Züge“ ist eine zweite Welt neben dem Weltraum, kein Ersatz.** Die Level und der Spielstand vom Weltraum bleiben, wie sie waren. Jede Welt hat ihren eigenen Fortschritt, ihr erstes Level ist immer offen.
 - **Eine Bildkarte pro Welt auf dem Startbild ersetzt den Startknopf.** So wählt das Kind ohne Lesen und ohne zusätzlichen Schritt.
-- **Elf Zug-Wörter plus Name, also zwölf Level wie im Weltraum.** Die Schwierigkeit steigt genauso, falsche Buchstaben gibt es ab Level 4.
+- **Elf Zug-Wörter plus Name, also zwölf Level wie im Weltraum.** Die Schwierigkeit steigt genauso. (Inzwischen sind es mehr, siehe „Stufen“.)
 - **Wortwahl:** nur Wörter, deren Buchstaben alle ein Anlautbild haben, und möglichst so geschrieben, wie man sie spricht. Deshalb LOK statt LOKOMOTIVE (V) und keine BRÜCKE oder SCHIENE (C).
 - **Figur: Pfiff**, eine kleine lila Dampflok. Frei erfunden, und bewusst nicht blau, grün oder rot wie bekannte Lok-Figuren.
 - **Waggons sind Plattformen.** Sie stehen auf dem Nebengleis: Die Lok fährt davor vorbei oder springt aufs Dach. Die Regeln im Kern sind dieselben.
-- **„Flugzeuge“ ist die dritte Welt**, im selben Umfang: elf Wörter plus Name, falsche Buchstaben ab Level 4, eigener Fortschritt.
+- **„Flugzeuge“ ist die dritte Welt**, im selben Umfang und mit eigenem Fortschritt.
 - **Wortwahl bei den Flugzeugen:** wieder nur Buchstaben mit Anlautbild und Wörter, die man schreibt, wie man sie spricht. Deshalb kein JET (klingt wie „Dschet“), kein HUBSCHRAUBER und kein COCKPIT (C). BUS ist der Flughafenbus, WIND der Windsack, TREPPE die Fluggasttreppe.
 - **Figur: Surri**, ein kleines türkises Propellerflugzeug mit gelben Flügeln. Frei erfunden, und bewusst nicht rot-weiß oder orange wie bekannte Flugzeug-Figuren.
 - **Morgenhimmel statt Tageslicht**, damit sich die Flugzeug-Welt auf den ersten Blick von der Zug-Welt unterscheidet.
 - **Wolken sind Plattformen.** Sie haben eine Umrisslinie, die Wolken am Himmel nicht. So ist klar, worauf man landen kann.
 - **Das Namenslevel sieht in jeder Welt anders aus**, gebaut wird es weiter auf dem Gerät.
+
+## Stufen
+
+- **18 Level pro Welt in drei Stufen zu je sechs**, dazu der Name. Die elf Wörter von vorher sind einsortiert, sieben neue kommen pro Welt dazu. Geschaffte Level bleiben geschafft, denn der Spielstand merkt sich Wörter und keine Nummern.
+- **Der Unterschied ist spielerisch klar:** Einfach hat keine falschen Buchstaben, Mittel hat welche, Schwer hat längere Wörter und mehrere Hindernisse hintereinander. Vorher kamen falsche Buchstaben ab Level 4, jetzt ab Level 7.
+- **Das erste Level jeder Stufe ist immer offen.** Sonst wäre die Wahl der Schwierigkeit nur zu sehen, aber nicht zu benutzen. Innerhalb einer Stufe geht es der Reihe nach.
+- **Das Namenslevel ist offen, sobald ein Name eingetragen ist.** Hinter 18 Leveln käme es zu spät.
+- **Jede Stufe hat ein Schild mit Farbe, Treppe und Wort.** Die Treppe mit einer, zwei oder drei Stufen versteht auch, wer noch nicht liest.
+- **Hervorgehoben wird das nächste Level der Stufe, in der zuletzt gespielt wurde**, nicht das erste offene der ganzen Welt.
+- **Neue Wörter:** wieder nur Buchstaben mit Anlautbild. KOHLE, BAHNHOF, UHR und DROHNE haben ein stummes H. Das ist eine Ausnahme von „schreiben, wie man spricht“, dafür kennt und erkennt das Kind sie. Kein ALIEN, STERN, TOWER oder SCHAFFNER.
 
 ## Darstellung und Ton
 
@@ -59,7 +69,7 @@ Kurz notiert: was entschieden wurde und warum.
 - **Zu jedem Buchstaben gibt es drei bis fünf Anlautwörter, die sich zufällig abwechseln** (Ä, Ö und Ü: zwei). Alle Wörter kommen dran, bevor sich eines wiederholt, und nie eines zweimal nacheinander. Das Bild zum Anhören zeigt immer das angesagte Wort. Nach einem Fehlversuch bleibt das Wort gleich, denn das Kind sucht noch denselben Buchstaben. Das Wort des Levels kommt nicht vor, sonst wäre es verraten. Gibt es eine eigene Aufnahme, bleibt es beim ersten Wort, neben dem sie im Elternbereich steht.
 - **Anlautwörter mit kurzem und langem Vokal sind nur bei A und Ä gemischt** (Affe, Ameise). Bei E, I, O, U, Ö und Ü klingt jedes Wort am Anfang wie der lange Laut, der auch angesagt wird. Deshalb kein ENTE und kein INSEL. Wörter mit Au, Ei, Sch, St und Sp am Anfang fallen weg, weil sie anders klingen.
 - **Hochformat und Querformat funktionieren beide.** Ein Hinweis „bitte drehen“ wäre für das Kind nicht verständlich.
-- **Level werden der Reihe nach frei.** Im Elternbereich lassen sich alle auf einmal freischalten.
+- **Level werden innerhalb ihrer Stufe der Reihe nach frei.** Im Elternbereich lassen sich alle auf einmal freischalten.
 
 ## App, Offline und Tests
 

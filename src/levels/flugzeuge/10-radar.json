@@ -1,0 +1,136 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "radar",
+  "word": "RADAR",
+  "segments": [
+    {
+      "letter": "R",
+      "normal": {
+        "length": 1388,
+        "gaps": [
+          {
+            "x": 420,
+            "w": 96
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 820,
+            "w": 268,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 954,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "A",
+            "x": 954,
+            "y": 126
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 1156,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 538,
+            "w": 316,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 696,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "Z",
+            "x": 696,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "D",
+      "normal": {
+        "length": 860,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 530,
+          "y": 166
+        },
+        "decoys": [
+          {
+            "letter": "S",
+            "x": 530,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 1116,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 544,
+            "w": 271,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 679,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "R",
+            "x": 679,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "R",
+      "normal": {
+        "length": 868,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 537,
+          "y": 165
+        },
+        "decoys": [
+          {
+            "letter": "A",
+            "x": 537,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

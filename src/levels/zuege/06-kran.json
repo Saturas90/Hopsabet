@@ -1,0 +1,77 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "kran",
+  "word": "KRAN",
+  "segments": [
+    {
+      "letter": "K",
+      "normal": {
+        "length": 1100,
+        "gaps": [
+          {
+            "x": 407,
+            "w": 89
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 451,
+          "y": 129
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "R",
+      "normal": {
+        "length": 1028,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 413
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 413,
+          "y": 144
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 888,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 559,
+          "y": 122
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "N",
+      "normal": {
+        "length": 888,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 557,
+          "y": 131
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "opa",
+  "word": "OPA",
+  "segments": [
+    {
+      "letter": "O",
+      "normal": {
+        "length": 860,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 531,
+          "y": 126
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "P",
+      "normal": {
+        "length": 1108,
+        "gaps": [
+          {
+            "x": 406,
+            "w": 86
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 449,
+          "y": 134
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 1096,
+        "gaps": [
+          {
+            "x": 403,
+            "w": 86
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 446,
+          "y": 134
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

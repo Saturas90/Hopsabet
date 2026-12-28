@@ -1,6 +1,7 @@
 import { MORE_ANLAUT_PICTURES as more } from './anlaut-pictures';
 import { curve, eye, face, INK, pic } from './pic';
 import { PLANE_WORD_PICTURES as plane } from './plane-pictures';
+import { SPACE_WORD_PICTURES as space } from './space-pictures';
 import type { Art } from './svg';
 import { TRAIN_WORD_PICTURES as train } from './train-pictures';
 
@@ -376,6 +377,12 @@ export const WORD_PICTURES: Readonly<Partial<Record<string, Art>>> = {
   tomate,
   nase,
   rose,
+  ufo: more.ufo,
+  mond: more.mond,
+  sonne,
+  rakete,
+  ...space,
+  uhr,
   ...train,
   wolke,
   ...plane,

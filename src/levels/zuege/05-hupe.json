@@ -1,0 +1,82 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "hupe",
+  "word": "HUPE",
+  "segments": [
+    {
+      "letter": "H",
+      "normal": {
+        "length": 988,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 387
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 387,
+          "y": 146
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "U",
+      "normal": {
+        "length": 876,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 547,
+          "y": 129
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "P",
+      "normal": {
+        "length": 1104,
+        "gaps": [
+          {
+            "x": 416,
+            "w": 86
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 459,
+          "y": 145
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1112,
+        "gaps": [
+          {
+            "x": 399,
+            "w": 90
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 444,
+          "y": 143
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

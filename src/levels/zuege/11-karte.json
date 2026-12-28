@@ -1,0 +1,141 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "karte",
+  "word": "KARTE",
+  "segments": [
+    {
+      "letter": "K",
+      "normal": {
+        "length": 1148,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 532,
+            "w": 316,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 690,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "R",
+            "x": 690,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 880,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 549,
+          "y": 163
+        },
+        "decoys": [
+          {
+            "letter": "R",
+            "x": 549,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "R",
+      "normal": {
+        "length": 1408,
+        "gaps": [
+          {
+            "x": 381,
+            "w": 95
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 812,
+            "w": 296,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 960,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "T",
+            "x": 960,
+            "y": 126
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "T",
+      "normal": {
+        "length": 864,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 534,
+          "y": 162
+        },
+        "decoys": [
+          {
+            "letter": "E",
+            "x": 534,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1380,
+        "gaps": [
+          {
+            "x": 380,
+            "w": 96
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 790,
+            "w": 290,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 935,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "R",
+            "x": 935,
+            "y": 126
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

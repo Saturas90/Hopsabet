@@ -8,7 +8,19 @@ function icon(body: string): Art {
 const line = (d: string, width = 7): string =>
   `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
+/** Drei Stufen einer Treppe, die ersten `filled` ausgefüllt. So ist die Schwierigkeit ohne Lesen zu sehen. */
+const steps = (filled: number): Art =>
+  icon(
+    [0, 1, 2]
+      .map((i) => `<rect x="${5 + i * 19}" y="${40 - i * 15}" width="16" height="${18 + i * 15}" rx="4" fill="currentColor"${i < filled ? '' : ' opacity=".28"'}/>`)
+      .join(''),
+  );
+
 export const ICONS = {
+  einfach: steps(1),
+  mittel: steps(2),
+  schwer: steps(3),
+  child: icon('<circle cx="32" cy="20" r="13" fill="currentColor"/><path d="M10 58C10 44 19 37 32 37S54 44 54 58Z" fill="currentColor"/>'),
   play: icon('<path d="M20 13C20 9 24 7 27 9L52 28C55 30 55 34 52 36L27 55C24 57 20 55 20 51Z" fill="currentColor"/>'),
   pause: icon('<rect x="16" y="12" width="12" height="40" rx="5" fill="currentColor"/><rect x="36" y="12" width="12" height="40" rx="5" fill="currentColor"/>'),
   next: icon(line('M12 32H50M34 14L52 32L34 50', 9)),

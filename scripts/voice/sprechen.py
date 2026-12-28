@@ -35,8 +35,11 @@ SOUNDS_LIKE = {
     "wie Iglu": {"wie iglo"},
     "wie Sofa": {"wieso fa"},
 }
-# So geschrieben spricht die Stimme den Vokal nach "wie" richtig.
+# So geschrieben spricht die Stimme den Vokal richtig.
 SPELLED = {
+    "Mond": "Moohnd",
+    "Ufo": "Uhfo",
+    "Uhr": "Uur",
     "wie Hase": "wie Haase",
     "wie Mond": "wie Moohnd",
     "wie Uhu": "wie Uuhu",

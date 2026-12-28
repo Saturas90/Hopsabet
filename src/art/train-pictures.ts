@@ -113,6 +113,50 @@ const gueterzug = pic(
     `<g transform="translate(57 28.500) scale(.43)">${steamEngine}</g>`,
 );
 
+/** Frachtkiste aus Holz. */
+const kiste = pic(
+  '<rect x="6" y="14" width="88" height="80" rx="5" fill="#d99a55"/><path d="M6 34H94M6 54H94M6 74H94" stroke="#a96b30" stroke-width="3"/><path d="M20 80L80 28" stroke="#a96b30" stroke-width="17"/><path d="M20 80L80 28" stroke="#eab574" stroke-width="12"/>' +
+    '<path d="M12 20H88V88H12Z" fill="none" stroke="#a96b30" stroke-width="15" stroke-linejoin="round"/><path d="M12 20H88V88H12Z" fill="none" stroke="#eab574" stroke-width="11" stroke-linejoin="round"/>' +
+    '<g fill="#6b3f22"><circle cx="12" cy="20" r="2.600"/><circle cx="88" cy="20" r="2.600"/><circle cx="12" cy="88" r="2.600"/><circle cx="88" cy="88" r="2.600"/><circle cx="50" cy="20" r="2.600"/><circle cx="50" cy="88" r="2.600"/><circle cx="12" cy="54" r="2.600"/><circle cx="88" cy="54" r="2.600"/></g>',
+);
+
+const lump = (x: number, y: number, s: number): string =>
+  `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-20 4L-13 -13L4 -18L19 -8L20 9L6 18L-12 16Z" fill="#3b3658"/><path d="M-13 -13L4 -18L19 -8L3 -3Z" fill="#6f6992"/><path d="M-20 4L-13 -13L3 -3L-3 17L-12 16Z" fill="#4f4970"/></g>`;
+
+/** Kohlehaufen mit Schaufel. */
+const kohle = pic(
+  '<path d="M86 6L62 56" stroke="#c97b3d" stroke-width="7" stroke-linecap="round"/><path d="M78 4L95 12" stroke="#e4573d" stroke-width="8" stroke-linecap="round"/><path d="M52 48L74 58L66 82L40 74Z" fill="#b9c6d6"/>' +
+    `<ellipse cx="50" cy="93" rx="48" ry="6" fill="${INK}" opacity=".25"/>${lump(38, 40, 0.8)}${lump(25, 58, 0.95)}${lump(54, 60, 1)}${lump(16, 80, 0.92)}${lump(47, 80, 1.05)}${lump(79, 79, 1)}`,
+);
+
+/** Fahrkarte mit Lok, an einer Ecke gelocht. */
+const karte = pic(
+  '<g transform="rotate(-10 50 50)"><path d="M2 26H98V42A8 8 0 0 0 98 58V76H2V58A8 8 0 0 0 2 42Z" fill="#ffe08a" stroke="#d99a1c" stroke-width="3" stroke-linejoin="round"/><path d="M72 30V73" stroke="#d99a1c" stroke-width="3" stroke-dasharray="4 5"/>' +
+    `<g transform="translate(12 29) scale(.46)">${steamEngine}</g><circle cx="85" cy="40" r="5" fill="#46536e"/><path d="M79 54H91M79 62H91M79 69H87" stroke="#b9791a" stroke-width="3.500" stroke-linecap="round"/></g>`,
+);
+
+/** Schaffnermütze. */
+const muetze = pic(
+  '<path d="M4 38C4 20 26 10 50 10S96 20 96 38C96 47 86 52 78 54H22C14 52 4 47 4 38Z" fill="#33508f"/><path d="M96 38C96 47 86 52 78 54H22C40 48 72 44 86 22C92 26 96 32 96 38Z" fill="#26365c"/><path d="M18 30C24 23 32 19 42 18" fill="none" stroke="#7f9ddb" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M20 50H80V70H20Z" fill="#e4362f"/><path d="M20 66H80" stroke="#ffc83d" stroke-width="4"/><path d="M14 70C34 62 66 62 86 70C92 78 84 88 76 87C62 80 38 80 24 87C16 88 8 78 14 70Z" fill="#1d2440"/><path d="M26 76C40 71 60 71 74 76" fill="none" stroke="#5f6d9c" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="50" cy="45" r="13" fill="#ffc83d"/><circle cx="50" cy="45" r="8.500" fill="#e39a1c"/><path d="M50 38.500L52 43L57 43.500L53 46.500L54.500 51L50 48.500L45.500 51L47 46.500L43 43.500L48 43Z" fill="#fff6cf"/>',
+);
+
+/** Flügelsignal auf „Fahrt“, dazu das grüne Licht. */
+const signal = pic(
+  '<path d="M66 8V94" stroke="#46536e" stroke-width="8" stroke-linecap="round"/><path d="M52 95H82" stroke="#6b7690" stroke-width="8" stroke-linecap="round"/><path d="M58 60H74M58 72H74M58 84H74" stroke="#8b98b8" stroke-width="3.500"/>' +
+    '<g transform="translate(0 6) rotate(20 66 24)"><rect x="8" y="16" width="62" height="16" rx="3" fill="#e4362f"/><rect x="14" y="21" width="46" height="6" rx="2" fill="#fff"/><circle cx="13" cy="24" r="12" fill="#e4362f"/><circle cx="13" cy="24" r="6" fill="#fff"/></g><circle cx="66" cy="30" r="6" fill="#ffc83d"/>' +
+    `<rect x="68" y="38" width="20" height="24" rx="6" fill="#2f3354"/><circle cx="78" cy="50" r="7" fill="#3fd07a"/><circle cx="76" cy="47.500" r="2" fill="#fff"/>${curve('M92 42L97 38M93 51H98M92 59L97 63', '#3fd07a', 3.5)}`,
+);
+
+/** Bahnhofsgebäude mit Uhr, davor das Gleis. */
+const bahnhof = pic(
+  '<rect x="4" y="44" width="92" height="38" fill="#f2c48a"/><path d="M0 46L10 30H90L100 46Z" fill="#c43f2a"/><rect x="31" y="22" width="38" height="60" fill="#ffdcae"/><path d="M26 25L50 4L74 25Z" fill="#e4573d" stroke="#c43f2a" stroke-width="2.500" stroke-linejoin="round"/>' +
+    `<circle cx="50" cy="35" r="11" fill="#fff" stroke="#46536e" stroke-width="3.500"/>${curve('M50 28.500V35L54.500 38', INK, 3)}<path d="M40 82V64A10 10 0 0 1 60 64V82Z" fill="#8a5434"/><path d="M50 55V82" stroke="#6b3f22" stroke-width="2.500"/>` +
+    '<g fill="#8fd3ff" stroke="#fff" stroke-width="2.500"><rect x="9" y="54" width="8" height="16"/><rect x="21" y="54" width="8" height="16"/><rect x="71" y="54" width="8" height="16"/><rect x="83" y="54" width="8" height="16"/></g>' +
+    '<rect y="81" width="100" height="6" fill="#b9c6d6"/><path d="M8 90V98M24 90V98M40 90V98M56 90V98M72 90V98M88 90V98" stroke="#8a5434" stroke-width="6"/><path d="M0 92H100" stroke="#6b7690" stroke-width="4"/>',
+);
+
 export const TRAIN_WORD_PICTURES = {
   lok,
   zug,
@@ -125,4 +169,10 @@ export const TRAIN_WORD_PICTURES = {
   koffer,
   laterne,
   gueterzug,
+  kiste,
+  kohle,
+  karte,
+  muetze,
+  signal,
+  bahnhof,
 } satisfies Readonly<Record<string, Art>>;

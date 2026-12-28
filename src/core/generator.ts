@@ -48,7 +48,7 @@ interface Difficulty {
   readonly lure?: boolean;
 }
 
-/** Schwierigkeit 1 bis 11, eine pro Level. Falsche Buchstaben gibt es ab 4. */
+/** Schwierigkeit 1 bis 11. Welches Level welche hat, steht in STAGES im Katalog. Falsche Buchstaben gibt es ab 4. */
 const DIFFICULTIES: readonly Difficulty[] = [
   { shapes: [['none', 'hop']], gap: [80, 90], minWindow: 34 },
   { shapes: [['gap', 'over'], ['none', 'hop']], gap: [80, 90], minWindow: 34 },

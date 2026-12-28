@@ -109,7 +109,7 @@ export interface Theme {
     readonly floaters: readonly Art[];
     /** Hintergrund der Bildkarte auf dem Startbild, 250 × 200. Die Figur steht davor. */
     readonly card: Art;
-    /** Bild für ein Level in der Übersicht, n = 0 bis 11. */
+    /** Bild für ein Level in der Übersicht, n zählt ab 0 durch alle Stufen. */
     readonly levelTile: (n: number) => Art;
   };
 }

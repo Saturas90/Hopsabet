@@ -77,6 +77,6 @@ Felder einer Fassung (`normal` und `easy`):
 
 ## Eigene Level prüfen
 
-Datei nach `src/levels/<welt>/` legen und `npm test` ausführen. Die Tests prüfen jede Datei in diesen Ordnern. `tests/unit/generator.test.ts` erwartet dabei pro Welt die elf Wörter aus `src/core/catalog.ts`. Wer die Wortliste ändert, ändert sie dort mit.
+Datei nach `src/levels/<welt>/` legen und `npm test` ausführen. Die Tests prüfen jede Datei in diesen Ordnern. `tests/unit/generator.test.ts` erwartet dabei pro Welt die 18 Wörter aus `src/core/catalog.ts`. Wer die Wortliste ändert, ändert sie dort mit.
 
 `npm run levels` schreibt alle mitgelieferten Level neu. Eigene Änderungen an diesen Dateien gehen dabei verloren.

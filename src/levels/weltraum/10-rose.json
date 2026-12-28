@@ -1,0 +1,120 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "rose",
+  "word": "ROSE",
+  "segments": [
+    {
+      "letter": "R",
+      "normal": {
+        "length": 884,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 555,
+          "y": 159
+        },
+        "decoys": [
+          {
+            "letter": "Z",
+            "x": 555,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "O",
+      "normal": {
+        "length": 1124,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 542,
+            "w": 280,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 682,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "R",
+            "x": 682,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "S",
+      "normal": {
+        "length": 1416,
+        "gaps": [
+          {
+            "x": 415,
+            "w": 106
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 846,
+            "w": 269,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 980,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "M",
+            "x": 980,
+            "y": 126
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1384,
+        "gaps": [
+          {
+            "x": 405,
+            "w": 105
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 820,
+            "w": 264,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 952,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "R",
+            "x": 952,
+            "y": 126
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

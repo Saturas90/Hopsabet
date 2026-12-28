@@ -4,11 +4,15 @@ Ein Lern-Jump-'n'-Run für Kinder, die noch nicht lesen können. Die Figur läuf
 
 **Spielen: https://saturas90.github.io/Hopsabet/**
 
-Auf dem Startbild wählt das Kind mit einer Bildkarte seine Welt. Jede hat zwölf Level, die langsam schwerer werden, und ihren eigenen Fortschritt:
+Auf dem Startbild wählt das Kind mit einer Bildkarte seine Welt. Jede hat 18 Level in drei Stufen, danach den Namen des Kindes als eigenes Level, und ihren eigenen Fortschritt:
 
-- **Weltraum** mit Lumi: MAMA, OMA, LAMA, LILA, PAPA, OPA, SALAMI, ESEL, TOMATE, NASE, ROSE und der Name des Kindes.
-- **Züge** mit der kleinen Lok Pfiff: LOK, ZUG, RAD, HUPE, KRAN, AMPEL, WAGEN, TUNNEL, KOFFER, LATERNE, GÜTERZUG und der Name des Kindes.
-- **Flugzeuge** mit dem Propellerflugzeug Surri: BUS, WIND, HELM, MÖWE, WOLKE, PILOT, MOTOR, FLÜGEL, TREPPE, TURBINE, FLUGZEUG und der Name des Kindes.
+| | Weltraum mit Lumi | Züge mit der Lok Pfiff | Flugzeuge mit dem Propellerflugzeug Surri |
+| --- | --- | --- | --- |
+| **Einfach** | MAMA, OMA, OPA, UFO, PAPA, LAMA | LOK, ZUG, RAD, UHR, HUPE, KRAN | BUS, TÜR, WIND, HELM, BERG, MÖWE |
+| **Mittel** | LILA, MOND, NASE, ROSE, ESEL, SONNE | AMPEL, WAGEN, KISTE, KOHLE, KARTE, MÜTZE | WOLKE, PILOT, MOTOR, RADAR, INSEL, ADLER |
+| **Schwer** | KOMET, TOMATE, SALAMI, PLANET, RAKETE, ROBOTER | TUNNEL, KOFFER, SIGNAL, LATERNE, BAHNHOF, GÜTERZUG | FLÜGEL, DROHNE, TREPPE, TURBINE, FLUGZEUG, PROPELLER |
+
+In „Einfach“ gibt es nur richtige Buchstaben, ab „Mittel“ hängen auch falsche in der Luft, „Schwer“ hat längere Wörter und mehr Hindernisse. Das erste Level jeder Stufe ist immer offen, die übrigen werden der Reihe nach frei.
 
 Kein Game Over, keine Leben, keine Zeit. Kein Konto, keine Werbung, kein Tracking.
 
@@ -33,7 +37,7 @@ Auf dem iPad haben Safari und das Symbol auf dem Home-Bildschirm getrennte Speic
 
 Auf dem Startbild den Knopf mit den zwei Figuren oben rechts **drei Sekunden gedrückt halten**.
 
-- **Name des Kindes:** wird in jeder Welt zu Level 12. Möglich sind A bis Z, Ä, Ö, Ü und ß, höchstens 16 Buchstaben.
+- **Name des Kindes:** wird in jeder Welt zum letzten Level und ist sofort offen. Möglich sind A bis Z, Ä, Ö, Ü und ß, höchstens 16 Buchstaben.
 - **Eigene Laute aufnehmen:** Mikrofon antippen, den Laut sprechen („mmm“, nicht „Em“), noch einmal antippen. Die Aufnahme ersetzt die Sprachausgabe für diesen Buchstaben, der Papierkorb löscht sie wieder.
 - **Alle Level freischalten** oder den **Fortschritt zurücksetzen**.
 
@@ -69,7 +73,7 @@ Jeder Push auf `main` startet die CI. Ist sie grün, veröffentlicht der Workflo
 
 ### Level ändern
 
-Das Format steht in [docs/LEVELFORMAT.md](docs/LEVELFORMAT.md). Die Wortlisten stehen in `WORDS` in `src/core/catalog.ts`, `npm run levels` erzeugt daraus die Dateien in `src/levels/`. Zu jedem Wort gehört ein Bild in `src/art/pictures.ts`, `train-pictures.ts` oder `plane-pictures.ts`. `npm test` prüft, ob jedes Segment lösbar ist.
+Das Format steht in [docs/LEVELFORMAT.md](docs/LEVELFORMAT.md). Die Wortlisten stehen in `WORDS` in `src/core/catalog.ts`, `npm run levels` erzeugt daraus die Dateien in `src/levels/`. Welche Schwierigkeit die Level einer Stufe haben, steht dort in `STAGES`. Zu jedem Wort gehört ein Bild in `src/art/pictures.ts`, `space-pictures.ts`, `train-pictures.ts` oder `plane-pictures.ts`. `npm test` prüft, ob jedes Segment lösbar ist.
 
 Neue Wörter brauchen eine Ansage, sonst schlägt `npm test` fehl. Wie sie entsteht, steht in [scripts/voice/README.md](scripts/voice/README.md).
 
@@ -82,7 +86,7 @@ Ein Thema besteht aus Farben und Zeichnungen: Figur, Boden, Himmel, Hindernisse,
 **Neue Welt hinzufügen:**
 
 1. Einen Ordner aus `src/theme/` kopieren, zum Beispiel nach `src/theme/ocean/`, und anpassen.
-2. In `src/core/catalog.ts` elf Wörter unter einer neuen Kennung in `WORDS` eintragen, dazu eine Kennung für das Namenslevel.
+2. In `src/core/catalog.ts` 18 Wörter (sechs pro Stufe) unter einer neuen Kennung in `WORDS` eintragen, dazu eine Kennung für das Namenslevel.
 3. Wortbilder zeichnen, dann `npm run levels` ausführen.
 4. Die Welt in `src/worlds.ts` anhängen. Das Startbild zeigt dann eine weitere Karte, und alle Karten werden so klein, dass sie nebeneinander passen (im Hochformat untereinander).
 

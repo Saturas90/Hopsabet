@@ -1,0 +1,128 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "ampel",
+  "word": "AMPEL",
+  "segments": [
+    {
+      "letter": "A",
+      "normal": {
+        "length": 876,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 547,
+          "y": 163
+        },
+        "decoys": [
+          {
+            "letter": "S",
+            "x": 547,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "M",
+      "normal": {
+        "length": 1160,
+        "gaps": [
+          {
+            "x": 411,
+            "w": 96
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 832,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "L",
+            "x": 832,
+            "y": 159
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "P",
+      "normal": {
+        "length": 872,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 541,
+          "y": 168
+        },
+        "decoys": [
+          {
+            "letter": "L",
+            "x": 541,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1152,
+        "gaps": [
+          {
+            "x": 404,
+            "w": 98
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 821,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "P",
+            "x": 821,
+            "y": 166
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "L",
+      "normal": {
+        "length": 1128,
+        "gaps": [
+          {
+            "x": 392,
+            "w": 93
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 799,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "M",
+            "x": 799,
+            "y": 160
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

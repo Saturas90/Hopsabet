@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { levelId, WORDS, WORLD_IDS } from '../../src/core/catalog';
+import { difficultyAt, levelId, LEVELS_PER_STAGE, STAGES, WORDS, WORLD_IDS } from '../../src/core/catalog';
 import { buildLevel } from '../../src/core/generator';
 import { looksSimilar } from '../../src/core/letters';
 import { parseLevel } from '../../src/core/level';
@@ -7,10 +7,17 @@ import { checkLevel } from '../../src/core/solver';
 import { LEVELS } from '../../src/levels';
 
 describe('mitgelieferte Level', () => {
-  test.each(WORLD_IDS)('%s: genau die elf Wörter in der richtigen Reihenfolge', (world) => {
-    expect(WORDS[world]).toHaveLength(11);
+  test.each(WORLD_IDS)('%s: genau die 18 Wörter in der richtigen Reihenfolge', (world) => {
+    expect(WORDS[world]).toHaveLength(18);
     expect(LEVELS[world].map((l) => l.word)).toEqual([...WORDS[world]]);
     expect(LEVELS[world].map((l) => l.id)).toEqual(WORDS[world].map(levelId));
+  });
+
+  test('drei Stufen mit je sechs Leveln, die nie leichter werden', () => {
+    expect(STAGES.map((stage) => stage.difficulties.length)).toEqual([LEVELS_PER_STAGE, LEVELS_PER_STAGE, LEVELS_PER_STAGE]);
+    const all = Array.from({ length: 18 }, (_, i) => difficultyAt(i));
+    expect(all).toEqual([...all].sort((a, b) => a - b));
+    expect(() => difficultyAt(18)).toThrow();
   });
 
   test('die Kennungen kommen ohne Umlaute aus', () => {
@@ -18,10 +25,10 @@ describe('mitgelieferte Level', () => {
     expect(levelId('STRAßE')).toBe('strasse');
   });
 
-  test.each(WORLD_IDS)('%s: Level 1 bis 3 haben keine falschen Buchstaben, ab Level 4 hat jedes Segment welche auf anderer Höhe', (world) => {
+  test.each(WORLD_IDS)('%s: In „Einfach“ gibt es keine falschen Buchstaben, ab „Mittel“ hat jedes Segment welche auf anderer Höhe', (world) => {
     LEVELS[world].forEach((level, i) => {
       for (const { normal, letter } of level.segments) {
-        if (i < 3) {
+        if (i < LEVELS_PER_STAGE) {
           expect(normal.decoys).toEqual([]);
           continue;
         }

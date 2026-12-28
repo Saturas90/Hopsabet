@@ -1,0 +1,144 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "komet",
+  "word": "KOMET",
+  "segments": [
+    {
+      "letter": "K",
+      "normal": {
+        "length": 1148,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 541,
+            "w": 307,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 694,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "W",
+            "x": 694,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "O",
+      "normal": {
+        "length": 1392,
+        "gaps": [
+          {
+            "x": 404,
+            "w": 111
+          }
+        ],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 823,
+            "w": 269,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 957,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "K",
+            "x": 957,
+            "y": 126
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "M",
+      "normal": {
+        "length": 1336,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 539,
+            "w": 495,
+            "y": 56
+          }
+        ],
+        "target": {
+          "x": 904,
+          "y": 212
+        },
+        "decoys": [
+          {
+            "letter": "I",
+            "x": 904,
+            "y": 90
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1072,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 420
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 743,
+          "y": 165
+        },
+        "decoys": [
+          {
+            "letter": "O",
+            "x": 743,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "T",
+      "normal": {
+        "length": 1080,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 416
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 751,
+          "y": 162
+        },
+        "decoys": [
+          {
+            "letter": "E",
+            "x": 751,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

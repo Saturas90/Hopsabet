@@ -1,0 +1,137 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "muetze",
+  "word": "MÜTZE",
+  "segments": [
+    {
+      "letter": "M",
+      "normal": {
+        "length": 1064,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 405
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 735,
+          "y": 159
+        },
+        "decoys": [
+          {
+            "letter": "Ü",
+            "x": 735,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "Ü",
+      "normal": {
+        "length": 1136,
+        "gaps": [
+          {
+            "x": 395,
+            "w": 110
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 806,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "R",
+            "x": 806,
+            "y": 163
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "T",
+      "normal": {
+        "length": 1036,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 387
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 705,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "M",
+            "x": 705,
+            "y": 160
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "Z",
+      "normal": {
+        "length": 1104,
+        "gaps": [],
+        "stones": [],
+        "platforms": [
+          {
+            "x": 535,
+            "w": 267,
+            "y": 92
+          }
+        ],
+        "target": {
+          "x": 668,
+          "y": 126
+        },
+        "decoys": [
+          {
+            "letter": "U",
+            "x": 668,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1156,
+        "gaps": [
+          {
+            "x": 403,
+            "w": 100
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 825,
+          "y": 164
+        },
+        "decoys": [
+          {
+            "letter": "U",
+            "x": 825,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}

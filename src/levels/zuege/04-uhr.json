@@ -1,0 +1,62 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "uhr",
+  "word": "UHR",
+  "segments": [
+    {
+      "letter": "U",
+      "normal": {
+        "length": 1108,
+        "gaps": [
+          {
+            "x": 396,
+            "w": 95
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 443,
+          "y": 132
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "H",
+      "normal": {
+        "length": 1024,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 385
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 385,
+          "y": 145
+        },
+        "decoys": [],
+        "hint": false
+      }
+    },
+    {
+      "letter": "R",
+      "normal": {
+        "length": 852,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 522,
+          "y": 120
+        },
+        "decoys": [],
+        "hint": false
+      }
+    }
+  ]
+}

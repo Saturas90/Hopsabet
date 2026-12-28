@@ -1,0 +1,131 @@
+{
+  "format": "hopsabet-level",
+  "version": 1,
+  "id": "wagen",
+  "word": "WAGEN",
+  "segments": [
+    {
+      "letter": "W",
+      "normal": {
+        "length": 1156,
+        "gaps": [
+          {
+            "x": 399,
+            "w": 100
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 827,
+          "y": 167
+        },
+        "decoys": [
+          {
+            "letter": "E",
+            "x": 827,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "A",
+      "normal": {
+        "length": 1072,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 404
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 742,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "N",
+            "x": 742,
+            "y": 163
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "G",
+      "normal": {
+        "length": 856,
+        "gaps": [],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 527,
+          "y": 166
+        },
+        "decoys": [
+          {
+            "letter": "W",
+            "x": 527,
+            "y": 34
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "E",
+      "normal": {
+        "length": 1156,
+        "gaps": [
+          {
+            "x": 420,
+            "w": 95
+          }
+        ],
+        "stones": [],
+        "platforms": [],
+        "target": {
+          "x": 825,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "P",
+            "x": 825,
+            "y": 166
+          }
+        ],
+        "hint": false
+      }
+    },
+    {
+      "letter": "N",
+      "normal": {
+        "length": 1052,
+        "gaps": [],
+        "stones": [
+          {
+            "x": 396
+          }
+        ],
+        "platforms": [],
+        "target": {
+          "x": 723,
+          "y": 34
+        },
+        "decoys": [
+          {
+            "letter": "A",
+            "x": 723,
+            "y": 160
+          }
+        ],
+        "hint": false
+      }
+    }
+  ]
+}
